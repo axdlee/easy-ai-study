@@ -1,0 +1,1421 @@
+{
+  "_comment": "插画清单。id 格式 <章号>-f<序号>，文件落到 docs/public/images/<章号>/<id>.webp。canvas 描述会被写进 prompt 控制画布比例（实测该中转忽略 size 参数，只认 prompt 里的比例描述）。text 字段指定标注语言。",
+  "images": [
+    {
+      "id": "030-f1",
+      "title": "strawberry：字母视角 vs 积木视角",
+      "chapter": "030",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split the canvas into two horizontal halves separated by a thin gray divider line.\n\nTOP HALF — on the left put the Chinese label \"人类看到的\". To its right, draw the word \"strawberry\" in large dark bold letters. The word contains exactly three letter 'r': the 3rd letter, the 8th letter, and the 9th letter. Above each of those three 'r' letters place a small soft-blue circle containing a black checkmark, with a short arrow pointing down to that specific letter. Exactly three checkmark circles total, no more and no fewer. At the far right of the top half print the Chinese text \"3 个 r\".\n\nBOTTOM HALF — on the left put the Chinese label \"模型看到的\". To its right draw three solid opaque rounded blocks side by side, colored soft blue, then orange, then green, each containing a large black question mark. Directly beneath each block print its numeric ID in monospace: \"496\" under the first, \"675\" under the second, \"15717\" under the third.\n\nA large downward arrow sits on the divider line in the middle, with the Chinese label \"模型从未逐笔看过字母\" written to the right of the arrow."
+    },
+    {
+      "id": "030-f2",
+      "title": "上下文窗口 = 一张固定宽度的桌子",
+      "chapter": "030",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9.",
+      "text": "zh",
+      "prompt": "Draw a top-down view of a wooden desk with clearly defined left and right edges marking a fixed width. On the desk, place four documents in a row from left to right, each a simple rounded rectangle of different color (blue, orange, green, gray), labeled respectively in Chinese: \"系统提示\", \"历史对话\", \"参考资料\", \"新问题\".\n\nAt the right edge of the desk, draw a document half falling off the desk edge, drawn in dashed outline with a red X over it, labeled in Chinese: \"放不下了\".\n\nAbove the desk, draw a horizontal double-headed measure arrow spanning the desk width, labeled in Chinese: \"窗口上限\".\n\nThe point of the image: the desk has a hard physical limit, so whatever does not fit gets pushed off."
+    },
+    {
+      "id": "030-f3",
+      "title": "BPE 三步：拆字符 → 统计相邻 → 合并高频",
+      "chapter": "030",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9.",
+      "text": "zh",
+      "prompt": "Three rounded rectangular panels arranged left to right, connected by right-pointing arrows. Each panel has a numbered Chinese caption below it.\n\nPANEL 1 — caption \"第一步 拆成单个字符\": show the string \"l o w e r\" written as five separate small square tiles, plus below it \"n e w e s t\" as seven tiles.\n\nPANEL 2 — caption \"第二步 数相邻组合\": show a magnifying glass over two highlighted adjacent tiles \"e\" and \"s\", with a small label in Chinese \"出现 9 次\" and a bar meter.\n\nPANEL 3 — caption \"第三步 合并成新块\": show a single wider tile containing \"es\", with the Chinese label \"成为一块\" below it.\n\nKeep each panel visually simple with lots of internal whitespace."
+    },
+    {
+      "id": "030-f4",
+      "title": "数字被切开：2024 变成 202 + 4",
+      "chapter": "030",
+      "canvas": "Wide landscape composition, aspect ratio about 2:1.",
+      "text": "zh",
+      "prompt": "A very simple two-row comparison diagram.\n\nTOP ROW — Chinese label on the left \"人类看到的一个数\": to its right, print the number \"2024\" in very large bold dark digits, with a single horizontal bracket underneath spanning all four digits, and the Chinese caption \"一个整体\" under the bracket.\n\nBOTTOM ROW — Chinese label on the left \"模型看到的两块\": to its right, print \"202\" in a soft blue rounded block and \"4\" in an orange rounded block, with a clear vertical gap between them and a small gap symbol. Under them the Chinese caption \"两块分开的积木\".\n\nOn the far right of the bottom row, place a red multiplication sign and the Chinese text \"拼不回原数\" with a warning triangle icon.\n\nKeep the two rows visually aligned so the four digits of 2024 line up with 202 and 4."
+    },
+    {
+      "id": "000-f1",
+      "title": "两条学习路线：先啃理论 vs 先动手",
+      "chapter": "000",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9.",
+      "text": "zh",
+      "prompt": "The picture shows two paths a learner can take, one above the other, separated by a thin horizontal divider line.\n\nTOP ROW — a tired cartoon character sits at a desk buried under a tall stack of thick books. Three of the books are labeled in Chinese: \"线性代数\", \"概率统计\", \"微积分\". The character has small sweat drops and a flat tired mouth, resting its chin on one hand, clearly exhausted. To the right a faded dashed arrow leads to a small gray sign reading \"还没开始动手\". A Chinese caption sits above this row: \"路线一：先学完理论\".\n\nBOTTOM ROW — the same character now stands at a kitchen stove, happy, wearing an apron and holding a spatula, a fried egg sizzling in a pan. Above its head a bright round thought bubble contains the Chinese text \"咦？为什么糊了？\". To the right an arrow points to an open book on a wooden stand, then another arrow points to a glowing yellow lightbulb containing \"原来如此！记住了\". A Chinese caption sits above this row: \"路线二：先动手，撞出问题再查原理\".\n\nKeep it airy with lots of white space and no clutter."
+    },
+    {
+      "id": "000-f2",
+      "title": "内容的三类保质期",
+      "chapter": "000",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9.",
+      "text": "zh",
+      "prompt": "Three cartoon scenes arranged in a horizontal row, left to right, each sitting inside a soft rounded card with plenty of space between them.\n\nLEFT CARD — a solid ancient stone tablet standing firmly on the ground, unaffected by weather. A tiny cartoon character leans on it comfortably. Chinese label above the card: \"十年不变\". Chinese examples under the tablet: \"注意力是什么\" and \"梯度怎么走\".\n\nMIDDLE CARD — a cartoon calendar with a few pages flipping away and a melting ice cream next to it. Chinese label above the card: \"半年到两年\". Chinese examples under it: \"窗口多大\" and \"单价多少\".\n\nRIGHT CARD — a wobbly stack of blocks with the top block falling off, plus a small clock spinning fast. Chinese label above the card: \"明天就可能变\". Chinese examples under it: \"具体产品名\" and \"具体价格\".\n\nAbove all three cards a rounded banner with the Chinese text \"书里的内容按保质期分三类\". Keep everything simple and readable."
+    },
+    {
+      "id": "000-f3",
+      "title": "六段式：前三段建立理解，后三段验证理解",
+      "chapter": "000",
+      "style": "handdrawn",
+      "canvas": "Tall portrait composition, aspect ratio about 4:3, clearly taller than wide.",
+      "text": "zh",
+      "prompt": "A vertical journey map drawn like a mountain path, read from bottom to top, showing a six-step learning sequence. A tiny cartoon character walks up the path.\n\nTHE PATH has two clearly different halves:\n\nBOTTOM HALF (draw it on a soft green background) — the character starts at the very bottom, standing in front of a cute simple scene, then walks up past a signpost with a drawing board, then reaches a door labeled in Chinese \"正式解释\". A green banner on the left of this half reads \"先建立理解\" vertically with the sub-text \"从你熟悉的东西开始\".\n\nTOP HALF (draw it on a soft blue background) — the path continues up past a toolbox with a wrench and a small terminal window labeled in Chinese \"动手\", then past a warning sign with an exclamation mark labeled in Chinese \"常见误区\", then arrives at a summit flag labeled in Chinese \"自测\". A blue banner on the left of this half reads \"再验证理解\" vertically with the sub-text \"从陌生回到能用\".\n\nAt the very top, the character stands next to the flag with a confident smile and a small sparkle.\n\nOnly these two banners and five small labels are text. Keep the drawing airy."
+    },
+    {
+      "id": "000-f4",
+      "title": "这本书的三条承诺",
+      "chapter": "000",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9.",
+      "text": "zh",
+      "prompt": "Three rounded cards arranged in a horizontal row, each with a small cartoon icon above a short Chinese heading and one line of Chinese explanation. Lots of space between cards, warm cream background.\n\nLEFT CARD — icon: a cute cartoon character with a hand over its eyes, peeking, standing on a small hill with a dotted path going down into a valley. Heading: \"不推公式\". One line: \"只要你懂它在比划什么\".\n\nMIDDLE CARD — icon: a small terminal window with a green play button and a little rocket lifting off from it. Heading: \"代码都能跑\". One line: \"复制就能运行，不省略\".\n\nRIGHT CARD — icon: a round alarm clock sitting on a slightly yellowed newspaper, with a small hourglass beside it. Heading: \"标注保质期\". One line: \"会过时的，我们直说\".\n\nSimple, friendly, hand-drawn, no extra text."
+    },
+    {
+      "id": "001-f1",
+      "title": "导航走三天 vs 墙上的地图",
+      "chapter": "001",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split the canvas into two halves, left and right, separated by a thin warm-gray vertical divider line.\n\nLEFT HALF — a little cartoon person stands in the middle of a small city block, holding a phone up in one hand and looking confused. Three sweat drops fly off the head. Around the person a dashed looping arrow path circles the same two simple rounded buildings again and again, ending back where it started, showing they keep walking in circles. Above the person, a rounded speech bubble contains the Chinese label \"导航走了三天\".\n\nRIGHT HALF — the same little person now stands facing a large framed map hanging on a warm cream wall. The map inside the frame shows a simple city: a winding pale blue river, three gray roads, and several small pastel blocks. On the map there is one red dot with a short arrow pointing at it. Above the person's head a bright yellow light bulb glows with three short yellow rays. The person is smiling and pointing at the red dot. Beside the red dot put the Chinese label \"我在这儿\". Above the framed map put the Chinese label \"墙上的地图\".\n\nAcross the bottom of the whole canvas, a wide rounded band in soft pastel green contains the Chinese text \"有了地图，新词就不再是打击\" in dark bold letters.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "001-f2",
+      "title": "AI 知识的三层楼剖面图",
+      "chapter": "001",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Draw a cutaway cross-section of a three-story building, like a dollhouse seen from the front, filling most of the canvas. Each story is one horizontal band with a visible floor slab between them, and a simple roof on top.\n\nTOP FLOOR — a little cartoon person is juggling three glowing rounded boxes, looking busy but wobbly, two sweat drops flying off. A small blue sign hangs on the left edge of this floor reading \"三楼 应用层\".\n\nMIDDLE FLOOR — another little person stands beside a simple machine drawn as a rounded box with two big visible gears and a small window, turning a knob with one hand and looking focused. A small orange sign hangs on the left edge of this floor reading \"二楼 模型层\".\n\nGROUND FLOOR — another little person is laying bricks and holding a trowel at the base of the building, with a small pile of bricks beside them. A small green sign hangs on the left edge of this floor reading \"一楼 基础层\".\n\nOUTSIDE, on the right of the building — a fourth little person is climbing a thin ladder that goes straight from the ground up to the top floor. The ladder is leaning and shaking, with small motion lines around it, and the person has a worried open mouth and sweat drops. Where the ladder reaches the top floor, draw two short yellow zigzag danger marks.\n\nOUTSIDE, on the left of the building — a fifth little person with a small backpack stands on the ground looking up at the whole building, holding a folded map, calm and curious.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "001-f3",
+      "title": "门牌号留空：010 011 012 … 016",
+      "chapter": "001",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Draw a friendly little street scene as one horizontal row. Five simple houses of slightly different shapes and pastel colors stand side by side on a green lawn, with a light gray road running in front of them along the bottom.\n\nThe first house on the left has a small hanging number plate beside its door reading \"010\". The second house reads \"011\". The third house reads \"012\". Between the third house and the last house there is one empty plot of bare grass marked by four low wooden stakes, with a small sign reading \"预留\". The last house on the right reads \"016\".\n\nAbove the row of houses, a small cartoon person walks along the road carrying a stack of blank number plates under one arm, looking satisfied and smiling.\n\nUnder the street, a wide rounded band in soft pastel orange contains the Chinese text \"留空是为了以后能插新楼，不用重排整条街\" in dark bold letters.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "002-f1",
+      "title": "先把厨房收拾出来",
+      "chapter": "002",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split the canvas into two halves, left and right, with a thin warm-gray vertical divider between them.\n\nLEFT HALF — an empty kitchen with bare counters. A little cartoon person stands in the middle holding a recipe book open, looking around with a puzzled open mouth and three sweat drops. The walls are bare, the stove area is just a blank rectangle, the cutting board spot is empty. Above the person a rounded speech bubble contains the Chinese label \"菜谱读一百遍也做不出菜\".\n\nRIGHT HALF — the same kitchen now fully set up. On the counter there are exactly three items, evenly spaced, each with a small Chinese label below it: a rounded pot with its lid slightly ajar labeled \"一口锅\", a small stove with one visible flame labeled \"一个灶\", and a kitchen knife laid on a wooden board labeled \"一把刀\". The same little cartoon person now wears an apron and smiles confidently with both hands on hips.\n\nAcross the bottom of the whole canvas, a wide rounded band in soft pastel green contains the Chinese text \"学 AI 的第一步，也是收拾厨房\" in dark bold letters.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "002-f2",
+      "title": "虚拟环境 = 一个项目一个厨房",
+      "chapter": "002",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Draw three separate small kitchens standing side by side on a green lawn, each drawn as its own little room with visible walls and an open front, like three dollhouse rooms placed in a row.\n\nLEFT ROOM — a tiny kitchen with a single pot on a stove. A little cartoon person is inside, calmly stirring the pot and smiling. A small hanging sign above this room reads \"项目 A\".\n\nMIDDLE ROOM — a similar tiny kitchen, this one with a cutting board and a few vegetables. Another little cartoon person is inside, happily chopping, and a small plant sits on the sill. A small hanging sign above reads \"项目 B\".\n\nRIGHT ROOM — a third tiny kitchen, this one with a bowl being dropped: show the bowl tilted and a few small round shapes falling, with a few short motion lines. The little cartoon person inside has both hands up in surprise and an open mouth, but is still smiling. A small hanging sign above reads \"项目 C\".\n\nIMPORTANT — a thick dashed line runs between each pair of rooms, showing each room is completely sealed off from the others. The falling bowl in the right room does not affect the two rooms on the left at all; those two people keep working undisturbed.\n\nAcross the bottom of the whole canvas, a wide rounded band in soft pastel orange contains the Chinese text \"这个厨房里摔了碗，不影响别人\" in dark bold letters.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "002-f3",
+      "title": "调用 API = 给博学的朋友发微信",
+      "chapter": "002",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Draw two little cartoon characters standing far apart on the left and right of the canvas, facing each other across a wide empty middle space.\n\nLEFT CHARACTER — labeled \"你的程序\" by a small Chinese tag beneath their feet. They hold a phone in one hand and are sending a message. A rounded paper envelope with a small wing on each side flies out of their phone toward the right. On the envelope print the Chinese label \"你好呀\". Above this character, a rounded speech bubble contains the Chinese text \"用一句话解释什么是大模型\".\n\nRIGHT CHARACTER — labeled \"模型\" by a small Chinese tag beneath their feet. This character is drawn as a friendly round-headed figure wearing tiny round glasses and holding a stack of books under one arm, looking wise and warm. A second flying envelope with small wings comes back from them toward the left, and on this envelope print the Chinese label \"收到\". Above this character, a rounded speech bubble contains the Chinese text \"大模型就像一个读过很多书的机器人\".\n\nIn the wide empty middle space, put one small blue thought bubble with the Chinese label \"等几秒\".\n\nBelow the right character, a small white card with a rounded warm-gray border contains the Chinese text \"按字数收费 · 没有记忆\" in dark letters.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "002-f4",
+      "title": "五种常见报错，五个路牌",
+      "chapter": "002",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Draw a little cartoon person walking along a winding path that splits into five short branches, like a small road junction in a park. The person stands at the center of the junction looking at five signposts, scratching their head with one hand, with a small question mark above.\n\nOn each of the five branches place one signpost with a rounded colored board and a short wooden post. The five boards, arranged left to right, carry exactly these Chinese labels, one per board:\n\"401 钥匙不对\" on a soft red board, \"404 地址不对\" on a soft orange board, \"429 太快了\" on a soft yellow board, \"连不上\" on a soft blue board, \"没进虚拟环境\" on a soft green board.\n\nUnder each signpost board, draw a tiny simple icon that hints at the meaning: a small key under the first, a small map pin under the second, a small clock under the third, a small broken wavy wire under the fourth, and a small house doorway under the fifth.\n\nAcross the bottom of the whole canvas, a wide rounded band in soft pastel blue contains the Chinese text \"报错不是骂你，是在告诉你卡在哪一步\" in dark bold letters.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "010-f1",
+      "title": "教小孩认猫 vs 写代码认猫",
+      "chapter": "010",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split the canvas into two halves, left and right, with a thin warm-gray vertical divider between them.\n\nLEFT HALF — a tall friendly adult cartoon character bends down and points a finger at a small orange cat sitting on the floor, smiling warmly. Beside them a tiny child cartoon character claps both hands and smiles with a wide open mouth. Above the adult a rounded speech bubble contains the Chinese label \"看，猫猫\". On the floor next to the first cat, draw exactly three more cats in a row to show repetition: a black cat, a very fluffy gray cat, and a small sleeping cat curled up. A curved arrow with a small circle at the end loops from the adult back to the first cat, suggesting this is repeated many times.\n\nRIGHT HALF — a different cartoon person sits at a desk in front of a large glowing screen, both hands pulling their own hair, with three sweat drops flying off and a frustrated open mouth. The screen shows three short lines of plain gray horizontal code-like bars stacked vertically, drawn as simple rounded rectangles, NOT readable text.\n\nOn the floor to the right of the desk, draw three small cat figures each marked with one big red cross above it: a folded-ear cat, a completely hairless cat, and a sleeping cat with closed eyes. The red crosses are clearly visible.\n\nAcross the bottom of the whole canvas, a wide rounded band in soft pastel green contains the Chinese text \"规则是人写的，就永远写不全\" in dark bold letters.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "010-f2",
+      "title": "两条流水线：箭头方向是反的",
+      "chapter": "010",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Draw two separate horizontal production lines stacked one above the other, top and bottom, separated by a thin warm-gray divider line.\n\nTOP LINE — a traditional factory conveyor belt drawn as a simple horizontal band with small roller circles. Three stations sit along it, left to right. Station one is a wooden crate full of small square blocks, with a Chinese label below it \"数据\". Station two is a clipboard sheet with three short listed lines, with a Chinese label below it \"规则\". Both feed into a middle machine drawn as a rounded gray box with visible gears and a small opening, labeled below \"程序\". Out of the machine's right side comes one small neat gift box with a bow on top, labeled below \"答案\".\n\nBOTTOM LINE — a second conveyor belt drawn the same way, same width and same roller style. Three stations sit along it, left to right. Station one is the same wooden crate labeled \"数据\". Station two is a small stack of finished gift boxes with bows, labeled \"答案\". Both feed into a middle machine drawn as an oven with a glass door showing a warm orange glow inside and a small dial, labeled below \"训练\". Out of this oven's right side comes a simple rounded sheet of paper with a small folded corner, labeled \"模型\". Then a short arrow continues right into one more small gift box labeled \"新数据的答案\".\n\nIMPORTANT — the two lines must be visually parallel and the same size so the reader can instantly compare them. On the TOP line the input side has a clipboard (rules). On the BOTTOM line the input side has gift boxes (answers). This contrast is the whole point of the image.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "010-f3",
+      "title": "有胡子就是猫？",
+      "chapter": "010",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Draw a story flowing from left to right in three parts.\n\nLEFT PART — three orange cats sit in a row on the left, each identical in shape and each with clearly visible whiskers. Under each cat draw a small green checkmark. Above them a Chinese label \"你给的例子\".\n\nMIDDLE PART — a funnel shape stands in the middle, wide at the top and narrow at the bottom, drawn with warm gray outline. The three cats feed into the top of the funnel. On the funnel's front surface a small yellow sticky note is stuck, and on the sticky note print the Chinese text \"有胡子 = 猫\" in dark bold letters.\n\nRIGHT PART — a different creature walks in from the right side: a completely hairless cat with smooth bare skin, clearly having NO whiskers, standing on all four legs and looking calm. Above it a Chinese label \"一只无毛猫\". Between the funnel and this hairless cat there is one big bold red cross mark, and beside the red cross a rounded speech bubble from the funnel containing the Chinese text \"不是猫\".\n\nAcross the bottom of the whole canvas, a wide rounded band in soft pastel red contains the Chinese text \"它学到的是「一起出现过」，不是「为什么」\" in dark bold letters.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "010-f4",
+      "title": "职业司机 vs 读完所有书的人",
+      "chapter": "010",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split the canvas into two halves, left and right, with a thin warm-gray vertical divider between them.\n\nLEFT HALF — a cartoon person sits confidently behind the wheel of a small simple car drawn from the side, both hands on the wheel, smiling with a relaxed expression. The car is drawn precisely and cleanly. Behind the car a short straight road with a dashed center line. Above this scene a Chinese label \"只会开车，开得极好\".\n\nRIGHT HALF — a very different cartoon person sits cross-legged on top of a tall wobbly stack of books, wearing small round glasses and a calm confident smile. The book stack has at least eight books of different pastel colors, slightly uneven. Around this person float exactly five small floating objects, evenly spaced in a circle, each connected to the person by a thin dotted line:\na vase with flowers, a computer screen showing three gray code bars, a paint brush with a paint palette, a musical note, and an open book.\n\nBelow the book stack, a small white card with a rounded warm-gray border contains the Chinese text \"什么都能接上话\" in dark letters.\n\nAcross the bottom of the whole canvas, a wide rounded band in soft pastel blue contains the Chinese text \"从「只会一件事」到「什么都试试」\" in dark bold letters.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "010-f5",
+      "title": "AI 能力体检报告",
+      "chapter": "010",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Draw a single large medical check-up report sheet, filling most of the canvas, slightly tilted as if lying on a desk. The sheet has a rounded warm-gray border and a light warm cream paper texture.\n\nAt the top of the sheet, a header row contains the Chinese title \"能力体检报告\" in dark bold letters, with a tiny simple stamp mark on the right side.\n\nBelow the header, the report is divided into three horizontal sections separated by thin gray lines. Each section has a colored vertical stripe on its left edge: the top section green, the middle section amber, the bottom section red.\n\nTOP SECTION — green stripe. Inside, three rows. Each row has one item name written in Chinese on the left and a green circular badge with a white checkmark inside on the right. The three Chinese item names, top to bottom, are exactly:\n\"分类\", \"生成\", \"翻译\".\n\nMIDDLE SECTION — amber stripe. Inside, three rows. Each row has one item name in Chinese on the left and an amber circular badge with a white exclamation mark inside on the right. The three Chinese item names are exactly:\n\"精确记忆\", \"因果推理\", \"长文一致\".\n\nBOTTOM SECTION — red stripe. Inside, three rows. Each row has one item name in Chinese on the left and a red circular badge with a white cross inside on the right. The three Chinese item names are exactly:\n\"算术\", \"今天天气\", \"知道自己不知道\".\n\nIn the bottom right corner of the sheet, draw a small simple cartoon doctor character in a white coat holding the report, looking up with a helpful smile, drawn small so the report stays the main subject.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "011-f1",
+      "title": "四个词是四个同心圈",
+      "chapter": "011",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Draw four nested circles, like a bullseye seen from above, each ring clearly visible because the rings are filled with four different soft pastel colors: outermost ring soft yellow, next ring soft green, next ring soft blue, innermost core soft orange-red. Each ring is outlined with a thick warm-gray line.\n\nPut a horizontal Chinese label inside each ring at its left side, written on a small white rounded plaque:\n- outermost ring: \"人工智能\"\n- second ring: \"机器学习\"\n- third ring: \"深度学习\"\n- innermost core: \"大模型\"\n\nIn the empty space of the OUTERMOST ring only (not the inner rings), place three small objects to show that the outer circle also contains things that are not machine learning: a tiny stack of index cards with a gear on top (representing old rule-based systems), a tiny chess board, and a tiny winding path with a flag. Keep them small and unobtrusive so the rings stay the focus.\n\nOutside the big circle at the top left, draw a cute cartoon character with two dot eyes holding a small magnifying glass, looking at the circles with a curious face.\n\nAcross the bottom of the canvas, a wide soft-green rounded band contains the Chinese text \"越往里越具体，也越当红\" in dark bold letters.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "011-f2",
+      "title": "老王餐厅：招牌、中餐、川菜、水煮鱼",
+      "chapter": "011",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Draw the cross-section of a small restaurant building so the viewer can see inside, from the street on the left into the deepest kitchen on the right. Four nested areas, each one inside the previous one, separated by thick warm-gray walls with visible doorways.\n\nArea 1, the whole building, largest: the building facade with a hanging signboard reading \"老王餐厅\" in Chinese. Two doors face the street. A tiny cartoon customer with two dot eyes stands on the sidewalk looking in.\n\nArea 2, inside the building, left room: a Chinese plaque on the wall reading \"中餐\". A round table with a teapot. Through a doorway in the middle you can see the second room.\n\nArea 3, inside the right room, a smaller stall: a plaque reading \"川菜\". A red lantern hangs above the stall. Through the stall's kitchen window you can see deeper inside.\n\nArea 4, deepest and smallest, inside the 川菜 stall: a big wok on a burner, and inside the wok one whole cooked fish in spicy red soup. Above the wok a small plaque reading \"水煮鱼\".\n\nOn the street, the tiny cartoon customer points at the fish's window with one hand and a speech bubble above them reads \"水煮鱼是餐厅吗？\"\n\nAcross the bottom of the canvas, a wide soft-yellow rounded band contains the Chinese text \"一层包一层，一层比一层具体\" in dark bold letters.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "011-f3",
+      "title": "浅层一层 vs 深层一百层流水线",
+      "chapter": "011",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split the canvas into two halves, left and right, with a thin warm-gray vertical divider.\n\nLEFT HALF, labelled at the top with a small rounded plaque reading \"一层\": a raw rusty metal block on the left, one single large rounded machine box in the middle with a turning gear on it, and one flat metal sheet on the right. Above the half a small plaque reading \"浅层网络\".\n\nRIGHT HALF, labelled at the top with a small rounded plaque reading \"一百层\": the same raw rusty metal block at the left, then a long horizontal production line flowing to the right through SIX smaller rounded machine boxes connected by a conveyor belt with rollers. Each box has a turning gear and a slightly different shape. The belt ends at a finished tiny red car. Above the line a small plaque reading \"深度网络\".\n\nBetween the halves, in the middle near the bottom, draw a small cartoon character with two dot eyes and thin stick limbs wiping sweat from the forehead with one arm, looking at the long production line with a proud smile.\n\nAcross the bottom of the canvas, a wide soft-blue rounded band contains the Chinese text \"深不是更准，是能表达更复杂的东西\" in dark bold letters.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "011-f4",
+      "title": "MoE：总参数一万亿，这次只叫醒一千亿",
+      "chapter": "011",
+      "style": "handdrawn",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Draw an office room seen from a slightly elevated angle. A long row of TEN identical small workstations along the back wall, each with a desk, a chair and a small cartoon expert character with two dot eyes. Only TWO of the ten experts are awake: they sit upright, have a bright yellow light bulb above their heads, and their hands are on keyboards. The other EIGHT are asleep: heads resting on the desks with small \"z\" letters floating above them, eyes drawn as closed curves.\n\nOn the LEFT wall, a large framed signboard reading \"总参数 一万亿\".\n\nOn the RIGHT wall, a small round electricity meter with a needle and a tiny display, and beside the meter a small plaque reading \"这次只叫醒 一千亿\".\n\nIn the front foreground, a cartoon manager character with two dot eyes holds a clipboard and a small bell, pointing at the two awake experts.\n\nAcross the bottom of the canvas, a wide soft-orange rounded band contains the Chinese text \"总参数看上限，激活参数看成本\" in dark bold letters.\n\nHand-drawn flat illustration, soft warm pastel colors, thick warm gray outlines, rounded organic shapes, cute simple cartoon characters drawn with two dot eyes and thin stick limbs, warm cream background. Exactly the Chinese labels listed above and nothing else — no English words, no extra captions, no watermark."
+    },
+    {
+      "id": "012-f1",
+      "title": "同一个坑，掉进去两次",
+      "chapter": "012",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene with TWO separate episodes stacked as a top half and a bottom half, separated by a thin warm gray divider.\n\nTOP HALF: a cheerful simple cartoon person with dot eyes and stick limbs walks forward confidently and is about to fall into a wide open pit in the ground. Floating above his head a bright optimistic thought bubble containing a small sun and the Chinese text \"两年搞定\". To the right of the pit, a small wooden signpost reads \"第一次浪潮\". The pit is drawn with visible depth, dark inside.\n\nBOTTOM HALF: the SAME cartoon person, now with a slightly embarrassed face, is falling into a second identical pit. Above him a speech bubble with the Chinese text \"这次不一样\". To the right of this pit a wooden signpost reads \"第二次浪潮\".\n\nBeside each pit, off to the side, draw a small stack of coins with cracks through it and a small downward arrow, representing the money being pulled out.\n\nKeep the two pits exactly the same shape and size so the repetition is the joke."
+    },
+    {
+      "id": "012-f2",
+      "title": "企鹅一来，规则就崩了",
+      "chapter": "012",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene. On the left stands a large old chalkboard covered in hundreds of tiny handwritten rule lines, so many that they overflow the board and spill onto the wall and floor as loose paper strips. A simple cartoon person with dot eyes and stick limbs holds a piece of chalk and looks exhausted, with a sweat drop.\n\nIn the middle, a small wooden doorway labelled with the Chinese text \"规则库\". A conveyor of animals passes through this doorway one at a time.\n\nOn the right side, the animals come out of the doorway: first a small bird flying, then a penguin standing upright, then a tall ostrich, then a tiny bird lying on its side. Above the penguin, a large red question mark and a red X mark, showing the rules failed on it.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"能飞的鸟 是鸟；企鹅也是鸟，但不飞\".\n\nDraw the animals cutely and simply: round bodies, dot eyes, no realistic detail."
+    },
+    {
+      "id": "012-f3",
+      "title": "专家系统 = 一本写死了所有情况的客服话术手册",
+      "chapter": "012",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene. In the center on a wooden desk lies one enormously thick reference manual with hundreds of dog-eared pages, a spine labelled with the Chinese text \"客服话术手册\". Several bookmarks and sticky notes stick out of it.\n\nOn the left, a customer character with dot eyes stands holding a shopping bag that has a small torn corner, with a long confused speech bubble that overflows the frame, containing many tiny unreadable scribble lines and one small Chinese text fragment \"能不能换？\".\n\nOn the right, a customer service character sits behind a small counter with a headset, flipping frantically through the thick manual with both hands. Papers fly into the air around him, and a large red question mark floats above his head.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"手册里没有这一条\".\n\nKeep it warm and funny, not stressful. Soft pastel colors, thick warm gray outlines."
+    },
+    {
+      "id": "012-f4",
+      "title": "会计只会算，不会整理表格",
+      "chapter": "012",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene divided into a left half and a right half by a thin vertical warm gray line.\n\nLEFT HALF: a messy, chaotic pile of papers and a crumpled spreadsheet on a desk. Numbers are scattered and overlapping. A simple cartoon person with dot eyes and stick limbs sits at the desk scratching his head with a pencil, sweating, clearly struggling. Above the mess a small Chinese label \"整理表格：人干的活\".\n\nRIGHT HALF: a tidy neat grid spreadsheet with clean rows and columns on the same desk. A neat little accountant character wearing round glasses sits upright with a calculator, smiling confidently, and a bright green checkmark floats beside him. Above the tidy grid a small Chinese label \"算：机器干的活\".\n\nA horizontal arrow in the middle of the divider points from left to right.\n\nBottom warm cream banner strip with the Chinese text \"手工特征工程，就是那堆乱纸\".\n\nSoft pastel colors, thick warm gray outlines, paper grain texture."
+    },
+    {
+      "id": "012-f5",
+      "title": "三驾马车：算法、算力、数据",
+      "chapter": "012",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene showing a simple wooden cart with exactly THREE wheels, drawn in side view so all three wheels are visible in a row. Each wheel is a different pastel color and carries a small Chinese label above it: the left wheel \"算法\", the middle wheel \"算力\", the right wheel \"数据\".\n\nThe cart has a small cheerful cartoon driver with dot eyes and stick limbs sitting at the front holding reins, and a small flag on a pole.\n\nOn the far left of the scene, a wooden signpost reads \"1986\" and points away with a small crossed-out arrow, indicating the cart could not move back then. On the far right, a wooden signpost reads \"2012\" with a bright arrow and a small sparkle.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"三个轮子缺一个，车都不走\".\n\nMake the three wheels clearly identical in size to emphasize that all three matter equally. Soft pastel colors, thick warm gray outlines."
+    },
+    {
+      "id": "013-f1",
+      "title": "切一百次之后，手自己记住了",
+      "chapter": "013",
+      "canvas": "Two panels stacked vertically as a tall composition is NOT wanted — use a WIDE landscape 16:9, two panels side by side.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene split into two panels side by side by a soft vertical line.\n\nLEFT panel: a simple cartoon character with dot eyes and stick limbs stands at a cutting board holding a knife, cutting a potato into thick stubby strips that look like french fries. The character looks worried, with a sweat drop. A small speech bubble says \"细一点\".\n\nRIGHT panel: the SAME character at the same board, now cutting the potato into very thin fine shreds that fall neatly. The character smiles with a confident little sparkle. A tiny label near the hand says \"一百次\".\n\nBetween the two panels draw one simple arrow.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"手自己记住了\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background, paper grain texture."
+    },
+    {
+      "id": "013-f2",
+      "title": "打开模型文件，倒出来全是数字",
+      "chapter": "013",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene. In the middle, an open cardboard box or file folder tipped over, pouring out thousands of tiny numbered square tiles that scatter across the floor and pile up. The tiles are pastel blue, green and orange, each carrying a tiny decimal number like 0.0234 or -1.88.\n\nA small cartoon character with dot eyes and stick limbs crouches on the left holding a magnifying glass, looking closely at one single tile.\n\nOn the left stands a small wooden sign that reads \"4.7 GB\". On the right stands a small wooden sign that reads \"70 亿个数字\".\n\nAt the bottom, a warm cream banner strip with the Chinese text \"没有一句能读懂的话\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "013-f3",
+      "title": "菜谱 + 手感 = 厨师",
+      "chapter": "013",
+      "canvas": "Extra wide panorama, aspect ratio about 21:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn infographic with three big rounded cards in a row, connected by a plus sign between card one and two, and an equals sign between card two and three.\n\nCARD ONE: a closed recipe book with a bookmark, labeled below in Chinese \"菜谱\".\n\nCARD TWO: a pair of hands holding a kitchen knife, floating, labeled below in Chinese \"手感\".\n\nCARD THREE: a cheerful cartoon chef with a tall white hat holding a plate of food, labeled below in Chinese \"厨师\".\n\nAll three cards use soft pastel backgrounds (light blue, light orange, light green).\n\nAt the bottom, a warm cream banner strip with the Chinese text \"架构 + 权重 = 服务\".\n\nThick warm gray outlines, warm cream page background, hand-drawn textbook style."
+    },
+    {
+      "id": "013-f4",
+      "title": "漆黑房间里拧几百万个旋钮",
+      "chapter": "013",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene of a dark room drawn in soft charcoal gray rather than pure black, so details stay visible. The whole back wall is covered with hundreds of tiny round knobs on panels, in a neat grid.\n\nA small cartoon character with dot eyes and stick limbs stands in the middle reaching up to turn ONE knob with both hands. A tiny label near the hand says \"拧一点\".\n\nOn the right side of the room, a bright glowing screen on a stand shows a large number \"0.82\" with a small downward arrow next to it, meaning the number went down.\n\nA dashed line goes from the character's eyes to the screen.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"变好就继续，变差就反着转\".\n\nSoft pastel accents, thick warm gray outlines, hand-drawn textbook style."
+    },
+    {
+      "id": "013-f5",
+      "title": "它记住的是「老一起出现」，不是「事实」",
+      "chapter": "013",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn concept map. In the center, one large bubble with the Chinese word \"李白\". Around it, three smaller bubbles with the Chinese words \"唐朝\", \"诗人\", \"酒\", placed at roughly 10 o'clock, 2 o'clock and 5 o'clock.\n\nThick and thin curved lines connect the center bubble to each satellite bubble: the line to \"唐朝\" is the thickest, the line to \"诗人\" medium, the line to \"酒\" thinner. Small circles mark where lines attach.\n\nOn the left, a small cartoon character with dot eyes and stick limbs holds a pen and writes a tiny tick mark on the thickest line.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"一起出现得多\".\n\nSoft pastel bubble fills (light blue, light yellow, light green), thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "014-f1",
+      "title": "学艺三年，营业一生",
+      "chapter": "014",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene split into two panels side by side by a soft dashed vertical line.\n\nLEFT panel labeled at the top with a small wooden tag reading \"学艺\": a young cartoon apprentice in an apron stands at a cutting board, surrounded by a tall messy stack of failed dishes and a mountain of potato peels. He holds a knife, looks tired but determined, with a sweat drop and a small bandage on one finger. A tiny sign leaning on the pile reads \"三年\". Above him float three small red coins with a big red cross over them, meaning no income.\n\nRIGHT panel labeled at the top with a wooden tag reading \"营业\": the SAME character, now confident, stands behind a counter holding a finished plate. A small line of happy customers waits. A small green coin floats above the counter with a tick mark.\n\nBetween the panels one simple arrow.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"训练是学艺，推理是营业\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background, paper grain texture."
+    },
+    {
+      "id": "014-f2",
+      "title": "训练的三段路",
+      "chapter": "014",
+      "canvas": "Extra wide panorama, aspect ratio about 21:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn infographic with THREE big rounded cards in a row, connected by arrows pointing right between them. A cartoon character with dot eyes and stick limbs appears in all three cards as the same person at different stages.\n\nCARD ONE: the character sits buried under an enormous pile of books, only head and one arm visible, reading. A small label below in Chinese: \"预训练：读完整个图书馆\".\n\nCARD TWO: the character now sits at a desk with a headset, practicing answering questions, a small speech bubble in front. A small label below in Chinese: \"SFT：上客服培训班\".\n\nCARD THREE: the character stands at a service counter with three tiny customer figures holding score cards showing stars and ticks. A small label below in Chinese: \"RLHF：上岗被客户打分\".\n\nEach card has its own soft pastel background (light blue, light orange, light green).\n\nAt the bottom, a warm cream banner strip with the Chinese text \"读得多 → 会说话 → 说得让人满意\".\n\nThick warm gray outlines, hand-drawn textbook style."
+    },
+    {
+      "id": "014-f3",
+      "title": "训练要存的东西，比推理多得多",
+      "chapter": "014",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn comparison scene with two big boxes side by side, like two cardboard crates seen from the front.\n\nLEFT box is small and labeled on its lid in Chinese \"推理\". Inside it there are only two neat stacks of flat pastel tiles, taking up a third of the space. The box is drawn mostly empty.\n\nRIGHT box is much taller and completely crammed to the brim, labeled on its lid in Chinese \"训练\". Inside it there are FIVE different colored stacks of tiles (blue, purple, orange, green, red), pressed tightly, with a couple of tiles squeezed out and falling over the edge. Small Chinese tags stick out of the stacks: \"权重\", \"梯度\", \"动量\", \"方差\", \"激活\".\n\nA small cartoon character with dot eyes and stick limbs stands between them holding a measuring tape, looking shocked at the right box with wide eyes and a sweat drop.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"同样一个模型，训练要八倍空间\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "014-f4",
+      "title": "建工厂贵，开工便宜",
+      "chapter": "014",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene split into two halves by a soft horizontal dividing line, top and bottom.\n\nTOP half: a large factory building under construction, with a crane, scaffolding, half-finished walls, and a pile of materials. A small engineer character with a hard hat and dot eyes points at a blueprint. A small wooden tag reads \"建厂：一次性\".\n\nBOTTOM half: the same factory now finished, with one small chimney puffing a soft cloud, a conveyor belt inside visible through a window, and a single light bulb glowing. A small wooden tag reads \"开工：每次一点点\".\n\nOn the right edge, two small stacked bar icons: one tall red bar, one short green bar, meaning high one-time cost versus low repeated cost.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"很多公司训不起，但用得起\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "015-f1",
+      "title": "红娘手里那张表",
+      "chapter": "015",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene. A friendly cartoon matchmaker (an older woman with round glasses, bun hair, holding a clipboard) sits behind a small table across from a nervous young man with dot eyes and stick limbs, who is sweating and holding a thin paper form.\n\nBetween them, floating in the air, a large open ledger/form with visible rows and columns drawn as simple horizontal lines with small filled squares. Three arrows point INTO different parts of the ledger, each with a small pastel label tag in Chinese:\n- an arrow pointing at the columns of the table, tag reads \"特征：你填的\"\n- an arrow pointing at the last column, tag reads \"标签：结果\"\n- an arrow pointing at one single row, tag reads \"一行 = 一个人\"\n\nThe matchmaker points at the table with a pencil, a small light bulb above her head.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"一张表，三个名字\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background, hand-drawn textbook style."
+    },
+    {
+      "id": "015-f2",
+      "title": "规律不是抄来的，是算出来的",
+      "chapter": "015",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene split into two halves by a soft dashed vertical line.\n\nLEFT half labeled with a small wooden tag \"红娘看到的\": a large open ledger with rows and columns of whatever, and a cartoon matchmaker with dot eyes pointing at it, a big question mark and a small magnifying glass above.\n\nRIGHT half labeled with a small wooden tag \"模型学到的\": a set of three simple balance scales drawn side by side, each scale weighing a different feature icon (a small height ruler, a money bag, a graduation cap). The scale pans are tilted at DIFFERENT angles — one heavily tilted, one slightly, one almost level — showing different weights. Next to the scales, three small pastel number tags with Chinese text: \"重要\", \"一般\", \"几乎没用\".\n\nBetween the halves, one simple arrow pointing right.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"参数 = 每个线索值几分\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "015-f3",
+      "title": "特征选错了，模型再努力也没用",
+      "chapter": "015",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene with two panels side by side.\n\nLEFT panel: a cartoon person with dot eyes and stick limbs stands at a finish line holding a huge trophy, but the trophy is TINY and grey, and the road they ran on is marked with a small sign \"好特征\". The path behind them is short and straight.\n\nRIGHT panel: the SAME cartoon person is running extremely hard, sweating heavily with motion lines and a determined face, but the road is a tangled spiral going in circles, marked with a small sign \"坏特征\". At the end of that spiral, a big red cross over an empty grey pedestal.\n\nAbove the two panels, a single wide banner with the Chinese text \"同样努力，天花板不一样\".\n\nAt the bottom, a warm cream banner strip with the Chinese text \"选特征的人，决定了模型的上限\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "015-f4",
+      "title": "四个名字，一条分界线",
+      "chapter": "015",
+      "canvas": "Extra wide panorama, aspect ratio about 21:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "An extra wide hand-drawn infographic divided into TWO zones by a thick vertical dashed line down the middle.\n\nLEFT zone, with a soft blue tint and a small wooden sign at the top reading \"人给的（你负责）\": four rounded cards in a 2x2 grid, each with a simple icon and a Chinese label underneath:\n- a stack of paper — \"数据\"\n- a checklist with tick boxes — \"特征\"\n- a stamp on an answer sheet — \"标签\"\n- a small dial being turned by a hand — \"超参数\"\n\nRIGHT zone, with a soft orange tint and a small wooden sign at the top reading \"模型学的（它负责）\": ONE large card showing a big balance scale with many small weights, labeled in Chinese \"参数\".\n\nA small cartoon character with dot eyes and stick limbs stands exactly ON the dashed line, one foot in each zone, looking amused.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"左边你说了算，右边它说了算\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "020-f1",
+      "title": "影院四个层级：座位 / 一排 / 一个厅 / 一个影院",
+      "chapter": "020",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn infographic showing four stages of the SAME cinema idea, arranged left to right in four rounded panels connected by small right-pointing arrows.\n\nPANEL 1 — a single cinema seat drawn from the front, plump and warm red, with a small popcorn bucket resting on its armrest. Chinese caption below: \"一个座位\".\n\nPANEL 2 — one row of eight seats seen from the front, identical in style to the seat in panel 1. Chinese caption below: \"一排\".\n\nPANEL 3 — a top-down view of a small screening hall: a neat grid of five rows by six columns of small red seat squares, with a white screen rectangle at the bottom edge. Chinese caption below: \"一个厅\".\n\nPANEL 4 — a small building cutaway showing three screening halls stacked inside it, each hall drawn as a tiny grid of red squares. Chinese caption below: \"一个影院\".\n\nOn each connector arrow, print the short Chinese label \"包一层\".\n\nAt the bottom, a warm cream banner strip with the Chinese text \"一层套一层，每层多一个下标\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "020-f2",
+      "title": "找座位靠算，不靠数：步长就是每排多少个座位",
+      "chapter": "020",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split the canvas into LEFT and RIGHT halves.\n\nLEFT HALF — a friendly usher character with two dot eyes, thin stick limbs and a small cap, holding a small ticket. On the ticket print three short Chinese lines stacked vertically: \"3 号厅\", \"12 排\", \"8 号\". Above the usher's head, a plain round thought bubble containing ONLY a hand-drawn sketch of a seat grid with a dotted walking path: the path starts at a green dot labeled \"起点\", drops straight down twelve rows, then moves eight seats to the right and ends at a red star labeled \"终点\". Put NO formula and NO numbers inside the bubble.\n\nRIGHT HALF — a large flat seat map drawn as a neat grid of small rounded seat squares in soft blue, with ONE row highlighted in soft orange. Along the left edge of the entire map, a vertical double-headed arrow spanning three row heights, labeled in Chinese \"跨一排\". Along the top of the map, a horizontal double-headed arrow spanning the full width, labeled in Chinese \"每排 20 个座位\".\n\nAt the bottom, a warm cream banner strip with the Chinese text \"找座位靠算，不靠数\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "020-f3",
+      "title": "转置只是换一种念法，座位一个都没动",
+      "chapter": "020",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split the canvas into TWO halves by a thin vertical dashed line down the middle.\n\nLEFT half, tinted soft blue, with a small wooden sign at the top reading \"按 排-列 找\": a seat grid of three rows by four columns of identical small rounded seat squares. Above the grid print the column labels \"1 2 3 4\". At the left of the grid print the row labels \"1 2 3\".\n\nRIGHT half, tinted soft green, with a small wooden sign at the top reading \"按 列-排 找\": draw the EXACT SAME seat grid with the identical layout, identical seat count and identical coloring — the seats must look completely unchanged. Only the labels around it change: now the numbers \"1 2 3 4\" sit at the LEFT of the grid as row labels and \"1 2 3\" sit ABOVE it as column labels.\n\nAbove the dashed dividing line, a curved arrow going from the left panel to the right panel, with the Chinese label \"只是换一种念法\".\n\nAt the bottom, a warm cream banner strip with the Chinese text \"座位一个都没动\".\n\nCRITICAL: the two seat grids must be visually identical apart from which side the number labels sit on.\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "020-f4",
+      "title": "AI 里最常见的三种张量形状：图片 / 文本 / 模型参数",
+      "chapter": "020",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Three rounded panels arranged left to right.\n\nPANEL 1 — a small stack of photographs receding into the distance, and for the nearest photo three thin sheets colored soft red, soft green and soft blue fanned out behind it like layers. Chinese caption below: \"图片\".\n\nPANEL 2 — a short line of three separate rounded tiles each holding one abstract squiggle glyph, and each tile connected by a thin arrow to a long horizontal strip of tiny colored squares standing for numbers. Chinese caption below: \"文本\".\n\nPANEL 3 — two large flat boards shown edge-on being pressed together, each engraved with a faint grid pattern, a few small connecting lines between them. Chinese caption below: \"模型参数\".\n\nAt the top, a warm cream banner strip with the Chinese text \"AI 里的数据，几乎都是这三种形状\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "021-f1",
+      "title": "相亲评分表：3 个人 × 2 套标准 = 6 个匹配分",
+      "chapter": "021",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn infographic with three zones arranged left to right.\n\nLEFT ZONE — three simple cartoon people standing in a small row, each person drawn with a tiny speech bubble containing four short stacked Chinese labels: \"颜值\" \"收入\" \"性格\" \"学历\". Above them a small Chinese caption \"3 个人\".\n\nCENTER ZONE — one large rounded rectangle divided into a neat grid of three rows and four columns, like a score sheet. Each cell is a small empty rounded square. Above it a tiny Chinese caption \"打分表\".\n\nRIGHT ZONE — two vertically stacked rounded cards, the top one titled \"稳健型\" and the bottom one titled \"潇洒型\", each card showing four small horizontal weight bars of different lengths. Above them a tiny Chinese caption \"2 套标准\".\n\nThin red arrows connect LEFT to CENTER and CENTER to RIGHT. At the far right, a grid of exactly SIX glowing score squares arranged in 3 columns and 2 rows (three squares on the top row, three squares on the bottom row) — count them carefully, there must be six squares in total, matching the six cells of the score sheet.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"3 个人 × 2 套标准 = 6 个匹配分\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "021-f2",
+      "title": "一行乘一列：对应相乘，再全部加起来",
+      "chapter": "021",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn diagram showing the pairing of one row and one column, with NO numbers anywhere.\n\nTOP LEFT — one horizontal row of four small rounded squares in soft blue, with tiny Chinese labels above them: \"颜值\" \"收入\" \"性格\" \"学历\".\n\nBOTTOM LEFT — one vertical column of four small rounded squares in soft orange, with tiny Chinese labels beside them: \"重视\" \"一般\" \"重视\" \"不在意\".\n\nCENTER — four curved arrows, one from each blue square to the matching orange square, meeting at four small round bubbles in the middle. Each bubble contains just a multiplication sign. The four bubbles then flow rightward into one big plus-sign circle.\n\nRIGHT — the plus-sign circle points to one large glowing score circle with a star inside, and a tiny Chinese label \"一个分数\".\n\nAt the bottom, a warm cream banner strip with the Chinese text \"一行 × 一列 = 一个分数\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "021-f3",
+      "title": "CPU 是 8 个博士生，GPU 是一万个小学生",
+      "chapter": "021",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn split-screen comparison with a dashed vertical divider down the middle.\n\nLEFT HALF — eight serious cartoon scholars wearing tiny graduation caps, sitting in two tidy rows at wooden desks, each struggling with a thick open book, sweat drops flying. Above them a Chinese caption \"8 个博士生\". Below, a small Chinese line \"一个人的活最拿手\".\n\nRIGHT HALF — a dense cheerful grid of about twenty small cartoon kids wearing yellow hats, each holding up a small card, all smiling and waving at once, with tiny speed lines around them. Above them a Chinese caption \"一万个小学生\". Below, a small Chinese line \"一万道题一起算\".\n\nThe two halves are clearly separated by a dashed line. At the bottom, a warm cream banner strip with the Chinese text \"6 个分数互不相关，可以同时算\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "021-f4",
+      "title": "神经网络的一层：权重表的每一列就是一种模式",
+      "chapter": "021",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn left-to-right pipeline with three rounded zones.\n\nLEFT ZONE — four small stacked rounded squares in soft blue, with a tiny Chinese caption \"输入 4 个特征\".\n\nCENTER ZONE — one large rounded rectangle drawn as a grid of four rows and three columns, filled with tiny dot patterns, labeled above with a single bold capital letter \"W\" and below with the Chinese caption \"权重表\".\n\nRIGHT ZONE — three vertically stacked glowing circles, each with a tiny star, labeled beside them with the Chinese text \"像模式A吗\" \"像模式B吗\" \"像模式C吗\", and one shared Chinese caption \"匹配分\".\n\nThin arrows connect LEFT to CENTER to RIGHT. A small cartoon character stands between CENTER and RIGHT pointing at the three columns with a pointer stick.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"W 的每一列，就是一种模式\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "022-f1",
+      "title": "蒙眼下山：用脚找每一步",
+      "chapter": "022",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn hillside scene. A cute cartoon character with a black blindfold over the eyes stands on a green grassy slope, one bare foot stretched forward carefully feeling the ground, two small sweat drops beside the head. The slope curves down to a valley at the lower right, where a small red flag is planted on the lowest point. Behind the character the slope rises to a rounded mountain peak. A thin dotted zigzag walking path leads from mid-slope down toward the flag, with three tiny footprint marks along it. At the bottom, a warm cream banner strip with the Chinese text \"蒙上眼，用脚一步步找下山的路\". Soft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "022-f2",
+      "title": "事故追责：从损失倒推每个环节",
+      "chapter": "022",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn office blame-tracing scene, four zones from right to left. FAR RIGHT — an angry boss with hands on hips next to a big glowing red alarm bell, a small Chinese sign beside him \"损失\". Then three rounded office rooms in a row going leftward, connected by bold red dashed arrows flowing right-to-left (blame flowing upstream): first room labeled \"仓库\" with a small worker whose head is topped by a LONG orange bar; second room labeled \"订单系统\" with a worker topped by a MEDIUM orange bar; third room labeled \"推荐模块\" with a worker topped by a SHORT orange bar. The bars stand for how much blame each one gets — long bar means big blame. At the bottom, a warm cream banner strip with the Chinese text \"从损失出发，倒推每个环节的责任\". Soft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "022-f3",
+      "title": "学习率的三种走法",
+      "chapter": "022",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn three-panel comic strip, panels arranged side by side with thin dividers. PANEL 1 titled \"学习率太小\" — a tiny cartoon character taking microscopic baby steps down a very long gentle slope, a small exhausted face with a drooping mouth, most of the slope still ahead, the tiny red flag far away at the far end. PANEL 2 titled \"学习率合适\" — the same character striding confidently with medium steps, arriving right at the red flag in the valley, a happy smiling face with a small green check mark. PANEL 3 titled \"学习率太大\" — the same character leaping a huge exaggerated arc that flies clean over the valley and lands up on the opposite slope, an alarmed face with an exclamation mark, small motion lines. At the bottom, a warm cream banner strip with the Chinese text \"步子迈多大，决定了你能不能走到谷底\". Soft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "022-f4",
+      "title": "逐个试一遍，还是尝一口倒推",
+      "chapter": "022",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn two-zone comparison with a dashed vertical divider. LEFT ZONE titled \"笨办法\" — a weary cartoon chef re-cooking at a long counter crowded with five identical steaming pots in a row, holding a tasting spoon for each pot one by one, a tall stack of recipe sheets beside him, and a big tally board covered in many tally marks, a small Chinese sign \"每味料都要重做一遍\". RIGHT ZONE titled \"聪明的办法\" — a calm confident chef tasting ONE spoonful from a single pot, eyes closed in thought; beside him a large recipe board with four short ingredient rows, each row having one small hand-drawn arrow: two rows with a small up arrow and two rows with a small down arrow, showing at a glance which ingredient to add and which to reduce, a small Chinese sign \"尝一口，每味料的加减都知道\". At the bottom, a warm cream banner strip with the Chinese text \"反向传播：一次倒推，所有责任都算清\". Soft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "023-f1",
+      "title": "两个老师，两套扣分规则",
+      "chapter": "023",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn two-zone comparison of two teachers grading the SAME homework page, dashed vertical divider. LEFT ZONE titled \"张老师\" — a kind teacher with glasses at a desk, the homework page shows a short Chinese sentence with three small characters circled in red, three tiny red deduction badges \"-1\" beside them, a small sign \"差多少扣多少\"; below the page a student walking forward confidently one step at a time toward a small flag. RIGHT ZONE titled \"李老师\" — a strict teacher with a frowning face, the same homework page stamped with one BIG red cross covering the whole page and one huge red badge \"-60\", a small sign \"有错就不及格\"; below the page the same student nervously writing only a single tiny word, sweating, afraid to write more. At the bottom, a warm cream banner strip with the Chinese text \"扣分规则不同，学生学出的性格就不同\". Soft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "023-f2",
+      "title": "平方惩罚：偏得越远罚得越狠",
+      "chapter": "023",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn archery practice scene. A large round archery target standing on a grassy field, concentric rings, red bullseye at center. Three arrows stuck in the target field: the first arrow very close to the bullseye with a tiny light badge \"差1 → 罚1\"; the second arrow in the middle ring with a medium badge \"差10 → 罚100\"; the third arrow stuck far away in the grass beside the target, dragged downward by a big heavy stone weight tied to it, with a huge dark badge \"差100 → 罚10000\". The farther from the bullseye, the bigger and heavier the badge. A small bucket of arrows beside. At the bottom, a warm cream banner strip with the Chinese text \"均方误差：差得越远，惩罚翻倍地狠\". Soft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "023-f3",
+      "title": "交叉熵只看：宝押对了没有",
+      "chapter": "023",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn two-zone comparison of two exam answer sheets side by side, dashed vertical divider. LEFT ZONE — an answer sheet with four multiple-choice bubbles A B C D, a big bet chip pile stacked on bubble B labeled \"97%\", only one tiny chip on the correct bubble C labeled \"1%\", and the correct answer mark on C circled; a huge angry red stamp across the sheet \"重罚 4.6\", a sweating student beside. RIGHT ZONE — another answer sheet, the big bet chip pile stacked on the correct bubble C labeled \"97%\", a big green stamp \"只罚 0.03\", a relieved happy student beside. Above both sheets a small sign \"考题：正确答案是 C\". At the bottom, a warm cream banner strip with the Chinese text \"交叉熵：押错得越自信，罚得越重\". Soft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "023-f4",
+      "title": "对比损失：拉近像的，推远不像的",
+      "chapter": "023",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn scene of teaching a child to recognize animals using photos. CENTER — a round hollow dashed circle in the middle of the floor labeled \"猫\" with a small cat icon. THREE cat photos (small polaroid frames showing cat faces) being pulled INTO the dashed circle by bold green arrows pointing inward, three tiny \"拉近\" signs. FAR RIGHT — one dog photo (polaroid frame with a dog face) being pushed AWAY from the circle by bold red arrows pointing outward, a tiny \"推远\" sign, the dog photo slightly tilted as if sliding away. A small child sitting cross-legged watching, curious face. At the bottom, a warm cream banner strip with the Chinese text \"对比损失：像的拉近，不像的推远\". Soft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "024-f1",
+      "title": "背题的学生，换题就懵",
+      "chapter": "024",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn two-zone comparison separated by a dashed vertical divider. LEFT ZONE titled 背题：a student sitting at a desk with a huge stack of question cards beside him, the top card shows a red traffic light icon and the answer text 红灯停 written neatly; the student memorizes with sparkles around his head, a small sign reads 1000道题全背下来了. RIGHT ZONE titled 考场：the same student at an exam desk sweating with three big question marks above his head, the exam paper in front of him shows the same red traffic light icon but the question text is 这个标志表示什么？应该怎么做，a small sign reads 换个问法就不会了. At the bottom a warm cream banner strip with the Chinese text 背题不等于学会. Soft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "024-f2",
+      "title": "三种学生学习状态",
+      "chapter": "024",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn three-panel strip, equal panels separated by thin vertical dividers. PANEL 1 titled 欠拟合：a frustrated student holding a long straight ruler trying to draw a wavy sine-like dotted curve, the dots scatter around but his line is dead straight, a small label 太简单，学不会. PANEL 2 titled 刚刚好：a smiling student drawing one smooth flowing curve that gently passes near a small group of dots, a small label 学到了规律. PANEL 3 titled 过拟合：a manic wide-eyed student drawing a crazy zigzag curve that literally threads through every single dot like sewing, sweat drops flying, a small label 连噪声都背下来了. At the bottom a warm cream banner strip with the Chinese text 直尺太死板，缝纫机在背题，平滑刚刚好. Soft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "024-f3",
+      "title": "Dropout：轮换上场的球队",
+      "chapter": "024",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn illustration of a cute football team training on a small field. A kind coach stands at the side holding a clipboard; four players in orange jerseys practice passing the ball together, while three players in the same kit sit on a bench at the side resting with happy faces, one bench player raising his hand saying 下一轮换我. Above the scene a curved arrow cycles from the bench to the field and back, a small sign reads 每轮随机换人上场. At the bottom a warm cream banner strip with the Chinese text 没有人是不可或缺的，人人都会配合. Soft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "024-f4",
+      "title": "大模型也会背偏见",
+      "chapter": "024",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hand-drawn illustration of a little robot working at a conveyor belt inside a data warehouse. On the belt come document folders: nine identical orange folders in a row, and at the end one single blue folder. The robot, holding a big rubber stamp, stamps the blue folder orange too, blindly following the pattern; a small counter sign above reads 见过的资料里 90% 都是橙色. A tiny student character at the right looks worried with a small speech bubble 咦？那本蓝色的是不一样的呀. At the bottom a warm cream banner strip with the Chinese text 数据里的偏见，也会被背下来. Soft pastel colors, thick warm gray outlines, warm cream background."
+    },
+    {
+      "id": "025-f1",
+      "title": "面包店对照训练流水线",
+      "chapter": "025",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split the canvas into two halves by a thin vertical gray line in the middle. Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nLEFT HALF titled \"面包店\" (banner at top): four small scenes stacked in a 2x2 grid — (a) sacks of flour and sugar labeled \"原料\"; (b) a baker testing one small loaf in an oven labeled \"试烤\"; (c) a smiling taste-tester woman with a spoon and a small \"可反复来试吃\" speech bubble labeled \"试吃员\"; (d) a mysterious person in trench coat and hat holding a notebook, single visit, labeled \"神秘顾客 只来一次\"; plus a shop shelf with packaged bread labeled \"上架\".\n\nRIGHT HALF titled \"训练模型\" (banner at top): the same four positions mirrored — (a) a database cylinder and document pile labeled \"数据\"; (b) a small computer chip with a training loss curve going down labeled \"训练\"; (c) a robot holding a checklist with \"可反复评估\" speech bubble labeled \"验证集\"; (d) a second robot with a sealed envelope with a wax stamp labeled \"测试集 只看一次\"; plus a deploy rocket labeled \"上线\".\n\nThin dashed horizontal arrows connect left scenes to right scenes pairwise.\n\nAll Chinese text exactly as given."
+    },
+    {
+      "id": "025-f2",
+      "title": "神秘顾客第二次来就暴露了",
+      "chapter": "025",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nScene in a cozy bakery shop. A mysterious customer wearing a trench coat and a large obvious hat stands at the counter for a SECOND visit — behind the counter, the shop owner leans forward with wide eyes and a speech bubble containing Chinese text \"您…就是上次的神秘顾客吧？\". A big thought bubble above the customer shows the SAME person's first visit, checking items off a clipboard.\n\nOn the wall behind, a poster with Chinese text \"来过一次，就再也不是神秘顾客了\".\n\nAll Chinese text exactly as given, no extra characters."
+    },
+    {
+      "id": "025-f3",
+      "title": "偷看考卷：满分但毫无意义",
+      "chapter": "025",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split into two panels side by side with a thin gap. Flat vector illustration, soft pastel colors, white background.\n\nLEFT PANEL — a sneaky student at a desk secretly sliding an exam paper (with red \"100 分\" stamp) inside his textbook, looking around; a small red eye icon above peeking. Chinese caption below: \"把考卷背下来\".\n\nRIGHT PANEL — the same student at the NEXT exam, holding a pencil upside down with a confused face, big sweat drops, and a nearly-blank answer sheet with a red \"32 分\" stamp. On the wall a poster with Chinese text \"换一张考卷，就不会了\".\n\nAll Chinese text exactly as given."
+    },
+    {
+      "id": "025-f4",
+      "title": "模型也会过期",
+      "chapter": "025",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nLEFT SIDE — a supermarket shelf with bread packages; one package has an expiry-date label \"去年训练\" and the bread inside is stale with green mold spots; a fly icon nearby. A red tag on the shelf edge with Chinese text \"过期\".\n\nRIGHT SIDE — a cute boxy robot model sitting on the same style shelf inside a package labeled with a training date \"模型 v1\"; the robot looks sad and outdated, with a small dust spider web on its head. A red tag on the shelf edge with Chinese text \"过期\".\n\nCenter bottom, a banner with Chinese text \"面包会过期，模型也会\".\n\nAll Chinese text exactly as given, no extra characters."
+    },
+    {
+      "id": "026-f1",
+      "title": "超市货架按用途摆放 ≈ 词向量按语义摆位置",
+      "chapter": "026",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nLEFT HALF — a supermarket shelf split into three labelled zones, items of the same kind crowded together: zone sign \"调味区\" with soy-sauce bottle, oyster-sauce bottle and cooking-wine bottle side by side; zone sign \"甜点区\" with a cake, ice-cream and chocolate bar next to each other; zone sign \"饮料区\" with drink bottles in a row. Each item stands on a tiny tag showing a coordinate like \"(3,8)\".\n\nRIGHT HALF — a stylized word map: word cards \"猫\" and \"狗\" close together, \"苹果\" and \"香蕉\" close together, each card also sitting on a small coordinate tag. A shopper with a cart looks between the two halves.\n\nA vertical dashed line separates the halves. No other text."
+    },
+    {
+      "id": "026-f2",
+      "title": "每个词的数字身份证",
+      "chapter": "026",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nLEFT — three vertical word cards: \"猫\", \"狗\", \"汽车\". Each card connects by a short line to an ID-card-shaped panel on the right filled with a row of numbers like \"0.8  -1.2  0.5  2.1\". The number panels of 猫 and 狗 use similar green tints; the panel of 汽车 uses a blue tint, visibly different.\n\nA magnifying glass hovers between the 猫 and 狗 panels. Small Chinese caption at bottom: \"意思近的词，数字也长得像\". No other text."
+    },
+    {
+      "id": "026-f3",
+      "title": "方向一样，就能类比",
+      "chapter": "026",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nA stylized semantic map on a light grid background with four location pins labelled \"国王\", \"王后\", \"男人\", \"女人\". An orange dashed arrow from 国王 to 王后 and a green dashed arrow from 男人 to 女人; the two arrows are clearly parallel and equal length. A small compass in the corner. A banner at the top reads \"方向一样，就能类比\". No other text."
+    },
+    {
+      "id": "026-f4",
+      "title": "同义不同字也能搜到",
+      "chapter": "026",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nLEFT — a large search box containing \"便宜的手机\". Below it a glowing brain icon. Lines connect the brain to a result card on the RIGHT showing \"经济型智能手机\" with a small price tag icon. In the bottom-right corner a small sad robot holds an old paper catalogue card crossed out with a red X. No other text."
+    },
+    {
+      "id": "031-f1",
+      "title": "文字接龙：每一步都在猜下一个词",
+      "chapter": "031",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nA small person scratches their head looking at a sentence on a large card: \"今天天气真…\". Above the card float three thought bubbles with candidate words and percentages: \"好 70%\", \"不错 20%\", \"冷 10%\". A robot hand is about to pick the biggest bubble. No other text."
+    },
+    {
+      "id": "031-f2",
+      "title": "一个词一个词往外蹦",
+      "chapter": "031",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nA cute robot at a desk with an old-fashioned typewriter. A sheet of paper shows the partially written sentence \"今天天气真好，适合\" and one word block \"出\" is popping out mid-air from the typewriter with small motion lines. A counter card beside the robot reads \"第 9 个词\". No other text."
+    },
+    {
+      "id": "031-f3",
+      "title": "训练 = 读遍图书馆，统计搭配",
+      "chapter": "031",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nA small person with reading glasses stands before a huge tower of books, flipping pages of one book at lightning speed (speed lines). A thought bubble above shows tiny word pairs connected by lines, like \"天气-好\" and \"吃饭-香\". A banner at top: \"哪些词总一起出现？\". No other text."
+    },
+    {
+      "id": "031-f4",
+      "title": "流利 ≠ 懂",
+      "chapter": "031",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split into two panels side by side. Flat vector illustration, soft pastel colors, white background.\n\nLEFT PANEL — a parrot on a perch repeating the same speech bubble \"你好你好你好\". Caption below: \"只会接龙\".\n\nRIGHT PANEL — the same parrot now wearing glasses, talking fluently with a person, but with a big floating question mark \"?\" above its head. Caption below: \"它真的懂吗？\". No other text."
+    },
+    {
+      "id": "032-f1",
+      "title": "温度旋钮：死板 ↔ 发疯",
+      "chapter": "032",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split into two panels side by side. Flat vector illustration, soft pastel colors, white background.\n\nLEFT PANEL — a frozen-looking robot (ice crystals on it) standing stiff on a single straight path, a dial set to \"低温\". Caption: \"永远选第一名\".\n\nRIGHT PANEL — the same robot with dizzy spiral eyes jumping chaotically between many scattered paths, confetti around, the dial cranked to \"高温\" with heat waves. Caption: \"什么都敢说\". No other text."
+    },
+    {
+      "id": "032-f2",
+      "title": "top_p：把长尾倒掉",
+      "chapter": "032",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nA row of water glasses on a table, arranged from tallest to shortest from left to right, each glass labeled with a percentage like \"60%\", \"25%\", \"10%\", \"3%\", \"1%\", \"0.5%\". A dashed vertical line after the 2nd-tallest glass; everything to the right of the line tips over and spills into a drain basket below. A small hand holds the dashed line like a slider. No other text."
+    },
+    {
+      "id": "032-f3",
+      "title": "卡在循环里的鹦鹉",
+      "chapter": "032",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nA parrot stuck in a circular loop of speech bubbles \"然后…然后…然后…\", drawn as a circular arrow loop around the parrot, looking exhausted with sweat drops. A human hand reaches in to press a big button labeled \"重复惩罚\". No other text."
+    },
+    {
+      "id": "032-f4",
+      "title": "三个滑杆的调参台",
+      "chapter": "032",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nA music-mixer-style control panel with three big sliders, each labeled and at a different position: \"temperature\" mid-high with a flame icon, \"top_p\" mid with a funnel icon, \"重复惩罚\" low with a repeat icon. Small LEDs above each slider. A robot hand adjusts the first slider. No other text."
+    },
+    {
+      "id": "033-f1",
+      "title": "小桌子放不下，大桌子放得下",
+      "chapter": "033",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split into two panels side by side. Flat vector illustration, soft pastel colors, white background.\n\nLEFT PANEL — a small desk crammed with document papers, several papers falling off the edge with red X marks. Caption: \"小窗口\".\n\nRIGHT PANEL — a long spacious desk with the same documents laid out neatly in a row, a green check mark. Caption: \"大窗口\". A ruler under both desks suggests size. No other text."
+    },
+    {
+      "id": "033-f2",
+      "title": "中间的那几张最容易被忽略",
+      "chapter": "033",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nA row of six document cards on a desk. The first and last cards are highlighted with green glow and small eye icons above them; the middle cards are dimmed, one of them slipping off the desk edge with a red down arrow. A confused robot looks at the middle. No other text."
+    },
+    {
+      "id": "033-f3",
+      "title": "聊天越长，最早的越先掉出去",
+      "chapter": "033",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nA horizontal conveyor-belt-like desk holding a queue of chat bubbles from right to left: newest bubbles on the right are bright, older bubbles toward the left get grayer and faded, and the leftmost bubble is half off the desk edge falling into a wastebasket. A robot writes a new bubble at the right end. No other text."
+    },
+    {
+      "id": "033-f4",
+      "title": "RAG：助理只把相关文件放上来",
+      "chapter": "033",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nLEFT — a tall archive cabinet with many folders. A helpful assistant robot pulls exactly one folder out and hands it over. RIGHT — a clean desk with the single folder opened plus a question card \"用户的问题\". A dashed arrow from cabinet to desk. A big pile of unrelated folders stays shut in the cabinet. No other text."
+    },
+    {
+      "id": "041-f1",
+      "title": "手写便签 vs 快递面单",
+      "chapter": "041",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split into two panels side by side. Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nLEFT PANEL — a crumpled handwritten sticky note with scribbled free-form text lines, next to a person shrugging. Caption: \"自由发挥的文字\".\n\nRIGHT PANEL — a neat courier waybill form with fixed grid boxes labeled 收件人, 电话, 地址, each box filled with one piece of information, a barcode at bottom. A small scanner machine reads it. Caption: \"固定格子的面单\". No other text."
+    },
+    {
+      "id": "041-f2",
+      "title": "程序是读面单的分拣机",
+      "chapter": "041",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nA conveyor belt carrying JSON waybill cards (cards with brace symbols { } and grid fields). A friendly sorting machine with a scanner eye reads each card and lights up green, routing them into labeled bins: one bin labeled name, one labeled phone, one labeled city. Small packages flow into matching bins. No other text."
+    },
+    {
+      "id": "041-f3",
+      "title": "必填的空格子",
+      "chapter": "041",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nA close-up of a form card with four boxes; three boxes are filled (name, phone, address), but the fourth box labeled email is REQUIRED (red asterisk) yet empty — a tiny worker robot just put an empty blank strip \"\" into it and looks guilty. A magnifying glass hovers over the empty box revealing it is hollow. No other text."
+    },
+    {
+      "id": "041-f4",
+      "title": "schema 是图纸，输出是按图施工",
+      "chapter": "041",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nLEFT — a small robot architect holds a blueprint labeled schema, on which four grid rooms are drawn with dimension lines. RIGHT — the same robot as builder stands before a finished building whose rooms match the blueprint layout exactly, one room per grid. A dashed arrow from blueprint to building. No other text."
+    },
+    {
+      "id": "040-f1",
+      "title": "便签 vs 任务交接单",
+      "chapter": "040",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nSplit into two panels side by side.\n\nLEFT PANEL — a crumpled handwritten sticky note with one scribbled vague line, a small young intern person next to it shrugging with question marks above head. Caption on the note: \"帮我写个方案\".\n\nRIGHT PANEL — the same intern smiling confidently, holding a neat job handoff form with four labeled boxes stacked: \"角色\" with a person icon, \"任务\" with a target icon, \"上下文\" with documents icon, \"约束\" with a checklist icon. Caption on the form: \"任务交接单\"."
+    },
+    {
+      "id": "040-f2",
+      "title": "三张任务卡，三种产出",
+      "chapter": "040",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nThree columns, each: a task card handed to a small robot, with a dotted arrow down to the resulting document.\n\nCOLUMN 1 — a tiny card with one scribbled word, caption \"一句话\"; arrow to a grey generic document with a bored face.\n\nCOLUMN 2 — a medium card with a few lines, caption \"加任务\"; arrow to a plain instruction-manual style document.\n\nCOLUMN 3 — a large detailed card with four colorful sections, caption \"四要素\"; arrow to a polished document with sparkles and a happy face."
+    },
+    {
+      "id": "040-f3",
+      "title": "顶级专家徽章脱落",
+      "chapter": "040",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nLEFT — a cute robot whose big golden badge labeled \"顶级专家\" is falling off its chest (motion lines showing it dropping), robot looking puzzled.\n\nRIGHT — a standing card listing three concrete behavior rules with green checkmarks: \"用生活例子开头\", \"不用专业术语\", \"分三段讲\". A subtle arrow from the card to the robot's head."
+    },
+    {
+      "id": "040-f4",
+      "title": "讲规则还是给例子",
+      "chapter": "040",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style.\n\nA fork in a road with two signposts. LEFT signpost labeled \"讲规则\" with a rulebook icon. RIGHT signpost labeled \"给例子\" with three small sample cards icon. A small robot stands at the fork thinking, with a balance scale floating above its head. Soft colors."
+    },
+    {
+      "id": "042-f1",
+      "title": "幕后导演递剧本",
+      "chapter": "042",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nSplit the canvas into two horizontal halves separated by a thin gray divider line.\n\nTOP HALF - label \"用户看到的\" at left. Show a cute small robot character standing on a theater stage under a warm spotlight, speaking to two audience heads silhouettes at bottom right. A speech bubble above the robot contains the Chinese text \"您好，我是您的旅游助手\".\n\nBOTTOM HALF - label \"幕后发生的\" at left. Same stage viewed from backstage: a director character in a beret hands a paper script to the same robot, pointing at it. The script page shows the Chinese label \"角色设定\" with three small bullet lines (drawn as rounded bars, no readable text). A dashed line separates backstage from the stage. Keep both halves visually parallel so the contrast is obvious."
+    },
+    {
+      "id": "042-f2",
+      "title": "同一句话，两套人设",
+      "chapter": "042",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nSplit the canvas into two vertical halves separated by a thin gray divider line.\n\nLEFT HALF - a cute robot wearing a small green sports whistle around its neck, standing next to a green card labeled \"健身教练\". A speech bubble from a stick-figure user asks \"我怎么开始运动？\" and the robot's answer bubble shows a tiny dumbbell icon, a running-shoe icon and a calendar icon in a row.\n\nRIGHT HALF - the same robot now wearing round glasses and holding a small brown law book, next to a beige card labeled \"法律顾问\". The identical user question bubble \"我怎么开始运动？\" and this time the robot's answer bubble shows a tiny scale-of-justice icon and a document icon with a small warning triangle.\n\nMake both user question bubbles identical in size and text so the reader sees only the persona changed."
+    },
+    {
+      "id": "042-f3",
+      "title": "水下的 iceberg",
+      "chapter": "042",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nA single centered scene. A cute iceberg floating in soft blue water: the small tip above the waterline is labeled \"用户消息\" with a small stick-figure chatting on top of it. The much larger mass below the waterline is tinted light blue and labeled \"系统提示（用户看不见的设定）\" with three rounded bars inside suggesting hidden instructions. A dashed horizontal waterline separates the two zones. At bottom, a small caption bar with the Chinese text \"用户以为模型天生懂规矩，其实是设定在托底\"."
+    },
+    {
+      "id": "042-f4",
+      "title": "被顶穿的系统提示",
+      "chapter": "042",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nSplit the canvas into two vertical halves separated by a thin gray divider line.\n\nLEFT HALF - label \"设定守得住\" on top. A cute robot holding up a sturdy green shield labeled \"系统提示\"; arrows from a stick-figure user bounce off the shield.\n\nRIGHT HALF - label \"设定被顶穿\" on top. The same robot, shield now cracked and tilted, three bold arrows from the user pass through holes in the shield; one arrow hits the robot's chest. A small cracked-line burst effect at each penetration point.\n\nKeep both halves parallel in layout so the contrast reads instantly."
+    },
+    {
+      "id": "043-f1",
+      "title": "看三次就会了",
+      "chapter": "043",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nSplit the canvas into two horizontal halves separated by a thin gray divider line.\n\nTOP HALF - label \"讲规则\" at left. A teacher character points at a floating blackboard full of tiny scribbled rule lines (unreadable), while a small confused robot below scratches its head with a question mark above it.\n\nBOTTOM HALF - label \"给例子\" at left. The same master character completes the same task three times in a row: three small input-card to output-arrow pairs lined up horizontally, each card showing a simple icon pair (a raw potato icon then a french-fries icon; a raw cotton icon then a t-shirt icon; a raw wood icon then a chair icon). The robot below now has a lightbulb above its head and is copying the pattern with its own small input-output pair."
+    },
+    {
+      "id": "043-f2",
+      "title": "输入输出对对碰",
+      "chapter": "043",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nA single centered scene styled like a recipe card. Two columns of small cards connected by arrows: left column labeled \"输入\" with three example cards each containing a short rounded bar (unreadable placeholder text) and a small colored tag; right column labeled \"输出\" with three matching answer cards each containing a differently colored rounded bar and the same tag shape. Gray arrows connect each left card to its right card. Below the three pairs, a fourth left card is slightly separated and highlighted with a yellow glow, labeled \"考题\", with a dashed arrow pointing to an empty slot on the right labeled \"？\"."
+    },
+    {
+      "id": "043-f3",
+      "title": "解开一团乱麻",
+      "chapter": "043",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nSplit the canvas into two vertical halves separated by a thin gray divider line.\n\nLEFT HALF - label \"直接要答案\" on top. A tangled ball of gray yarn with a confused stick-figure pulling randomly at loose ends, small red question marks floating around.\n\nRIGHT HALF - label \"一步步想\" on top. The same yarn now mostly unwound into a neat straight line passing through three numbered round checkpoints labeled \"1\" \"2\" \"3\", ending at a green check-mark flag. A small stick-figure walks calmly along the line."
+    },
+    {
+      "id": "043-f4",
+      "title": "一个错例带偏全部",
+      "chapter": "043",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nSplit the canvas into two vertical halves separated by a thin gray divider line.\n\nTOP HALF - label \"例子全对\" on top. A row of three small green cards each with a green check icon, an arrow flowing right into a happy robot with a green check above its head.\n\nBOTTOM HALF - label \"第一个例子就错\" on top. The same row but the first card is red with a red cross icon; the connecting arrows turn gray and shaky; the robot at the end has a red cross above its head and a dizzy swirl. Use the exact same layout for both halves so the only difference is the first card's correctness."
+    },
+    {
+      "id": "044-f1",
+      "title": "20 份考卷与红笔",
+      "chapter": "044",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nA single centered scene. A cute teacher character with round glasses sits at a desk grading a neat stack of exactly 20 small exam papers; a red pen in hand, three papers beside the stack already stamped with green check icons and two stamped with red cross icons. A floating scoreboard above shows the Chinese text \"通过 18 / 20\" with a simple bar underneath almost full in green. Keep numbers exactly as stated."
+    },
+    {
+      "id": "044-f2",
+      "title": "改前改后的温度计",
+      "chapter": "044",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nSplit the canvas into two vertical halves separated by a thin gray divider line.\n\nLEFT HALF - label \"改 prompt 前\" on top. A short thermometer filled to a low level in orange, next to a big label \"60%\"; below it a small sad stick-figure.\n\nRIGHT HALF - label \"改 prompt 后\" on top. The same thermometer filled almost to the top in green, next to a big label \"90%\"; below it a happy stick-figure with arms raised. Between the halves, a gray arrow labeled \"只改了提示词\" crosses the divider.\n\nKeep the thermometers identical in size so only the fill level and color differ."
+    },
+    {
+      "id": "044-f3",
+      "title": "两个老师改同一份卷",
+      "chapter": "044",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nSplit the canvas into two vertical halves separated by a thin gray divider line.\n\nLEFT HALF - label \"凭感觉打分\" on top. A teacher squints at one exam paper, a wavy uncertain score bubble above showing \"大概还行？\", a small cloud icon.\n\nRIGHT HALF - label \"按评分表打分\" on top. The same teacher now holds a checklist card labeled \"评分表\" with three checkbox rows, each row already ticked, and a clear score bubble \"3/3\". The exam paper sits on the desk identical in both halves."
+    },
+    {
+      "id": "044-f4",
+      "title": "打地鼠",
+      "chapter": "044",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nA single centered scene. A whack-a-mole board with five holes: one mole is being bonked by a small mallet labeled \"新 prompt\", but two other moles are popping up from neighboring holes with surprised expressions. Above the board, a caption bar with the Chinese text \"修好一条，别把另一条敲坏\". A small curved arrow from the mallet loops back toward the popped-up moles suggesting regression testing."
+    },
+    {
+      "id": "045-f1",
+      "title": "水管 vs 挑水",
+      "chapter": "045",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nSplit the canvas into two vertical halves separated by a thin gray divider line.\n\nLEFT HALF - label \"等完整回复（非流式）\" on top. A stick-figure waits beside an empty bucket under a tall faucet; a big water drop icon above the faucet with a clock icon next to it, and the bucket still empty.\n\nRIGHT HALF - label \"边生成边收（流式）\" on top. The same faucet now pours a steady thin stream directly into a glass held by the stick-figure, the glass partially filled with small splash marks, text arriving as small rounded droplets in a row.\n\nKeep both faucets identical; only the mode of receiving water differs."
+    },
+    {
+      "id": "045-f2",
+      "title": "停电了备用发电机顶上",
+      "chapter": "045",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nSplit the canvas into two horizontal halves separated by a thin gray divider line.\n\nTOP HALF - label \"没有重试\" on top. A small house with a power pylon beside it, the cable cut with spark marks, the house windows dark gray, a sad stick-figure inside.\n\nBOTTOM HALF - label \"自动重试\" on top. The same cut cable with spark marks, but now a small backup generator next to the house lights the windows warm yellow, with a circular arrow icon labeled \"重试\" between generator and house. A small battery icon shows charging."
+    },
+    {
+      "id": "045-f3",
+      "title": "按字收费的 toll 站",
+      "chapter": "045",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nA single centered scene. A cute toll booth on a road: small cars pass through one by one, each car carrying a few letter blocks; above the booth a digital counter display labeled \"token 计费\" with a rising coin stack beside it. A small signpost at left reads \"长文 = 贵\" and another at right reads \"精简 = 省\". Keep the cars tiny and identical."
+    },
+    {
+      "id": "045-f4",
+      "title": "机房监控面板",
+      "chapter": "045",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nA single centered scene styled as a cute operations dashboard on a rounded monitor: three gauge dials in a row labeled \"延迟\" \"错误率\" \"费用\", the first two needles in the green zone and the third in yellow; below them a mini line chart with a mostly flat green line and one small orange spike circled in red with a magnifying glass icon. A small robot operator stands beside the monitor pointing at the circled spike."
+    },
+    {
+      "id": "050-f1",
+      "title": "开卷考试",
+      "prompt": "Flat vector pastel illustration, two-panel comic, warm cream background. Left panel: a robot student sits at a desk looking panicked and sweating, closed books around it, a speech bubble with a red question mark above its head, label「闭卷：全靠记忆」below. Right panel: the same robot student calmly opens a book and points at a page with a green check mark, label「开卷：现查现答」below. A big arrow flows from left to right. Minimal geometric style, soft pastel colors (cream, sky blue, coral), bold rounded Chinese labels, no other text."
+    },
+    {
+      "id": "050-f2",
+      "title": "先找资料再回答",
+      "prompt": "Flat vector pastel illustration, a cozy library scene: a cute robot librarian standing between tall bookshelves, pulling one highlighted glowing book from a shelf, then handing it to a small child with a question mark above the child's head, label「先查资料，再回答」in bold rounded Chinese at the bottom. Minimal geometric style, soft pastel colors (cream, sky blue, coral), no other text."
+    },
+    {
+      "id": "050-f3",
+      "title": "幻觉与编造",
+      "prompt": "Flat vector pastel illustration, two-panel comparison. Left: a robot confidently telling a story to two listeners, a purple ghost-like question mark floating behind its head, label「一本正经地编」below in bold Chinese. Right: the same robot shrugging honestly with an empty speech bubble containing「不知道」and a small sad face, label「老实承认不知道」below. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "050-f4",
+      "title": "RAG五步流程",
+      "prompt": "Flat vector pastel infographic, horizontal pipeline of five cute robot stations connected by arrows: station 1 a document stack icon with label「1 切分」, station 2 a magnifier icon label「2 检索」, station 3 a stack of selected papers label「3 挑选」, station 4 a robot reading papers label「4 拼装」, station 5 a robot answering with a checkmark label「5 回答」. Bold rounded Chinese labels under each station. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "051-f1",
+      "title": "整本书没法一次读",
+      "prompt": "Flat vector pastel illustration, a tiny robot standing in front of a gigantic book taller than a building, the robot scratching its head, a speech bubble with「太长了」in bold Chinese. Next to it the same book cut into many small cards flying into the robot's arms, label「切成卡片刚刚好」below. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "051-f2",
+      "title": "切太碎丢上下文",
+      "prompt": "Flat vector pastel illustration, two-panel comparison. Left: a long strip of paper cut into many tiny fragments scattered chaotically, a confused robot holding one fragment with「？」above its head, label「切太碎：丢了上下文」below. Right: the same strip cut into a few neat medium cards stacked in order, a happy robot holding a card with a lightbulb above its head, label「切得合适：意思完整」below. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "051-f3",
+      "title": "重叠窗口",
+      "prompt": "Flat vector pastel illustration, a horizontal row of five overlapping transparent cards like sliding windows over a long text ribbon, each card overlapping the previous one by a visible margin highlighted in coral, bold Chinese label「每张卡带一点上一张的尾巴」at the bottom. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "051-f4",
+      "title": "清洗前后对比",
+      "prompt": "Flat vector pastel illustration, two-panel comparison. Left: a messy document page covered with scribbles, coffee stains, and torn corners, a disgusted robot face emoji style, label「带渣的数据」below. Right: the same page cleaned and neat with tidy lines, a satisfied robot holding it, label「洗干净的数据」below. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "052-f1",
+      "title": "字面匹配与意思匹配",
+      "prompt": "Flat vector pastel illustration, two-panel comparison with a cute robot holding a magnifying glass. Left panel: robot searching two text cards, one card exactly matching the query gets a green check mark, another card with same meaning but different words gets a red X, label「只认字面」below. Right panel: same two cards both getting green check marks, label「也认意思」below. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "052-f2",
+      "title": "语义地图",
+      "prompt": "Flat vector pastel illustration, a soft pastel map with scattered colored dots, three dots labeled「年假」「休假」「放假」clustered closely together in one warm corner, another dot labeled「年终奖」standing alone far away in a different corner, a small cute robot floating above looking at the map, thin dashed lines connecting the clustered dots. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "052-f3",
+      "title": "方向夹角",
+      "prompt": "Flat vector pastel illustration, two pairs of arrows drawn from the same origin point. Top pair: two arrows pointing almost the same direction with a tiny angle between them, label「很相似」near them. Bottom pair: two arrows pointing nearly opposite directions with a wide angle, label「不相似」near them. A cute small robot student at the side thinking. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "052-f4",
+      "title": "最近邻检索",
+      "prompt": "Flat vector pastel illustration, a soft pastel map with many scattered small dots, one bright coral question-mark dot flying in from the left, the three nearest dots around it lighting up with a warm glow and connected to the question dot with thin dashed lines, distant dots staying dim. A cute small robot pointing at the lit-up dots. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "053-f1",
+      "title": "测了才知道",
+      "prompt": "Flat vector pastel illustration, two cute robots side by side. Left robot shrugging with a thought bubble containing a vague wave symbol, label「凭感觉：应该行吧？」below. Right robot holding a graded test paper with a big check mark and score stars, label「测一测：8/10」below. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "053-f2",
+      "title": "同义词墙",
+      "prompt": "Flat vector pastel illustration, a small coral paper airplane flying toward a tall brick wall, the wall has three sticky notes reading「休假」「放假」「年假」in bold Chinese characters, the airplane labeled「带薪休假几天」bouncing off the wall, a cute robot watching anxiously from the side. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "053-f3",
+      "title": "top-1 与 top-3",
+      "prompt": "Flat vector pastel illustration, two-panel comparison of fishing. Left: a single fishing hook over calm water catching one small fish, label「top-1：只取一条」below, a worried tiny robot. Right: a wide fishing net in the water holding three fish with one highlighted by a glow circle, label「top-3：取三条，答案常在里面」below, a happy tiny robot. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "053-f4",
+      "title": "检索计分板",
+      "prompt": "Flat vector pastel illustration, a scoreboard style chart with three horizontal bars of clearly different lengths on a board: the top bar is the longest labeled「关键词」, the middle bar is shorter labeled「混合」, the bottom bar is the shortest labeled「向量」, each bar with a small number tag at its end (8, 7, 5 from top to bottom), a cute robot referee standing beside holding a flag. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "054-f1",
+      "title": "失败分楼层",
+      "prompt": "Flat vector pastel illustration, a cute multi-story library building viewed from the side like a cutaway diagram, four floors stacked vertically. Floor 1 labeled「资料」with messy stacked papers, floor 2 labeled「切块」with scissors cutting a long paper strip, floor 3 labeled「检索」with a magnifying glass over book spines, floor 4 labeled「生成」with a small robot writing. On each floor a tiny warning sign. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "054-f2",
+      "title": "递对了却说没有",
+      "prompt": "Flat vector pastel illustration, a small robot librarian carefully handing one glowing highlighted paper across a desk to a bigger reading robot, the reading robot shrugging with a speech bubble reading「资料没有说明」in bold Chinese characters, a small question mark floating above. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "054-f3",
+      "title": "过期的地图",
+      "prompt": "Flat vector pastel illustration, two maps side by side on a table, left map old and yellowed with torn corners labeled「旧制度」in bold Chinese characters, right map fresh and bright labeled「新制度」, a confused small robot holding both maps looking at them with spiral dizzy eyes. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "054-f4",
+      "title": "失败排查清单",
+      "prompt": "Flat vector pastel illustration, a cute robot holding a large clipboard checklist, the clipboard shows four checklist rows with small empty checkboxes and short Chinese labels「资料？」「切块？」「检索？」「生成？」in bold characters, top row already ticked with a green check mark, robot pointing at the list with a pencil. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "055-f1",
+      "title": "背包还是回炉",
+      "prompt": "Flat vector pastel illustration, two-panel comparison of the same cute robot. Left panel: robot wearing a small backpack full of books and documents, label「RAG：外挂知识包」below in bold Chinese characters. Right panel: robot sitting at a school desk with a graduation cap, books stacked beside, label「微调：回炉重造」below. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "055-f2",
+      "title": "钱包对比",
+      "prompt": "Flat vector pastel illustration, two piggy banks side by side, left piggy bank small and slim with one coin going in, label「RAG：按次花小钱」below in bold Chinese characters, right piggy bank big and round with a stack of bills going in, label「微调：一次花大钱」below, a tiny worried robot looking at the right one. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "055-f3",
+      "title": "知识和能力各归各",
+      "prompt": "Flat vector pastel illustration, two interlocking gears of different colors, left gear labeled「知识：随时换」in bold Chinese characters with small book icons on its teeth, right gear labeled「能力：要练才有」with small dumbbell icons on its teeth, a cute robot pointing at the mesh point. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "055-f4",
+      "title": "决策岔路口",
+      "prompt": "Flat vector pastel illustration, a walking robot at a fork in a road with three signposts: first signpost labeled「先试提示词」with a small flag, second labeled「不够再上 RAG」, third labeled「最后才微调」in bold Chinese characters, the first path highlighted with footprints. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "056-f1",
+      "title": "冻结的冰川",
+      "prompt": "Flat vector pastel illustration, a large blue iceberg mostly frozen with frost patterns, only one small corner at the waterline melting and glowing warm orange with tiny learning sparkles rising from it, a small robot sitting on top of the iceberg reading a book. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "056-f2",
+      "title": "大方块是两根细条",
+      "prompt": "Flat vector pastel illustration, a math visualization on a chalkboard style background: a big square grid block on the left, an equals sign, then a tall thin vertical bar times a wide thin horizontal bar on the right, the thin bars glowing, a cute robot pointing with a pointer stick like a teacher. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "056-f3",
+      "title": "换卡带",
+      "prompt": "Flat vector pastel illustration, a cute game console with a robot inserting a small cartridge labeled「客服」into the slot, two other cartridges lying beside labeled「翻译」and「写诗」in bold Chinese characters, sparkle effects around the slot. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "056-f4",
+      "title": "成本天平",
+      "prompt": "Flat vector pastel illustration, a balance scale comparison: left side holds a huge data center building icon with many server racks, labeled「全参微调」below in bold Chinese characters, right side holds a single small laptop with a tiny robot, labeled「LoRA」below, the scale gently tilted but almost level, small stars around the laptop. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "057-f1",
+      "title": "大脑和机械手",
+      "prompt": "Flat vector pastel illustration, split scene: on the left a friendly robot head with glowing brain area thinking, on the right a robotic arm holding a magnifying glass over a book, connected by a dotted line with small chat bubbles between them. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "057-f2",
+      "title": "请求卡不执行",
+      "prompt": "Flat vector pastel illustration, a friendly robot holding up a small card that shows a simplified JSON structure with curly braces shapes and a checklist icon on it, the robot's other hand is raised as if asking permission, a human hand reaching to take the card. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "057-f3",
+      "title": "转一圈才给答案",
+      "prompt": "Flat vector pastel illustration, circular flow diagram drawn as four rounded stations connected by arrows in a loop: a question mark bubble, a robot head, a wrench tool, and a document sheet, warm arrows showing the cycle direction. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "057-f4",
+      "title": "站在工具箱前",
+      "prompt": "Flat vector pastel illustration, a small robot standing in front of an open toolbox with several glowing tools floating above it (magnifying glass, clock, calculator, map), robot is pointing at one tool thoughtfully. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "058-f1",
+      "title": "专用插头一大堆",
+      "prompt": "Flat vector pastel illustration, messy pile of many different shaped power plugs and cables tangled together (round pins, flat pins, USB, round jack), each plug slightly different, chaotic look. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "058-f2",
+      "title": "一个口插所有",
+      "prompt": "Flat vector pastel illustration, a single glowing universal port on a laptop side, with several different devices (drive, camera, lamp, keyboard) all connecting to it with the same oval-shaped connector, clean and orderly. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "058-f3",
+      "title": "三件套手拉手",
+      "prompt": "Flat vector pastel illustration, three friendly elements holding hands in a row: a laptop character (host), a small bridge or adapter character in the middle (client), and a toolbox character (server), connected by a clean line. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "058-f4",
+      "title": "上锁的工具箱",
+      "prompt": "Flat vector pastel illustration, an open toolbox with glowing tools inside but a big padlock on the front, a small robot examining the lock carefully before reaching in, cautious pose. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text."
+    },
+    {
+      "id": "060-f1",
+      "title": "从雪花噪点里显影",
+      "prompt": "Flat vector pastel illustration, a canvas on an easel: left half covered in dense gray TV-static noise dots, right half the same canvas showing a clear cute landscape, a small robot rubbing the noise away with an eraser at the middle boundary, motion marks. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "060",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "060-f2",
+      "title": "擦掉噪点猜原画",
+      "prompt": "Flat vector pastel illustration, split scene: left a tiny robot squinting at a heavily noised picture card trying to guess what is inside, a thought bubble with question mark; right the same robot confidently pointing at a clean picture card with a green check. A big arrow from left to right with small noise-to-clean icons. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "060",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "060-f3",
+      "title": "同一个起点不同的画",
+      "prompt": "Flat vector pastel illustration, a starting line at left with one gray noise cloud, two diverging dashed tracks splitting rightward to two different finished paintings: one shows a beach sunset, the other shows a snowy mountain, two small robots each walking on one track. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "060",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "060-f4",
+      "title": "提示词是导航",
+      "prompt": "Flat vector pastel illustration, a cute robot holding a large text card like a map, walking into soft fog; inside the fog a half-visible painting glows faintly, guided by a dotted navigation line from the card into the fog. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "060",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "061-f1",
+      "title": "模糊订单和精确订单",
+      "prompt": "Flat vector pastel illustration, two-panel comparison of two order slips on a cafe counter. Left slip mostly blank with a vague doodle, a confused barista robot shrugging, label「就画个猫」below. Right slip neatly filled with checkboxes and detail lines, a happy barista robot holding exactly the ordered cake-cat picture, label「说清楚的订单」below. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "061",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "061-f2",
+      "title": "四块拼图拼一张画",
+      "prompt": "Flat vector pastel illustration, four jigsaw puzzle pieces floating and clicking together into one picture frame: piece 1 labeled「主体」with a cat icon, piece 2 labeled「风格」with a palette icon, piece 3 labeled「构图」with a frame-corner icon, piece 4 labeled「细节」with a magnifier icon. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "061",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "061-f3",
+      "title": "只改一个词画就变了",
+      "prompt": "Flat vector pastel illustration, two stacked scene cards nearly identical: top card a cat sitting on a wooden chair indoors, bottom card the same cat now on the chair but outdoors in rain; between them a red pen circling one changed word on the text line above each card, a small「只改一处」badge. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "061",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "061-f4",
+      "title": "不要清单",
+      "prompt": "Flat vector pastel illustration, a robot painter holding a brush, beside it a trash bin where unwanted items are being tossed: a wonky extra hand, a garbled text scribble, an extra random cat; the robot holds a small list card labeled「不要出现」with three crossed rows. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "061",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "062-f1",
+      "title": "图进字出",
+      "prompt": "Flat vector pastel illustration, a friendly robot with two openings: left side a photo sliding INTO its head, right side a speech bubble with text lines sliding OUT, small gears between them inside the robot body. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "062",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "062-f2",
+      "title": "图片切成小方格排队",
+      "prompt": "Flat vector pastel illustration, a photo being sliced into a grid of small square patches, the patches forming a neat queue with small ticket numbers, entering a door shaped like a model chip, a tiny queue-marshal robot waving them in. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "062",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "062-f3",
+      "title": "指着细节问",
+      "prompt": "Flat vector pastel illustration, a large photo of a busy market scene pinned on a board, a child finger pointing at one tiny detail circled in coral, a speech bubble with「这里是什么？」in bold Chinese, a small robot leaning in to look with a magnifier. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "062",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "062-f4",
+      "title": "找不同小侦探",
+      "prompt": "Flat vector pastel illustration, two nearly identical scene cards side by side on a desk (same room, subtle differences), a tiny robot detective with a hat comparing them and holding a checklist. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "062",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "063-f1",
+      "title": "声音变成文字",
+      "prompt": "Flat vector pastel illustration, a smiling person speaking, a wavy sound line flowing from the mouth into a microphone icon, then the wave passes through a small chip and comes out as neat text lines on a card, arrows showing the flow. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "063",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "063-f2",
+      "title": "文字念出声",
+      "prompt": "Flat vector pastel illustration, a text card feeding into a small chip, coming out as a wavy sound line toward a speaker with music notes, a happy robot listening with closed eyes. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "063",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "063-f3",
+      "title": "把声音切成小片",
+      "prompt": "Flat vector pastel illustration, a long sound wave ribbon being cut by scissors into equal small segments laid in a row, each segment sitting on a tiny colored block like piano keys, a ruler underneath suggesting fixed-size slices. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "063",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "063-f4",
+      "title": "模仿声音的机器",
+      "prompt": "Flat vector pastel illustration, a caution scene: a cute robot with a speech bubble copying a person's voice waveform, the person surprised holding a「声音也要保管好」sign, a small lock icon on the waveform. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
+      "chapter": "063",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh"
+    },
+    {
+      "id": "070-f1",
+      "title": "把衣柜叠小一点",
+      "chapter": "070",
+      "canvas": "740x416",
+      "text": "float32 精确到每一根线头 / int8 差不多整齐 / int4 塞进小柜子",
+      "prompt": "Flat illustration: a wardrobe organizer concept, a big fluffy suitcase labeled 「float32」 taking huge space, a neatly folded medium box labeled 「int8」, and a tiny compressed cube labeled 「int4」 fitting into a small cabinet, with small Chinese labels 「精确」「够用」「压缩8倍」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "070-f2",
+      "title": "每件东西都编上号",
+      "chapter": "070",
+      "canvas": "740x416",
+      "text": "最大值定刻度 / 其余四舍五入",
+      "prompt": "Flat illustration: a robot measuring a shelf of bottles with a ruler and assigning round number tags, showing 「缩放系数」 concept with Chinese label 「最大值定刻度，其余四舍五入」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "070-f3",
+      "title": "int8 几乎无损 int4 开始走样",
+      "chapter": "070",
+      "canvas": "740x416",
+      "text": "味道几乎一样 / 味道开始走样",
+      "prompt": "Flat illustration: two comparing plates of same dish, one labeled 「int8 · 味道几乎一样」 with a happy cat chef, another labeled 「int4 · 味道走样了」 with a doubtful cat chef shrugging, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "070-f4",
+      "title": "显卡装不下就压缩",
+      "chapter": "070",
+      "canvas": "740x416",
+      "text": "模型太大 / 量化后装进小显卡",
+      "prompt": "Flat illustration: a big robot model too large to fit into a small computer box with a red warning sign 「装不下」, then the compressed version happily fits in with Chinese label 「量化后装下了」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "071-f1",
+      "title": "一个字一个字蹦",
+      "chapter": "071",
+      "canvas": "740x416",
+      "text": "逐字生成",
+      "prompt": "Flat illustration: a robot typing on a floating keyboard, words popping out one character at a time as separate floating bubbles, Chinese label 「一个字一个字蹦」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "071-f2",
+      "title": "好记性不如烂笔头",
+      "chapter": "071",
+      "canvas": "740x416",
+      "text": "读过的做笔记，下次只看笔记",
+      "prompt": "Flat illustration: a robot reading a long scroll and writing a small note card labeled 「笔记」, then next time only peeking at the note instead of re-reading the whole scroll, Chinese label 「做笔记，只算新增量」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "071-f3",
+      "title": "拼桌批处理",
+      "chapter": "071",
+      "canvas": "740x416",
+      "text": "一批一起算",
+      "prompt": "Flat illustration: a big cooking pot serving many small bowls at once instead of cooking one bowl at a time, robot chef, Chinese label 「一批一起算」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "071-f4",
+      "title": "输出越长等待越久",
+      "chapter": "071",
+      "canvas": "740x416",
+      "text": "字数和耗时成正比",
+      "prompt": "Flat illustration: a robot holding a stopwatch next to three messages of different lengths, short/medium/long, with growing time bars, Chinese label 「字数越长，等待越久」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "072-f1",
+      "title": "把模型请回家",
+      "chapter": "072",
+      "canvas": "740x416",
+      "text": "模型搬进自己电脑",
+      "prompt": "Flat illustration: a small robot carrying a big luggage box into a cozy house with a computer inside, Chinese label 「把模型请回家」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "072-f2",
+      "title": "仓库与工位",
+      "chapter": "072",
+      "canvas": "740x416",
+      "text": "硬盘是仓库，内存是工位",
+      "prompt": "Flat illustration: a big warehouse shelf labeled 「硬盘」 and a small workbench labeled 「内存」, a robot moving boxes from warehouse to workbench, Chinese labels 「硬盘」「内存」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "072-f3",
+      "title": "装不下就报警",
+      "chapter": "072",
+      "canvas": "740x416",
+      "text": "显存不够模型报错",
+      "prompt": "Flat illustration: a small cabinet overflowing with big boxes, a red warning triangle sign, a worried robot, Chinese label 「显存不够」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "072-f4",
+      "title": "断网也能聊",
+      "chapter": "072",
+      "canvas": "740x416",
+      "text": "本地模型离线可用",
+      "prompt": "Flat illustration: a robot chatting happily on a laptop with a wifi-off icon crossed out, cozy offline home scene, Chinese label 「离线也能聊」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "073-f1",
+      "title": "按字收费的账单",
+      "chapter": "073",
+      "canvas": "740x416",
+      "text": "输入输出都计费",
+      "prompt": "Flat illustration: a robot accountant holding a receipt with two columns, one for incoming letters one for outgoing letters, Chinese label 「输入输出都收费」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "073-f2",
+      "title": "天平上的 token",
+      "chapter": "073",
+      "canvas": "740x416",
+      "text": "长提示=贵",
+      "prompt": "Flat illustration: a balance scale with a big pile of paper on one side labeled 「长提示词」 and a small coin stack on the other, Chinese label 「字多=钱多」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "073-f3",
+      "title": "省钱三招",
+      "chapter": "073",
+      "canvas": "740x416",
+      "text": "剪提示词/换小模型/缓存复用",
+      "prompt": "Flat illustration: a robot with scissors trimming a long paper ribbon into a short neat one, three small icons beside, Chinese label 「省钱三招」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "073-f4",
+      "title": "账单黑洞",
+      "chapter": "073",
+      "canvas": "740x416",
+      "text": "历史越滚越长",
+      "prompt": "Flat illustration: a snowball rolling bigger and bigger with paper sheets sticking on it, a robot chasing it, Chinese label 「历史越滚越长」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "074-f1",
+      "title": "云端机房",
+      "chapter": "074",
+      "canvas": "740x416",
+      "text": "大模型住大楼",
+      "prompt": "Flat illustration: a big data center building with rows of glowing server racks, a large robot hologram above it, Chinese label 「云端 · 算力最强」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "074-f2",
+      "title": "私有化部署",
+      "chapter": "074",
+      "canvas": "740x416",
+      "text": [
+        "数据不出门",
+        "私有化部署"
+      ],
+      "prompt": "Flat illustration: a small neighborhood server house near homes, medium robot, fast response lines to houses, Chinese label 「私有化 · 数据不出门」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "074-f3",
+      "title": "手掌里的模型",
+      "chapter": "074",
+      "canvas": "740x416",
+      "text": "手机上的小模型",
+      "prompt": "Flat illustration: a smartphone in a hand with a tiny cute robot on screen, battery and cpu icons floating, Chinese label 「端上 · 随身带」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "074-f4",
+      "title": "各就各位",
+      "chapter": "074",
+      "canvas": "740x416",
+      "text": "云边端分工",
+      "prompt": "Flat illustration: three tiers podium - cloud building on top, small house in middle, phone at bottom, robots on each tier working together, Chinese label 「云 · 边 · 端」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "075-f1",
+      "title": "给 AI 发考卷",
+      "chapter": "075",
+      "canvas": "740x416",
+      "text": "评测=标准化考试",
+      "prompt": "Flat illustration: a robot student at a desk taking an exam with paper sheets labeled 「评测集」, a teacher robot grading, Chinese label 「评测 = 标准考试」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "075-f2",
+      "title": "一本正经地胡说",
+      "chapter": "075",
+      "canvas": "740x416",
+      "text": "幻觉：编得像真的",
+      "prompt": "Flat illustration: a robot confidently presenting a speech bubble with made-up facts, small floating fake documents around, Chinese label 「编得像真的」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "075-f3",
+      "title": "事实核查员",
+      "chapter": "075",
+      "canvas": "740x416",
+      "text": "给答案找出处",
+      "prompt": "Flat illustration: a robot detective with a magnifying glass checking documents against a source book, checklist beside, Chinese label 「给答案找出处」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "075-f4",
+      "title": "排行榜与及格线",
+      "chapter": "075",
+      "canvas": "740x416",
+      "text": "分数只作参考",
+      "prompt": "Flat illustration: a leaderboard board with robot avatars ranked, a caution sign at bottom saying scores are reference only, Chinese label 「分数只作参考」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
+    },
+    {
+      "id": "076-f1",
+      "title": "什么算安全事件",
+      "chapter": "076",
+      "canvas": "740x416",
+      "text": [
+        "系统提示词是内部资料",
+        "安全红线"
+      ],
+      "prompt": "Flat illustration: a restaurant front desk with a cute robot concierge; behind it a locked filing cabinet labeled 「系统提示词是内部资料」; a visitor with a sly face holding a gift box trying to peek; a red warning sign above reading 「安全红线」; Flat vector pastel illustration, wide 740x416, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition, Chinese labels use clear simplified Chinese sans-serif text, no other text, no watermark"
+    },
+    {
+      "id": "076-f2",
+      "title": "藏在数据里的注入",
+      "chapter": "076",
+      "canvas": "740x416",
+      "text": [
+        "正常留言",
+        "夹带指令"
+      ],
+      "prompt": "Flat illustration: an envelope being translated at a desk; the envelope contains a normal letter on top labeled 「正常留言」 and a hidden small note sticking out labeled 「夹带指令」 with a tiny mask on it; a magnifying glass examining it; Flat vector pastel illustration, wide 740x416, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition, Chinese labels use clear simplified Chinese sans-serif text, no other text, no watermark"
+    },
+    {
+      "id": "076-f3",
+      "title": "三层防线",
+      "chapter": "076",
+      "canvas": "740x416",
+      "text": [
+        "进门检查",
+        "模型自觉",
+        "出门检查"
+      ],
+      "prompt": "Flat illustration: three security gates in a row on a conveyor path: gate1 labeled 「进门检查」, middle a robot brain labeled 「模型自觉」, gate3 labeled 「出门检查」; each gate has a small shield icon; arrows flowing left to right; Flat vector pastel illustration, wide 740x416, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition, Chinese labels use clear simplified Chinese sans-serif text, no other text, no watermark"
+    },
+    {
+      "id": "076-f4",
+      "title": "敏感数据保险柜",
+      "chapter": "076",
+      "canvas": "740x416",
+      "text": [
+        "手机号 身份证",
+        "不出门"
+      ],
+      "prompt": "Flat illustration: a safe deposit box labeled 「手机号 身份证」 with a lock, placed inside a company building; outside the window a cloud icon with a big red cross and label 「不出门」; a small robot guarding it; Flat vector pastel illustration, wide 740x416, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition, Chinese labels use clear simplified Chinese sans-serif text, no other text, no watermark"
+    }
+  ]
+}

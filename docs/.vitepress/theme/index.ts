@@ -1,0 +1,43 @@
+/**
+ * VitePress 主题入口
+ *
+ * 统一的渲染器在这里注册，全书所有章节共用同一套组件与样式，
+ * 不再依赖作者在 Markdown 里手写 class。
+ */
+import type { Theme } from 'vitepress'
+import DefaultTheme from 'vitepress/theme'
+
+import './custom.css'
+
+import Fig from './components/Fig.vue'
+import Anim from './components/Anim.vue'
+import Steps from './components/Steps.vue'
+import Step from './components/Step.vue'
+import Compare from './components/Compare.vue'
+import Term from './components/Term.vue'
+import Fold from './components/Fold.vue'
+import KeyPoint from './components/KeyPoint.vue'
+import Analogy from './components/Analogy.vue'
+import Quiz from './components/Quiz.vue'
+import BoxCheck from './components/BoxCheck.vue'
+import BoxAnalogy from './components/BoxAnalogy.vue'
+import BoxHandsOn from './components/BoxHandsOn.vue'
+
+export default {
+  extends: DefaultTheme,
+  enhanceApp({ app }) {
+    app.component('Fig', Fig)
+    app.component('Anim', Anim)
+    app.component('Steps', Steps)
+    app.component('Step', Step)
+    app.component('Compare', Compare)
+    app.component('Term', Term)
+    app.component('Fold', Fold)
+    app.component('KeyPoint', KeyPoint)
+    app.component('Analogy', Analogy)
+    app.component('Quiz', Quiz)
+    app.component('BoxCheck', BoxCheck)
+    app.component('BoxAnalogy', BoxAnalogy)
+    app.component('BoxHandsOn', BoxHandsOn)
+  },
+} satisfies Theme

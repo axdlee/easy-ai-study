@@ -1,0 +1,24 @@
+{
+  "name": "easy-ai-study",
+  "version": "0.1.0",
+  "private": true,
+  "description": "写给普通人的 AI 入门图解教程：从零基础到能动手做项目",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs",
+    "check": "node scripts/check-content.mjs && node scripts/check-links.mjs && node scripts/check-code.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:code": "node scripts/check-code.mjs",
+    "gen:images": "node scripts/gen-images.mjs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3",
+    "vue": "^3.5.13"
+  },
+  "dependencies": {
+    "mermaid": "^11.17.2",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  }
+}

@@ -1,0 +1,391 @@
+/**
+ * Easy AI Study 统一渲染样式
+ *
+ * 全书所有章节共用。作者在 Markdown 里只写语义（组件标签、普通表格、代码块），
+ * 视觉全部在这里统一，避免逐篇手写 class 导致风格漂移。
+ */
+
+/* ============ 设计令牌 ============ */
+
+:root {
+  --vp-c-brand-1: #3b6fe0;
+  --vp-c-brand-2: #5b8def;
+  --vp-c-brand-3: #7aa5ff;
+  --vp-c-bg-soft: #f7f9fc;
+
+  /* 提示框配色 */
+  --ez-analogy: #f0a020;
+  --ez-diagram: #3b6fe0;
+  --ez-hands-on: #2ea44f;
+  --ez-warning: #e04b4b;
+  --ez-check: #8b5cf6;
+
+  /* 正文排版 */
+  --ez-line-height: 1.85;
+  --ez-radius: 10px;
+}
+
+.dark {
+  --vp-c-brand-1: #7aa5ff;
+  --vp-c-brand-2: #5b8def;
+  --vp-c-bg-soft: #1e2228;
+
+  --ez-analogy: #f0b445;
+  --ez-diagram: #6d9bff;
+  --ez-hands-on: #4ec97a;
+  --ez-warning: #ff8070;
+  --ez-check: #a78bfa;
+}
+
+/* ============ 正文可读性 ============ */
+
+.vp-doc p,
+.vp-doc li {
+  line-height: var(--ez-line-height);
+}
+
+/* 中文段落首行不缩进，但段间距要够 */
+.vp-doc p {
+  margin: 1rem 0;
+}
+
+.vp-doc h2 {
+  margin-top: 3.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--vp-c-divider);
+  letter-spacing: -0.01em;
+}
+
+.vp-doc h3 {
+  margin-top: 2.2rem;
+}
+
+/* 章节序号与标题之间的空隙 */
+.vp-doc h2 code,
+.vp-doc h3 code {
+  font-size: 0.85em;
+}
+
+/* ============ 代码块 ============ */
+
+/* 容器：圆角 + 细边框 + 顶部色条 */
+.vp-doc div[class*='language-'] {
+  position: relative;
+  margin: 1.4rem 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--ez-radius);
+  overflow: hidden;
+}
+
+/* 语言标签：右上角小徽章，替代 VitePress 默认的大字 */
+.vp-doc div[class*='language-'] > span.lang {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-3);
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.vp-doc div[class*='language-']:hover > span.lang {
+  opacity: 0;
+}
+
+/* 代码行高：中文注释不挤 */
+.vp-doc div[class*='language-'] code {
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.vp-doc div[class*='language-'] pre {
+  padding: 1rem 0;
+}
+
+.vp-doc div[class*='language-'] pre code {
+  padding: 0 1.1rem;
+}
+
+/* 行号列：淡化，不要抢戏 */
+.vp-doc .line-numbers-wrapper {
+  padding-top: 1rem;
+  color: var(--vp-c-text-3);
+  opacity: 0.5;
+  border-right: none;
+}
+
+/* 高亮行（```js{3} 语法） */
+.vp-doc .highlighted {
+  background: color-mix(in srgb, var(--vp-c-brand-1) 12%, transparent);
+  margin: 0 -1.1rem;
+  padding: 0 1.1rem;
+}
+
+/* 复制按钮：常态隐藏，hover 出现 */
+.vp-doc div[class*='language-'] > button.copy {
+  top: 9px;
+  right: 9px;
+  width: 30px;
+  height: 30px;
+  background-size: 15px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.vp-doc div[class*='language-']:hover > button.copy {
+  opacity: 1;
+}
+
+/* diff 视图配色（```diff 语法） */
+.vp-doc .diff.add {
+  background: color-mix(in srgb, #2ea44f 14%, transparent);
+}
+
+.vp-doc .diff.remove {
+  background: color-mix(in srgb, #e04b4b 14%, transparent);
+  opacity: 0.85;
+}
+
+/* 行内代码：不要用大圆角重块，保持轻 */
+.vp-doc :not(pre) > code {
+  padding: 0.15em 0.4em;
+  font-size: 0.88em;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+}
+
+/* 代码块内的中文注释统一走斜体灰，和代码区分开 */
+.vp-doc .token.comment {
+  font-style: normal;
+}
+
+/* ============ 表格 ============ */
+
+/* 由 markdown 插件自动包裹 */
+.vp-doc .table-wrap {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--ez-radius);
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 滚动条：细，不挡内容 */
+.vp-doc .table-wrap::-webkit-scrollbar {
+  height: 8px;
+}
+
+.vp-doc .table-wrap::-webkit-scrollbar-thumb {
+  background: var(--vp-c-divider);
+  border-radius: 4px;
+}
+
+.vp-doc .table-wrap table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+/* 表头：粘性 + 底色 */
+.vp-doc .table-wrap thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  text-align: left;
+  white-space: nowrap;
+  background: var(--vp-c-bg-soft);
+  border-bottom: 2px solid var(--vp-c-divider);
+}
+
+.vp-doc .table-wrap td {
+  padding: 0.65rem 0.9rem;
+  line-height: 1.7;
+  vertical-align: top;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+/* 斑马纹：长表格不串行 */
+.vp-doc .table-wrap tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--vp-c-bg-soft) 55%, transparent);
+}
+
+.vp-doc .table-wrap tbody tr:hover {
+  background: color-mix(in srgb, var(--vp-c-brand-1) 6%, transparent);
+}
+
+/* 第一列加粗、不换行，充当"行标题" */
+.vp-doc .table-wrap tbody td:first-child {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  white-space: nowrap;
+}
+
+/* ============ 图片 ============ */
+
+.vp-doc img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--ez-radius);
+}
+
+/* ============ 五类提示框（沿用原有语义）============ */
+
+.vp-doc .box,
+.vp-doc .box-check,
+.vp-doc .box-analogy,
+.vp-doc .box-hands-on {
+  margin: 1.4rem 0;
+  padding: 1rem 1.1rem;
+  background: var(--vp-c-bg-soft);
+  border-left: 4px solid;
+  border-radius: var(--ez-radius);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.vp-doc .box-title {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.vp-doc .box p:first-of-type,
+.vp-doc .box-check p:first-of-type,
+.vp-doc .box-analogy p:first-of-type,
+.vp-doc .box-hands-on p:first-of-type {
+  margin-top: 0;
+}
+
+.vp-doc .box p:last-child,
+.vp-doc .box-check p:last-child,
+.vp-doc .box-analogy p:last-child,
+.vp-doc .box-hands-on p:last-child {
+  margin-bottom: 0;
+}
+
+.vp-doc .box-analogy {
+  border-left-color: var(--ez-analogy);
+  background: color-mix(in srgb, var(--ez-analogy) 8%, var(--vp-c-bg));
+}
+
+.vp-doc .box-analogy .box-title {
+  color: var(--ez-analogy);
+}
+
+.vp-doc .box-diagram {
+  border-left-color: var(--ez-diagram);
+  background: color-mix(in srgb, var(--ez-diagram) 8%, var(--vp-c-bg));
+}
+
+.vp-doc .box-diagram .box-title {
+  color: var(--ez-diagram);
+}
+
+.vp-doc .box-hands-on {
+  border-left-color: var(--ez-hands-on);
+  background: color-mix(in srgb, var(--ez-hands-on) 8%, var(--vp-c-bg));
+}
+
+.vp-doc .box-hands-on .box-title {
+  color: var(--ez-hands-on);
+}
+
+.vp-doc .box-warning {
+  border-left-color: var(--ez-warning);
+  background: color-mix(in srgb, var(--ez-warning) 8%, var(--vp-c-bg));
+}
+
+.vp-doc .box-warning .box-title {
+  color: var(--ez-warning);
+}
+
+.vp-doc .box-check {
+  border-left-color: var(--ez-check);
+  background: color-mix(in srgb, var(--ez-check) 8%, var(--vp-c-bg));
+}
+
+.vp-doc .box-check .box-title {
+  color: var(--ez-check);
+}
+
+/* ============ 章节元信息徽章 ============ */
+
+.vp-doc .chapter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 1.8rem;
+}
+
+.vp-doc .chapter-meta span {
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+}
+
+/* ============ 图容器 ============ */
+
+.vp-doc figure.diagram {
+  margin: 1.8rem 0;
+  text-align: center;
+}
+
+.vp-doc figure.diagram figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--vp-c-text-2);
+}
+
+/* ============ 引用块 ============ */
+
+.vp-doc blockquote {
+  margin: 1.4rem 0;
+  padding: 0.2rem 0 0.2rem 1rem;
+  font-size: 0.95rem;
+  color: var(--vp-c-text-2);
+  border-left: 3px solid var(--vp-c-divider);
+}
+
+/* ============ mermaid 暗色适配 ============ */
+
+.dark .vp-doc .mermaid svg {
+  filter: invert(0.88) hue-rotate(180deg);
+}
+
+/* ============ 移动端 ============ */
+
+@media (max-width: 640px) {
+  .vp-doc .table-wrap table {
+    font-size: 0.85rem;
+  }
+
+  .vp-doc .table-wrap thead th,
+  .vp-doc .table-wrap td {
+    padding: 0.55rem 0.7rem;
+  }
+}
+
+/* ---------- 图表编号的计数器作用域 ----------
+ * counter-increment 写在 .fig-num 上时，如果没有祖先做 counter-reset，
+ * 计数器会被创建在「这个元素自己」身上，作用域也只有它自己——
+ * 结果就是每一张图都从 0 开始数，全部显示成「图 1」。
+ * 所以必须在文章根节点上显式 reset，让整页的图共用一个计数器。
+ */
+.vp-doc {
+  counter-reset: fig;
+}

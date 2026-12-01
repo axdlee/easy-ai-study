@@ -1,0 +1,357 @@
+#!/usr/bin/env node
+/**
+ * 章节内容检查
+ *
+ * 用法：
+ *   node scripts/check-content.mjs           检查全部章节
+ *   node scripts/check-content.mjs 030       只检查章号含 030 的文件
+ *
+ * 检查项（每一项都对应一次真实踩坑）：
+ *   1. SVG 块内出现空行 —— Markdown 会在空行处截断 HTML block，后面的图形元素全被丢弃
+ *   2. SVG 块内出现 4 空格以上缩进 —— 会被当成代码块渲染
+ *   3. SVG 被包在 ``` 代码块里 —— 会显示成代码而不是图
+ *   4. div / span 标签不平衡 —— VitePress Vue 编译直接报错
+ *   5. 图片引用了不存在的文件
+ *   6. 指向未写章节的死链（已知，仅提示不阻断）
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DOCS = path.join(ROOT, 'docs');
+const PUBLIC = path.join(DOCS, 'public');
+
+const filter = process.argv[2] || '';
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) {
+      if (e.name === '.vitepress' || e.name === 'node_modules' || e.name === 'public') continue;
+      walk(p, out);
+    } else if (e.name.endsWith('.md')) {
+      out.push(p);
+    }
+  }
+  return out;
+}
+
+const files = walk(DOCS).filter((f) => !filter || f.includes(filter));
+
+let errors = 0;
+let warns = 0;
+
+for (const file of files) {
+  const rel = path.relative(ROOT, file);
+  const text = fs.readFileSync(file, 'utf8');
+  const lines = text.split('\n');
+  const problems = [];
+
+  // ---------- 1 & 2：逐个 SVG 块检查 ----------
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i].trimStart().startsWith('<svg')) continue;
+    let end = i;
+    while (end < lines.length && !lines[end].includes('</svg>')) end++;
+
+    // 检查这个块内的空行与深缩进
+    for (let j = i; j <= end && j < lines.length; j++) {
+      const ln = lines[j];
+      if (ln.trim() === '') {
+        problems.push({
+          level: 'error',
+          line: j + 1,
+          msg: 'SVG 块内有空行，Markdown 会在此截断 HTML block，后面的图形元素会被丢弃',
+        });
+        break;
+      }
+      const indent = ln.match(/^ */)[0].length;
+      if (indent >= 4) {
+        problems.push({
+          level: 'error',
+          line: j + 1,
+          msg: `SVG 块内有 ${indent} 空格缩进，会被渲染成代码块而不是图形`,
+        });
+        break;
+      }
+    }
+    i = end;
+  }
+
+  // ---------- 3：被代码块包住的 svg ----------
+  const fenceRe = /```svg[\s\S]*?```/g;
+  let m;
+  while ((m = fenceRe.exec(text)) !== null) {
+    const line = text.slice(0, m.index).split('\n').length;
+    problems.push({
+      level: 'error',
+      line,
+      msg: 'SVG 被包在 ```svg 代码块里，会显示成代码而不是图。去掉代码块围栏',
+    });
+  }
+
+  // ---------- 4：标签平衡（排除代码块与行内代码） ----------
+  let stripped = text.replace(/```[\s\S]*?```/g, '');
+  stripped = stripped.replace(/`[^`\n]*`/g, '');
+  for (const tag of ['div', 'span']) {
+    const open = (stripped.match(new RegExp(`<${tag}\\b`, 'g')) || []).length;
+    const close = (stripped.match(new RegExp(`</${tag}>`, 'g')) || []).length;
+    if (open !== close) {
+      // 找第一个不平衡的位置，方便定位
+      const stack = [];
+      const tagRe = new RegExp(`<(/?)${tag}\\b[^>]*?(/?)>`, 'g');
+      let t;
+      let badLine = null;
+      while ((t = tagRe.exec(stripped)) !== null) {
+        const isClose = t[1] === '/';
+        const selfClose = t[2] === '/';
+        if (selfClose) continue;
+        if (isClose) {
+          if (stack.length === 0) {
+            badLine = stripped.slice(0, t.index).split('\n').length;
+            break;
+          }
+          stack.pop();
+        } else {
+          stack.push(t.index);
+        }
+      }
+      if (badLine === null && stack.length) {
+        badLine = stripped.slice(0, stack[stack.length - 1]).split('\n').length;
+      }
+      problems.push({
+        level: 'error',
+        line: badLine || 0,
+        msg: `<${tag}> 标签不平衡：开 ${open} 个，闭 ${close} 个。VitePress 编译会因此失败`,
+      });
+    }
+  }
+
+  // ---------- 4.5：未被解析的行内加粗 ----------
+  // 只查正文，跳过代码块（代码块里的 ** 是字面量，如模拟模型输出）
+  {
+    const body = text.replace(/```[\s\S]*?```/g, '');
+    const lines2 = body.split('\n');
+    for (let i = 0; i < lines2.length; i++) {
+      const ln = lines2[i];
+      // 成对的 **...** 不报；奇数个星号且含中文引号紧贴，多半是解析失败
+      const stars = (ln.match(/\*\*/g) || []).length;
+      if (stars % 2 === 1 && /\*\*[^\*]*[""「」]/.test(ln)) {
+        problems.push({
+          level: 'warn',
+          line: i + 1,
+          msg: '加粗标记可能没生效：中文引号紧贴 ** 会让 Markdown 解析失败，改用「」或加空格',
+        });
+      }
+    }
+  }
+
+  // ---------- 4.6：自研组件标签写法 ----------
+  // 这三类写法都会让 vite:vue 编译失败，而且报错行号完全没有参考价值，
+  // 所以必须在写的时候就拦住。
+  for (const tag of ['Fig', 'Anim', 'Analogy', 'Quiz', 'Fold', 'KeyPoint', 'Compare', 'Term']) {
+    // 规则（实测得出，方向与直觉相反）：开标签后**必须**空一行，
+    // markdown-it 才会把内部内容当 Markdown 解析；紧贴内容会被整体当作
+    // HTML block 原样输出，列表、加粗、表格全部失效且不报任何错。
+    const noBlank = new RegExp('<' + tag + '\\b[^>]*>\\n(?=\\S)', 'g')
+    let m
+    while ((m = noBlank.exec(text)) !== null) {
+      problems.push({
+        level: 'warn',
+        line: text.slice(0, m.index).split('\n').length,
+        msg: '<' + tag + '> 开标签后应空一行，否则内部的 Markdown（列表、加粗、表格）不会解析，只显示为纯文本',
+      })
+    }
+
+    // 坑二：属性值里有未转义的英文双引号 → "Attribute name cannot contain U+0022"
+    // 注意：不能靠「引号总数是否为奇数」判断。像 q="为什么"复读机"现象" 这种
+    // 有 6 个引号（偶数）却依然炸，因为值被提前截断。正确做法是把所有
+    // name="value" 成对剥掉，看剩下的裸内容里还有没有引号。
+    const tagRe = new RegExp('<' + tag + '\\b([^>]*)>', 'g')
+    while ((m = tagRe.exec(text)) !== null) {
+      const rest = m[1].replace(/\s[\w-]+\s*=\s*"[^"]*"/g, '')
+      if (rest.includes('"')) {
+        problems.push({
+          level: 'error',
+          line: text.slice(0, m.index).split('\n').length,
+          msg: '<' + tag + '> 的属性值里有未转义的英文双引号，请改用「」',
+        })
+      }
+    }
+  }
+
+  // ---------- 4.7：SVG 自闭合标签后又写结束标签 ----------
+  {
+    const selfClose = /<(rect|circle|line|path|text)\b[^>]*?\/>/g
+    let m
+    while ((m = selfClose.exec(text)) !== null) {
+      const name = m[1]
+      // 在自闭合标签之后找最近的同名结束标签（中间只有空白或别的开标签）
+      const rest = text.slice(m.index + m[0].length)
+      const immediate = rest.match(/^(\s*<[^/][^>]*>\s*)*<\/\1?\b/)
+      if (immediate && immediate[0].includes('</' + name)) {
+        problems.push({
+          level: 'error',
+          line: text.slice(0, m.index).split('\n').length,
+          msg: 'SVG 的 <' + name + '> 已用 /> 自闭合，后面却又写了 </' + name + '>，会导致 "Invalid end tag"',
+        })
+      }
+    }
+  }
+
+  // ---------- 5：图片是否存在 ----------
+  const imgRe = /<img\s+src="([^"]+)"/g;
+  let im;
+  while ((im = imgRe.exec(text)) !== null) {
+    const src = im[1];
+    if (src.startsWith('http')) continue;
+    const p = path.join(PUBLIC, src.replace(/^\//, ''));
+    if (!fs.existsSync(p)) {
+      problems.push({
+        level: 'error',
+        line: text.slice(0, im.index).split('\n').length,
+        msg: `图片不存在：${src}（期望在 docs/public${src}）`,
+      });
+    }
+  }
+
+  // ---------- 6：markdown 图片语法 ----------
+  const mdImgRe = /!\[[^\]]*\]\(([^)]+)\)/g;
+  let mi;
+  while ((mi = mdImgRe.exec(text)) !== null) {
+    const src = mi[1];
+    if (src.startsWith('http')) continue;
+    const p = path.join(PUBLIC, src.replace(/^\//, ''));
+    if (!fs.existsSync(p)) {
+      problems.push({
+        level: 'warn',
+        line: text.slice(0, mi.index).split('\n').length,
+        msg: `图片不存在：${src}`,
+      });
+    }
+  }
+
+
+  // ---------- 4.7b：提示框里的 Markdown 需要空行 ----------
+  // 实测：`<div class="box box-xxx"><span class="box-title">标题</span>` 之后若不留空行，
+  // 框内的 **加粗**、[链接](/x)、- 列表 会原样显示成文字（markdown-it 把整块当 html_block）。
+  // 单行写法的示例（084 里演示五种提示框那种）内容很短且不含 Markdown 语法，跳过。
+  {
+    const BOX_OPEN = /<div class="(box box-[a-z-]+)">/
+    const TITLE = /<span class="box-title">.*?<\/span>/
+    let inCode = false
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i]
+      if (/^\s*(```|~~~)/.test(raw)) { inCode = !inCode; continue }
+      if (inCode) continue
+      const m = BOX_OPEN.exec(raw)
+      if (!m) continue
+      if (raw.slice(0, m.index).includes('`') && raw.slice(0, m.index).split('`').length % 2 === 0) continue
+
+      // 向下找 box-title 结束位置（最多 4 行）
+      let titleLine = -1
+      let titleEnd = -1
+      for (let k = i; k < Math.min(i + 5, lines.length); k++) {
+        const seg = lines[k]
+        const start = k === i ? m.index + m[0].length : 0
+        const tm = TITLE.exec(seg.slice(start))
+        if (tm) { titleLine = k; titleEnd = start + tm.index + tm[0].length; break }
+        if (seg.slice(start).includes('</div>')) break
+      }
+      if (titleLine < 0) continue
+
+      const tail = lines[titleLine].slice(titleEnd)
+      // 单行完整示例且不含 Markdown 语法 → 跳过
+      if (tail.includes('</div>')) {
+        const body = tail.split('</div>')[0].trim()
+        const hasMd = body.includes('**') || body.includes('](/') || /\s-\s/.test(body) || body.includes('`')
+        if (!hasMd) continue
+        problems.push({
+          level: 'error',
+          line: titleLine + 1,
+          msg: '提示框内容写在了同一行（含 Markdown 语法时不会被解析），请把标题后用空行分隔',
+        })
+        continue
+      }
+      if (tail.trim()) {
+        problems.push({
+          level: 'error',
+          line: titleLine + 1,
+          msg: 'box-title 后面同一行还有正文，**加粗**/[链接]/- 列表 会原样显示，请换行并留一个空行',
+        })
+        continue
+      }
+      const nxt = lines[titleLine + 1] || ''
+      if (nxt.trim() && !nxt.trim().startsWith('</div>')) {
+        problems.push({
+          level: 'warn',
+          line: titleLine + 2,
+          msg: 'box-title 后缺一个空行，框内的 Markdown 可能不会被解析',
+        })
+      }
+    }
+  }
+
+  // ---------- 4.7c 已废弃 ----------
+  // 单行内联组件（`<KeyPoint>正文**重点**</KeyPoint>`）曾把星号原样显示，
+  // 现在由 .vitepress/markdown/index.ts 的 inlineComponentMarkdown 在解析期修好，
+  // 所有组件写法都能正常渲染。留着一条永远触发、永远不必处理的警告，
+  // 只会让人养成忽略警告的习惯，所以不再检查。
+
+  // ---------- 4.8：HTML/组件标签配对（整段漏闭合） ----------
+  // 抓 <Analogy> 写到一半忘了 </Analogy> 这类问题。
+  // VitePress 报错的行号会飘到无关段落（实测 010 章报 L294，真凶在 L317），肉眼对不上。
+  {
+    const VOID_TAGS = new Set(['img','br','hr','input','meta','link','source','col','area','base','embed','param','track','wbr'])
+    const stack = []
+    let inCode = false
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i]
+      if (/^\s*(```|~~~)/.test(raw)) { inCode = !inCode; continue }
+      if (inCode) continue
+      const ln = raw.replace(/`[^`]*`/g, '``')
+      const re = /<(\/?)([A-Za-z][\w-]*)((?:[^>"']|"[^"]*"|'[^']*')*?)(\/?)>/g
+      let m
+      while ((m = re.exec(ln))) {
+        const close = m[1]
+        const name = m[2]
+        const self = m[4]
+        const n = name.toLowerCase()
+        if (VOID_TAGS.has(n) || self === '/') continue
+        if (!close) stack.push({ name, line: i + 1 })
+        else {
+          const top = stack[stack.length - 1]
+          if (top && top.name.toLowerCase() === n) stack.pop()
+          else problems.push({
+            level: 'error',
+            line: i + 1,
+            msg: `遇到 </${name}>，但栈顶是 ${top ? `<${top.name}> (开于 L${top.line})` : '空'}——标签交错了`,
+          })
+        }
+      }
+    }
+    for (const s of stack) {
+      problems.push({
+        level: 'error',
+        line: s.line,
+        msg: `<${s.name}> 一直没有闭合（整段内容会被吞掉或报 Invalid end tag）`,
+      })
+    }
+  }
+
+  if (problems.length) {
+    console.log(`\n${rel}`);
+    for (const p of problems.sort((a, b) => a.line - b.line)) {
+      const mark = p.level === 'error' ? '  ✗' : '  ⚠';
+      console.log(`${mark} L${p.line}: ${p.msg}`);
+      if (p.level === 'error') errors++;
+      else warns++;
+    }
+  }
+}
+
+console.log(
+  `\n检查 ${files.length} 个文件：${errors} 个错误，${warns} 个警告` +
+    (errors === 0 ? ' ✓ 通过' : '')
+);
+process.exit(errors ? 1 : 0);
