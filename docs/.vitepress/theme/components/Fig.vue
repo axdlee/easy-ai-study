@@ -48,6 +48,7 @@ function openZoom(e: MouseEvent) {
     <Teleport to="body">
       <div v-if="zoomed" class="fig-overlay" @click="zoomed = false">
         <div class="fig-overlay-inner" v-html="innerHTML" @click.stop />
+        <span class="fig-overlay-hint" aria-hidden="true">← 左右滑动看全图 →</span>
         <button class="fig-overlay-close" @click="zoomed = false" aria-label="关闭">✕</button>
       </div>
     </Teleport>
@@ -100,6 +101,20 @@ function openZoom(e: MouseEvent) {
   opacity: 1;
 }
 
+/* 触摸屏没有 hover，提示永远不出现，读者根本不知道图能点。
+   用 hover:none 匹配真实手机；再补一条 max-width，因为
+   CDP 的设备模拟不会把 hover 报成 none，靠宽度兜底才测得到。 */
+@media (hover: none), (max-width: 768px) {
+  .fig-zoom-hint {
+    opacity: 1;
+    font-size: 0;
+  }
+  .fig-zoom-hint::after {
+    content: "放大查看";
+    font-size: 12px;
+  }
+}
+
 .fig-cap {
   margin-top: 0.7rem;
   font-size: 0.86rem;
@@ -137,12 +152,32 @@ function openZoom(e: MouseEvent) {
   cursor: default;
 }
 
-.fig-overlay-inner :deep(svg),
 .fig-overlay-inner :deep(img) {
   max-width: 92vw;
   max-height: 88vh;
   width: auto;
   height: auto;
+  background: #fff;
+  border-radius: 8px;
+}
+
+/* SVG 在正文里被压到 0.43 倍（780 的 viewBox 塞进 390 的屏），
+   13px 的字只剩 5.7px。放大的意义就是把它还原到 1:1 —— 
+   所以这里绝不能再用 max-width: 92vw 把它压回去，
+   让它保持原始宽度、在外层横向滚动。 */
+/* 克隆的是 .fig-body 的 innerHTML，里面连「放大查看」那个角标一起被复制了。
+   弹层里它没有意义，还会压在图上，直接藏掉。 */
+.fig-overlay-inner :deep(.fig-zoom-hint) {
+  display: none;
+}
+
+.fig-overlay-inner :deep(svg) {
+  display: block;
+  width: auto;
+  height: auto;
+  min-width: 720px;
+  max-width: none;
+  max-height: none;
   background: #fff;
   border-radius: 8px;
 }
@@ -163,6 +198,28 @@ function openZoom(e: MouseEvent) {
 
 .fig-overlay-close:hover {
   background: rgba(255, 255, 255, 0.22);
+}
+
+.fig-overlay-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  display: none;
+}
+
+/* 手机上放大后的图有 720px 宽，屏幕只有 390 —— 不提示的话
+   很多人以为图被裁了，不知道可以左右滑。 */
+@media (hover: none), (max-width: 768px) {
+  .fig-overlay-hint {
+    display: block;
+  }
 }
 
 @keyframes fig-fade {

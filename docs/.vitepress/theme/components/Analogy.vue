@@ -10,7 +10,8 @@
  *   模型拿到的是积木编号，从来没逐笔看过这个字。
  *   </Analogy>
  *
- * 注意 limit 是必填的。一个不说明边界的类比，比没有类比更危险。
+ * limit 必填：凡类比都有一处对不上，写清楚读者才不会拿它当结论。
+ * 界面上不给 limit 加引导语——每页都出现同一句提示语，读十页就麻木了。
  */
 defineProps<{
   /** 生活场景名，如「乐高积木」「开卷考试」 */
@@ -23,14 +24,10 @@ defineProps<{
 <template>
   <div class="analogy">
     <div class="analogy-scene">
-      <span class="analogy-badge">🧠 打个比方</span>
       <span class="analogy-scene-name">{{ scene }}</span>
     </div>
     <div class="analogy-body"><slot /></div>
-    <div class="analogy-limit">
-      <span class="analogy-limit-label">这个比方到这里就不准了</span>
-      <span class="analogy-limit-text">{{ limit }}</span>
-    </div>
+    <div class="analogy-limit">{{ limit }}</div>
   </div>
 </template>
 
@@ -95,23 +92,18 @@ defineProps<{
 }
 
 .analogy-limit {
-  display: flex;
-  gap: 0.6rem;
-  align-items: baseline;
-  padding: 0.6rem 1.1rem 0.8rem;
-  font-size: 0.84rem;
-  line-height: 1.7;
+  margin: 0 1.1rem 0.85rem;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.86rem;
+  line-height: 1.78;
   color: var(--vp-c-text-2);
-  border-top: 1px dashed color-mix(in srgb, #f0a020 26%, transparent);
+  background: color-mix(in srgb, #c0392b 6%, transparent);
+  border-left: 2px solid color-mix(in srgb, #c0392b 50%, transparent);
+  border-radius: 0 6px 6px 0;
 }
 
-.analogy-limit-label {
-  flex-shrink: 0;
-  font-weight: 600;
-  color: #c0392b;
-}
-
-.dark .analogy-limit-label {
-  color: #ff8070;
+.dark .analogy-limit {
+  background: color-mix(in srgb, #ff8070 8%, transparent);
+  border-left-color: color-mix(in srgb, #ff8070 40%, transparent);
 }
 </style>
