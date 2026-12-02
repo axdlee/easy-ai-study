@@ -336,7 +336,10 @@ if msg.content:      # 有内容就当它答完了
 
 ```python
 seen = set()
-...
+
+# ……（上面发请求、判断 finish_reason 的部分不变）
+
+for call in msg.tool_calls:
     key = json.dumps([(c.function.name, c.function.arguments) for c in msg.tool_calls],
                      sort_keys=True, ensure_ascii=False)
     if key in seen:
