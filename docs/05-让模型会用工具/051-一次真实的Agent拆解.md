@@ -36,6 +36,13 @@ description: 不看概念，看代码。把一个能查天气、能算数的 Age
 
 </Analogy>
 
+<Fig caption="管家不是一次干完三件事，是**办一件、回来打一个勾、再接着办**。这个「接单→跑腿→汇报」的循环，就是下面 SVG 里那个 while 循环的真实长相。">
+
+![机器人管家拿着写着「查日历、发邮件、订会议室」的清单，第一项已打勾，站在日历、邮箱、会议室三扇门前，气泡写着「办完一件回来打一个勾」](/images/051/051-f5.webp)
+
+</Fig>
+
+
 ## 🖼 图解：一轮完整对话里发生了什么
 
 <svg viewBox="0 0 780 480" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
@@ -48,7 +55,7 @@ description: 不看概念，看代码。把一个能查天气、能算数的 Age
 <text x="66" y="62" font-size="14" fill="var(--vp-c-text-1)">① 你问：「北京现在几度？比上海高多少？」</text>
 <rect x="40" y="100" width="700" height="66" rx="8" fill="var(--ez-brand-soft)" stroke="var(--ez-brand-1)" stroke-width="2"/>
 <text x="66" y="126" font-size="14" fill="var(--vp-c-text-1)">② 模型回答：「我要用 get_weather，参数 city=北京」</text>
-<text x="66" y="150" font-size="13" fill="var(--vp-c-text-2)">注意：它没有回答天气，它申请调用工具（finish_reason = tool_calls）</text>
+<text x="66" y="150" font-size="13" fill="var(--vp-c-text-2)">注意：它没有回答天气，它申请调用工具（finish_reason = tool_calls，意思是「这轮先别答，我要用工具」）</text>
 <rect x="40" y="184" width="700" height="66" rx="8" fill="var(--ez-brand-soft)" stroke="var(--ez-hands-on)" stroke-width="2"/>
 <text x="66" y="210" font-size="14" fill="var(--vp-c-text-1)">③ 你的代码执行 get_weather("北京") → 得到 12℃</text>
 <text x="66" y="234" font-size="13" fill="var(--vp-c-text-2)">这一步是 Python 在跑，不是模型在跑。模型只会「说要调」</text>
@@ -340,7 +347,7 @@ seen = set()
 # ……（上面发请求、判断 finish_reason 的部分不变）
 
 for call in msg.tool_calls:
-    key = json.dumps([(c.function.name, c.function.arguments) for c in msg.tool_calls],
+    key = json.dumps([call.function.name, call.function.arguments],
                      sort_keys=True, ensure_ascii=False)
     if key in seen:
         print("检测到重复调用，中止")
@@ -499,4 +506,4 @@ Agent = **模型（决定调什么）+ 工具（你写的函数）+ 循环（你
 
 ---
 
-**下一章** → [053 · 推理模型](/05-让模型会用工具/053-推理模型)：o1 和 R1 这一支为什么能「先想再答」，它和工具调用有什么关系。
+**下一页** → 天气工具和计算器能不能用同一种方式接进来？[052 · MCP是什么：AI 的 USB-C](/05-让模型会用工具/052-MCP是什么)

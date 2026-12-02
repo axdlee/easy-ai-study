@@ -38,6 +38,13 @@ description: 从零到一个能发给别人看的原型。这一页给的是完�
 
 </Analogy>
 
+<Fig caption="Demo 阶段的唯一标准写在横幅上：**能跑就行**。现成零件（开源库、现成 API）有什么就用什么，漂亮不漂亮以后再说。">
+
+![车库里小人用胶带拼装一辆轮子超大的小破车，上方横幅写着「能跑就行」，旁边工具箱标着「现成零件」](/images/121/121-f1.webp)
+
+</Fig>
+
+
 ## 🖼 图解：一个 Demo 的最小闭环
 
 <svg viewBox="0 0 780 380" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
@@ -457,7 +464,7 @@ def check_daily():
 <div class="box box-warning">
 <span class="box-title">闸三：错误兜底</span>
 
-模型 API 会超时、会 429、会 500。
+模型 API 会超时，会返回「请求太多」（429）或「服务器出错」（500）这类错误码。
 
 ```python
 for attempt in range(3):
@@ -498,7 +505,7 @@ for attempt in range(3):
 
 「你觉得它哪里不好用」——比任何指标都直接。
 
-**Demo 阶段不需要复杂的埋点。** 一个 `print` 日志加三个人问一圈，信息量就够了。
+**Demo 阶段不需要复杂的埋点（埋点：在代码里埋统计代码，记录用户点了什么、哪条功能被用了）。** 一个 `print` 日志加三个人问一圈，信息量就够了。
 
 </div>
 
@@ -559,7 +566,7 @@ async def ask(body: AskIn, x_pass: str = Header(None)):
 
 **这是「我本地能打开，别人打不开」最常见的原因。**
 
-顺带一提，云服务器还要在安全组里放行端口，否则 `0.0.0.0` 也没用。
+顺带一提，云服务器还要在安全组（云控制台里的防火墙开关）里放行端口，否则 `0.0.0.0` 也没用。
 
 </Quiz>
 
@@ -568,7 +575,7 @@ async def ask(body: AskIn, x_pass: str = Header(None)):
 <div class="box box-warning">
 <span class="box-title">误区一：一开始就追求架构优雅</span>
 
-分层、依赖注入、单元测试、CI/CD……
+分层、依赖注入、单元测试、CI/CD（代码提交后自动跑测试、自动部署的流水线）……
 
 **这些都很好，但会让你的 Demo 晚两周出现。**
 
@@ -598,7 +605,7 @@ Demo 阶段用便宜模型。
 
 **很多人做完 Demo 就停了，因为没有「上线后要做什么」的清单。**
 
-这张清单就是下一页和下一页的内容。
+这张清单就是后面两页（122 压成本、123 看护上线）的内容。
 
 </div>
 

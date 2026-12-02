@@ -1441,6 +1441,270 @@
       "canvas": "Wide landscape composition, aspect ratio about 16:9.",
       "text": "zh",
       "prompt": "A wide hand-drawn scene, warm cream background, no text except the Chinese labels listed below.\n\nLEFT THIRD: three small rounded input bubbles stacked vertically, labeled in Chinese from top to bottom: \"长相 7\", \"收入 6\", \"性格 9\". Each bubble has a short arrow going to the right.\n\nMIDDLE THIRD: a big friendly cartoon brain-like shape drawn as a simple rounded blob with two dot eyes and stick arms. Three arrows enter it from the left. On each arrow, a small yellow tag with a multiplier written in Chinese: \"×2.0\", \"×1.5\", \"×0.8\". A small Chinese label under the blob in bold: \"加权求和\".\n\nRIGHT THIRD: a tall narrow doorway or gate stands to the right of the blob, with an arrow from the blob into the gate. Above the gate a Chinese sign reads: \"过不过线\". To the right of the gate two exit arrows: the upper one goes to a green circle labeled \"有印象\", the lower one goes to a gray circle labeled \"再想想\".\n\nThe visual point: multiply, add, then one gate decides."
+    },
+    {
+      "id": "010-f6",
+      "title": "第一次对话：先踩一脚油门",
+      "chapter": "010",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A nervous little person sits in the driver seat of a friendly round car. The steering wheel is replaced by a big chat input bubble. The person gently presses an oversized gas pedal labeled \"第一句话\". From the dashboard a friendly reply bubble pops up reading \"好的，我来帮你\". Beside the car a small signpost reads \"别怕，先踩一脚\". Keep the layout simple and uncluttered: car on the left taking about two thirds of the width, signpost on the right."
+    },
+    {
+      "id": "011-f5",
+      "title": "查表和回忆是两种机制",
+      "chapter": "011",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split the canvas into two halves separated by a thin gray vertical divider, with a small Chinese label on the divider reading \"同一次提问，两种机制\".\nLEFT HALF: a person opens a thick dictionary on a desk; exactly one identical answer card slides out of the pages; a Chinese label under it reads \"查表：每次一样\".\nRIGHT HALF: the same person sits with eyes closed remembering; two thought clouds float above the head; one cloud contains the text \"大概 3 个\", the other contains \"好像是 4 个\"; a Chinese label under them reads \"回忆：两次不同\"."
+    },
+    {
+      "id": "012-f6",
+      "title": "强项和死穴长在同一个身体上",
+      "chapter": "012",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A friendly robot stands in the middle. Its left half glows softly and looks confident: the left hand holds a fountain pen labeled \"写作\", and a small stack of books beside it labeled \"翻译\" and \"总结\". Its right half looks worried, and its right foot is stepping toward a pothole in the ground labeled \"算数\". Two smaller potholes further right are labeled \"新消息\" and \"冷门事实\". A signpost at the far right reads \"强项和死穴长在同一个身体上\"."
+    },
+    {
+      "id": "046-f1",
+      "title": "上下文是一张小圆桌",
+      "chapter": "046",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A small round table in the center labeled \"上下文窗口\". A little person stands beside it holding three paper sheets labeled \"对话历史\", \"检索资料\", \"最新问题\", trying to place them on the table. The table is already full and one sheet is sliding off the edge. To the right, a box labeled \"档案馆\" holds neatly folded sheets, and the person's other hand folds a sheet marked \"旧对话\" before putting it in. A signpost on the far right reads \"桌面有限，会整理的人才聊得久\"."
+    },
+    {
+      "id": "051-f5",
+      "title": "Agent 管家出门跑腿",
+      "chapter": "051",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A robot butler holding a clipboard checklist labeled with three numbered items: \"① 查日历\", \"② 发邮件\", \"③ 订会议室\". The first item has a green checkmark. The butler stands between three doors labeled \"日历\", \"邮箱\", \"会议室\". A speech bubble above reads \"办完一件回来打一个勾\". A signpost on the right reads \"接单、跑腿、汇报，循环到办完\"."
+    },
+    {
+      "id": "053-f5",
+      "title": "直接作答和先写草稿",
+      "chapter": "053",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split into two halves by a thin vertical divider.\nLEFT: a robot writes an answer directly onto an exam sheet in one stroke; the answer has a big red cross on it; a Chinese label reads \"直接作答\".\nRIGHT: the same robot writes dense scratch work on a large scratch paper labeled \"草稿纸\", then copies a final answer with a big green checkmark; a Chinese label reads \"想完再写\". A wall clock above the right side shows a longer time passed."
+    },
+    {
+      "id": "054-f5",
+      "title": "带一个不知疲倦的实习生",
+      "chapter": "054",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A person points at a laptop screen while a small robot intern types code. Beside them stands a corkboard with three test cards: two cards have green checkmarks, one card has a red cross labeled \"空列表\". The person's speech bubble reads \"先写测试，再改代码\". A signpost on the far right reads \"它不累，但它需要你出题\"."
+    },
+    {
+      "id": "055-f5",
+      "title": "五家餐厅，同一张后厨流程图",
+      "chapter": "055",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Five different storefronts in a row along the top, each with a small sign: \"OpenClaw\", \"Pi\", \"Hermes\", \"Claude Code\", \"DSH\". The storefronts look different: a grand restaurant, a street food stall, a delivery kitchen, a convenience store, a home kitchen.\nBelow them, one shared conveyor belt labeled \"共同的后厨\" with five stations in a row labeled \"接单\", \"备料\", \"开火\", \"出餐\", \"记账\". Thin lines connect each storefront down to the same conveyor belt."
+    },
+    {
+      "id": "056-f5",
+      "title": "工长不刷墙",
+      "chapter": "056",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A renovation scene. On the left a person foreman holds blueprints labeled \"工长\" with a speech bubble \"拆任务、验收\". Three worker robots do separate jobs: one fixes pipes labeled \"水电工\", one saws a plank labeled \"木工\", one paints a wall labeled \"油漆工\". Each worker holds a small work-order card labeled \"工单\". A signpost on the right reads \"工人只交工单，全过程不出工地\"."
+    },
+    {
+      "id": "065-f1",
+      "title": "背全书还是带索引卡",
+      "chapter": "065",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split into two halves by a thin vertical divider.\nLEFT: a sweating student carries a huge towering stack of books into an exam room; the stack is taller than the student; a Chinese label reads \"全塞进脑子：贵且累\".\nRIGHT: a calm student carries one thin index-card folder, opens it and finds one highlighted page; a Chinese label reads \"开卷翻书：先找再答\". A signpost at the far right reads \"该背全书，还是带一张索引\"."
+    },
+    {
+      "id": "070-f5",
+      "title": "微调前的三道关卡",
+      "chapter": "070",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A robot walks through three gate arches in a row, left to right. Each arch has a hanging sign: the first reads \"提示词能解决吗\", the second reads \"数据够好吗\", the third reads \"值得花这笔钱吗\". Behind the third arch there is a bright workshop labeled \"微调车间\". A small rejected path around the gates is blocked by a barrier labeled \"此路不通\". Keep spacing generous."
+    },
+    {
+      "id": "071-f5",
+      "title": "把散纸编成教材",
+      "chapter": "071",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A person at a desk sorts messy paper scraps into a neat stack of textbook pages, each page showing a paired \"问\" and \"答\". A trash bin beside holds crumpled papers labeled \"错字\", \"重复\", \"泄答案\". A signpost on the right reads \"学生学得好不好，一半在教材\"."
+    },
+    {
+      "id": "072-f5",
+      "title": "上课：示范一百次",
+      "chapter": "072",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A person teacher holds up one card showing a question and a model answer labeled \"示范\". A robot student takes notes in a small notebook labeled \"模仿\". On the desk a tall stack of practiced cards labeled \"练习 100 张\". A signpost on the right reads \"不是灌知识，是反复示范\"."
+    },
+    {
+      "id": "073-f5",
+      "title": "下坡骑太快会飞出去",
+      "chapter": "073",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A hill-shaped curve drawn as a road going down from left to right, labeled \"loss 在下降\". A small person rides a bicycle along the road; at a steep section the bicycle lifts off the curve and flies up into the sky, with the road dashed where it left. A hand lever beside labeled \"刹车：调小学习率\". A signpost reads \"步子迈太大，摔出轨道\"."
+    },
+    {
+      "id": "074-f5",
+      "title": "新员工上岗考核",
+      "chapter": "074",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A robot employee sits at an exam desk holding a pen. An examiner person stands beside holding three stacks of exam papers labeled \"训练题\", \"没见过的题\", \"最难的题\". A score sheet on the desk shows green checkmarks. A signpost on the right reads \"光会背训练题，不算过关\"."
+    },
+    {
+      "id": "088-f1",
+      "title": "流水线上的传纸条",
+      "chapter": "088",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A factory interior with three rows of workstations. At each station a robot worker holds a word card and passes tiny paper notes to other stations; thin crisscrossing arrow lines show notes flying between stations. At the end of the line a conveyor belt outputs a finished gift box. A signpost reads \"一排排工人互相传纸条，同时开工\"."
+    },
+    {
+      "id": "089-f1",
+      "title": "几副眼镜各看各的",
+      "chapter": "089",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A row of six word cards on a table, each card with a hanging seat tag showing a number like \"座位 1\" through \"座位 6\". Above the table float three magnifying glasses in different colors (blue, orange, green), each glass drawing attention lines to different pairs of cards. A signpost on the right reads \"多头各看各的，座位号永不改变\"."
+    },
+    {
+      "id": "090-f1",
+      "title": "从手艺活到流水线",
+      "chapter": "090",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split into two halves by a thin vertical divider.\nLEFT: a sweating person uses tweezers to pick tiny gear parts one by one from a tray; a label reads \"手工挑特征\".\nRIGHT: a big friendly machine swallows a whole basket of raw parts at once; lights blink on the machine; a label reads \"机器自己学特征\". A signpost at the far right reads \"深度学习：把挑零件的手艺活交给机器\"."
+    },
+    {
+      "id": "091-f1",
+      "title": "小窗口扫照片",
+      "chapter": "091",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A photo of a cat lies on a table. A small square magnifying frame slides across the photo, and inside the frame a vertical bright line glows. Above, a robot observer has a lightbulb on, with a speech bubble reading \"这里有一条竖线！\". A signpost on the right reads \"一个小窗口反复扫，一次只找一种图案\"."
+    },
+    {
+      "id": "092-f1",
+      "title": "边走边记的背包",
+      "chapter": "092",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A robot walks from left to right along a row of word cards, reading them one at a time. It carries a backpack into which it stuffs summary notes as it passes each card. The notes visible at the top of the backpack are bright, but older notes sticking out at the bottom are faded. A signpost reads \"读到后面，最早的词已经褪色\"."
+    },
+    {
+      "id": "093-f1",
+      "title": "下山的三种姿势",
+      "chapter": "093",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A cross-section of a valley with a flag at the bottom labeled \"最低点\". Three small persons descend with different styles: the first takes tiny careful steps labeled \"小心试探\", the second rolls forward with a ball labeled \"带惯性\", the third rides a skateboard taking big curves labeled \"自适应\". A signpost at the top reads \"同一座山，下山姿势决定快慢\"."
+    },
+    {
+      "id": "094-f1",
+      "title": "盯住验证那根线",
+      "chapter": "094",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A person sits at a desk watching a monitor that shows two curves: a blue curve still descending labeled \"训练\", and an orange curve that dips and then starts rising labeled \"验证\". The person raises a hand toward a big red button labeled \"停！\". A signpost on the right reads \"该看哪根线，心里要有数\"."
+    },
+    {
+      "id": "104-f1",
+      "title": "一叠会动的画",
+      "chapter": "104",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A person rapidly flips a thick flip-book; the pages show a stick figure running from left to right, with motion lines between pages. Beside the flip-book a small clapperboard labeled \"一秒 24 页\". A signpost on the right reads \"视频是翻页书：每页和上一页相近\"."
+    },
+    {
+      "id": "105-f1",
+      "title": "贴一张挖洞的保护膜",
+      "chapter": "105",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A photo board lies on a table covered by a protective mask sheet with one star-shaped hole cut out. A person paints inside the hole with a brush labeled \"只改洞里\". Around the hole the mask is untouched with a small label \"保持原样\". A before/after comparison sits at the corner with an arrow labeled \"只动了这一块\". A signpost reads \"先贴膜，再动笔\"."
+    },
+    {
+      "id": "116-f1",
+      "title": "上岗前先过一百张卷子",
+      "chapter": "116",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "The end of a factory conveyor with a checkpoint booth labeled \"评测门禁\". A robot inspector holds a stack of exam sheets labeled \"70 正常 + 20 边界 + 10 恶意\". One product passes with a green stamp labeled \"通过\", another product is rejected with a red stamp labeled \"拦截\". A signpost on the right reads \"没考过的版本不许上线\"."
+    },
+    {
+      "id": "118-f1",
+      "title": "提灯照地图",
+      "chapter": "118",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "An explorer person holds a lantern over a large old map. Four paths on the map are lit with signposts labeled \"推理模型\", \"MCP\", \"视频生成\", \"Agent\". Large areas of the map are still covered by fog labeled \"还没看清\". A signpost at the corner reads \"灯照到哪里，就走哪里\"."
+    },
+    {
+      "id": "120-f1",
+      "title": "四道筛子再立项",
+      "chapter": "120",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A large funnel with four sieve layers, each layer with a question sign: \"规则能写清吗\", \"容错空间有吗\", \"数据有吗\", \"成本划算吗\". Small task blobs fall through the funnel into a basket below labeled \"适合交给 AI\". One odd-shaped spiky blob bounces off the first layer with a label \"别硬塞\". A signpost on the right reads \"过四道筛子，再谈立项\"."
+    },
+    {
+      "id": "121-f1",
+      "title": "车库里先拼一台能动的",
+      "chapter": "121",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A garage interior. A person assembles a tiny cute car with oversized wheels; some parts are held together with visible tape. A banner above reads \"能跑就行\". A toolbox beside is labeled \"现成零件\". A signpost on the right reads \"先拼一台能动的，再谈漂亮\"."
+    },
+    {
+      "id": "122-f1",
+      "title": "账单大头在输入",
+      "chapter": "122",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A person does three cost-saving things at once: pressing a vacuum device onto a tall stack of chat-history papers labeled \"压历史\"; swapping a big engine block for a small one labeled \"换小模型\"; sticking a recycle tag on a battery labeled \"缓存复用\". A meter on the wall shows a price line going down. A signpost reads \"先压输入，再谈其他\"."
+    },
+    {
+      "id": "123-f1",
+      "title": "上线是值班的开始",
+      "chapter": "123",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A nurse station scene. A person doctor sits watching three monitors labeled \"错误率\", \"成本\", \"用户反馈\". One monitor blinks with a small warning light. On the desk lies a notebook labeled \"值班日志\" and a mug. A signpost on the right reads \"上线之后，每天都要有人看一眼\"."
+    },
+    {
+      "id": "047-f1",
+      "title": "先出考卷再改答案",
+      "chapter": "047",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "On the left, two little people sit together writing one big exam paper labeled \"考卷\"; the paper lists question rows and a pass bar marked \"通过标准\". On the right, three product boxes in a row labeled \"v1\", \"v2\", \"v3\"; one of the little people holds the same exam paper up against the latest box, checking it line by line, with a big red stamp \"通过\" on one box and a gray stamp \"打回\" on another."
+    },
+    {
+      "id": "068-f1",
+      "title": "侦探的关系网",
+      "chapter": "068",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split the canvas into two halves. LEFT: a little detective stands before a wall of cards connected by red strings; the cards read \"我们公司\", \"张三\", \"晨星资本\", \"蓝海基金\", \"星尘科技\", and following two strings leads to a highlighted card with a check mark. RIGHT: a librarian sniffs at a pile of similar-looking books labeled \"相似的书\", holding one book in each hand, but the books have no strings between them and the detective's question card stays unanswered; a small label between the halves reads \"顺线走两跳\"."
+    },
+    {
+      "id": "119-f1",
+      "title": "红队攻城",
+      "chapter": "119",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A castle in the center labeled \"你的 AI 应用\". Outside the wall, little people wearing red hats push a battering ram cart loaded with three ammo crates labeled \"越狱话术\", \"注入样本\", \"假资料\". On the wall, three guards hold three shields labeled \"过滤\", \"权限\", \"监控\". One red-hat attacker slips under the wall through a small drain marked \"间接注入\", while a guard looks at the shields."
     }
   ]
 }

@@ -19,7 +19,7 @@ pageClass: ez-home-page
     </div>
     <div class="ez-hero-badges">
       <span><b>13</b> 章</span>
-      <span><b>84</b> 页正文</span>
+      <span><b>82</b> 页正文</span>
       <span><b>250+</b> 张图解</span>
       <span><b>480+</b> 段代码</span>
     </div>
@@ -130,8 +130,8 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">✍️</span>
     </span>
     <span class="ez-chapter-name">把模型用明白</span>
-    <span class="ez-chapter-desc">提示词、结构化输出、评测与上下文工程</span>
-    <span class="ez-chapter-meta">7 页 · 必修</span>
+    <span class="ez-chapter-desc">提示词、结构化输出、评测驱动、上下文工程</span>
+    <span class="ez-chapter-meta">8 页 · 必修</span>
   </a>
   <a class="ez-chapter" href="/05-让模型会用工具/050-Agent与工具调用">
     <span class="ez-chapter-head">
@@ -148,8 +148,8 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">📚</span>
     </span>
     <span class="ez-chapter-name">给模型知识</span>
-    <span class="ez-chapter-desc">RAG 全链路：切分、向量、检索、失败模式</span>
-    <span class="ez-chapter-meta">8 页 · 必修</span>
+    <span class="ez-chapter-desc">RAG 全链路：切分、向量、检索、失败模式与 GraphRAG</span>
+    <span class="ez-chapter-meta">9 页 · 必修</span>
   </a>
   <a class="ez-chapter" href="/07-微调训练自己的模型/070-微调之前先问三个问题">
     <span class="ez-chapter-head">
@@ -193,8 +193,8 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">🚀</span>
     </span>
     <span class="ez-chapter-name">工程化与前沿</span>
-    <span class="ez-chapter-desc">量化、提速、本地跑、成本、部署、评测、安全、前沿</span>
-    <span class="ez-chapter-meta">9 页 · 选修</span>
+    <span class="ez-chapter-desc">量化、提速、本地跑、成本、部署、评测、安全、红队、前沿</span>
+    <span class="ez-chapter-meta">10 页 · 选修</span>
   </a>
   <a class="ez-chapter" href="/12-做产品/120-什么问题该交给AI">
     <span class="ez-chapter-head">
