@@ -81,7 +81,9 @@ onUnmounted(() => document.removeEventListener('click', onDocClick))
 .ez-swatches {
   position: relative;
   display: inline-flex;
-  margin-left: 8px;
+  /* 和左边的专注按钮留出一点空隙：两个 32~36px 图标贴在一起会误按，
+     手指在窄屏上尤其容易点错。 */
+  margin-left: 6px;
 }
 .ez-swatches-btn {
   display: inline-flex;

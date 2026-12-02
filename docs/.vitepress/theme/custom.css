@@ -1019,3 +1019,21 @@ html[data-ez-focus='on'] .VPDoc .aside {
   .ez-endcap { margin-top: 56px; padding: 40px 22px; }
   .ez-endcap .ez-hero-actions { flex-direction: column; }
 }
+
+/* ---- 768 ~ 900：导航项挤不下会顶出横向滚动条 ---- */
+/* 这个断点里侧边栏已经收起，但右侧「专注 / 主题色」两个按钮仍在，
+   四个导航链接 + 两个按钮超出一行宽度。把导航项的左右内边距收窄，
+   按钮本身保持原尺寸（触摸目标不能缩）。 */
+@media (min-width: 768px) and (max-width: 900px) {
+  /* 原样式带 scoped 属性选择器（.VPNavBarMenuLink[data-v-xxx]），
+     单类选择器压不过它，这里重复一次类名把优先级提到同级再覆盖。 */
+  .VPNavBarMenuLink.VPNavBarMenuLink,
+  .VPNavBarMenuGroup .text.text {
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 14px;
+  }
+  .VPNavBar .ez-swatches {
+    margin-left: 2px;
+  }
+}

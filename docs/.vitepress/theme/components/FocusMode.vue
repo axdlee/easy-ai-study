@@ -71,6 +71,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKey))
   width: 32px;
   height: 32px;
   margin-left: 4px;
+  /* 触摸目标 ≥32px，两个图标之间靠各自 margin 撑开，不做紧凑排列 */
   border-radius: 8px;
   color: var(--vp-c-text-2);
   transition: color 0.2s, background-color 0.2s;

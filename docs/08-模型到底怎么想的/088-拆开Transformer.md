@@ -9,7 +9,7 @@ description: 跟着一句话走过一个小积木，弄懂编码器、解码器�
 <span>⏱ 约 20 分钟</span>
 <span>🧱 必修</span>
 <span>前置：087 神经网络</span>
-<span>📖 纯讲解</span>
+<span>💻 含代码</span>
 </div>
 
 <div class="box box-check">

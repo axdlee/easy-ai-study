@@ -40,7 +40,7 @@
 
         <!-- ================= 段名 ================= -->
         <text class="rm-phase" x="248" y="243" text-anchor="end">先用起来</text>
-        <text class="rm-phase-sub" x="248" y="272" text-anchor="end">01 – 04 章</text>
+        <text class="rm-phase-sub" x="248" y="272" text-anchor="end">00 – 04 章</text>
 
         <text class="rm-phase" x="248" y="723" text-anchor="end">让它更能干</text>
         <text class="rm-phase-sub" x="248" y="752" text-anchor="end">05 – 07 章</text>
