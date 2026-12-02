@@ -6,11 +6,12 @@
  */
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import { h } from 'vue'
+import { Fragment, h } from 'vue'
 
 import './custom.css'
 
 import Swatches from './components/Swatches.vue'
+import FocusMode from './components/FocusMode.vue'
 
 import Roadmap from './components/Roadmap.vue'
 import Fig from './components/Fig.vue'
@@ -31,7 +32,8 @@ export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
-      'nav-bar-content-after': () => h(Swatches),
+      // 导航栏右侧：主题色 + 专注阅读。两个都要，用 Fragment 并排塞进同一个槽
+      'nav-bar-content-after': () => h(Fragment, null, [h(FocusMode), h(Swatches)]),
     })
   },
   enhanceApp({ app }) {

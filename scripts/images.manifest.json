@@ -355,7 +355,8 @@
       "chapter": "015",
       "canvas": "Extra wide panorama, aspect ratio about 21:9, much wider than tall.",
       "text": "zh",
-      "prompt": "An extra wide hand-drawn infographic divided into TWO zones by a thick vertical dashed line down the middle.\n\nLEFT zone, with a soft blue tint and a small wooden sign at the top reading \"人给的（你负责）\": four rounded cards in a 2x2 grid, each with a simple icon and a Chinese label underneath:\n- a stack of paper — \"数据\"\n- a checklist with tick boxes — \"特征\"\n- a stamp on an answer sheet — \"标签\"\n- a small dial being turned by a hand — \"超参数\"\n\nRIGHT zone, with a soft orange tint and a small wooden sign at the top reading \"模型学的（它负责）\": ONE large card showing a big balance scale with many small weights, labeled in Chinese \"参数\".\n\nA small cartoon character with dot eyes and stick limbs stands exactly ON the dashed line, one foot in each zone, looking amused.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"左边你说了算，右边它说了算\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+      "prompt": "An extra wide hand-drawn infographic divided into TWO zones by a thick vertical dashed line down the middle.\n\nLEFT zone, with a soft blue tint and a small wooden sign at the top reading \"人给的（你负责）\": four rounded cards in a 2x2 grid, each with a simple icon and a Chinese label underneath:\n- a stack of paper — \"数据\"\n- a checklist with tick boxes — \"特征\"\n- a stamp on an answer sheet — \"标签\"\n- a small dial being turned by a hand — \"超参数\"\n\nRIGHT zone, with a soft orange tint and a small wooden sign at the top reading \"模型学的（它负责）\": ONE large card showing a big balance scale with many small weights, labeled in Chinese \"参数\".\n\nA small cartoon character with dot eyes and stick limbs stands exactly ON the dashed line, one foot in each zone, looking amused.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"左边你说了算，右边它说了算\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background.",
+      "note": "正文实际使用于 017-参数与超参数.md（图内容讲五个词的分界，属 017 主题）"
     },
     {
       "id": "020-f1",
@@ -1416,6 +1417,30 @@
         "不出门"
       ],
       "prompt": "Flat illustration: a safe deposit box labeled 「手机号 身份证」 with a lock, placed inside a company building; outside the window a cloud icon with a big red cross and label 「不出门」; a small robot guarding it; Flat vector pastel illustration, wide 740x416, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition, Chinese labels use clear simplified Chinese sans-serif text, no other text, no watermark"
+    },
+    {
+      "id": "016-f1",
+      "title": "标签就是那份标准答案",
+      "chapter": "016",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene, warm cream background (no text other than the labels listed here).\n\nCENTER: a cartoon person with two dot eyes and stick limbs sits at a small school desk taking a test, holding a pencil, frowning slightly.\n\nLEFT: a large stack of loose paper sheets floats in the air, each sheet showing a faint gray question mark. A small wooden tag above the stack in Chinese: \"没有标签\".\n\nRIGHT: a friendly teacher figure (simple round body, dot eyes, holding a red pen) stands beside a giant open answer sheet. The answer sheet shows three big checkmarks in green. A small wooden tag above it in Chinese: \"有标签\".\n\nA thick arrow points from the left stack to the student, and another thick arrow points from the teacher to the student.\n\nThe visual point: the student can only improve because the teacher on the right supplies the answer — the stack on the left alone teaches nothing."
+    },
+    {
+      "id": "016-f2",
+      "title": "标注要花钱，而且贵在标准要一致",
+      "chapter": "016",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene divided into three horizontal lanes stacked top to bottom, each lane showing a price tag on the left and an icon on the right.\n\nTOP LANE: a tiny price tag in Chinese \"0 元\" on the left. On the right, a cartoon book with an arrow pointing to the next word, suggesting auto-generated labels. A small Chinese label under it: \"猜下一个词\".\n\nMIDDLE LANE: a price tag in Chinese \"几毛一条\" on the left. On the right, three small cartoon people sitting in a row at desks, each stamping a form with a rubber stamp. A small Chinese label: \"众包标注\".\n\nBOTTOM LANE: a price tag in Chinese \"几十元一条\" on the left. On the right, one cartoon doctor figure examining a medical scan image on a lightbox, with a magnifying glass. A small Chinese label: \"专家标注\".\n\nSimple, lots of whitespace, no other text."
+    },
+    {
+      "id": "027-f1",
+      "title": "一个神经元：加权求和再过一道门",
+      "chapter": "027",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9.",
+      "text": "zh",
+      "prompt": "A wide hand-drawn scene, warm cream background, no text except the Chinese labels listed below.\n\nLEFT THIRD: three small rounded input bubbles stacked vertically, labeled in Chinese from top to bottom: \"长相 7\", \"收入 6\", \"性格 9\". Each bubble has a short arrow going to the right.\n\nMIDDLE THIRD: a big friendly cartoon brain-like shape drawn as a simple rounded blob with two dot eyes and stick arms. Three arrows enter it from the left. On each arrow, a small yellow tag with a multiplier written in Chinese: \"×2.0\", \"×1.5\", \"×0.8\". A small Chinese label under the blob in bold: \"加权求和\".\n\nRIGHT THIRD: a tall narrow doorway or gate stands to the right of the blob, with an arrow from the blob into the gate. Above the gate a Chinese sign reads: \"过不过线\". To the right of the gate two exit arrows: the upper one goes to a green circle labeled \"有印象\", the lower one goes to a gray circle labeled \"再想想\".\n\nThe visual point: multiply, add, then one gate decides."
     }
   ]
 }

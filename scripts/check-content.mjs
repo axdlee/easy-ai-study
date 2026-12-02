@@ -127,10 +127,46 @@ for (const file of files) {
     }
   }
 
+  // ---------- 4.4：组件「同行的内容」被空行截断 ----------
+  // 合法写法有两种：
+  //   A. 整段在一行：<KeyPoint title="…">一整段话</KeyPoint>
+  //   B. 开标签独占一行，内容每行紧贴，闭标签也独占一行（组件内不留空行）
+  // 非法的是把两种混起来：开标签后面直接跟内容，然后空一行再写、再闭合。
+  // 这时 Markdown 在空行处截断 HTML block，组件不会闭合，build 报 missing end tag。
+  {
+    const customTags = [
+      'Fig', 'Anim', 'KeyPoint', 'Quiz', 'BoxCheck', 'BoxAnalogy',
+      'BoxHandsOn', 'Steps', 'Compare', 'Term', 'Fold',
+    ]
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i]
+      const m = ln.match(new RegExp(`^\\s*<(${customTags.join('|')})(?:\\s[^>]*)?>(.*)$`))
+      if (!m) continue
+      // 同行就闭合的（<X ...>整段</X>）完全合法，跳过
+      if (new RegExp(`</${m[1]}>`).test(ln)) continue
+      // 开标签后紧跟空白、内容在下一行，也是合法写法（情形 B），跳过
+      if (m[2].trim() === '') continue
+      // 开标签同行有内容，且本行没有闭合 → 往后找闭标签，途中遇到空行就是错
+      const tag = m[1]
+      for (let k = i + 1; k < lines.length && k < i + 30; k++) {
+        if (new RegExp(`</${tag}>`).test(lines[k])) break
+        if (lines[k].trim() === '') {
+          problems.push({
+            level: 'error',
+            line: i + 1,
+            msg: `<${tag}> 开标签后同行有内容，接着出现空行，组件会被截断不闭合（build 报 missing end tag）。要么整段写在同一行，要么内容紧贴不留空行`,
+          })
+          break
+        }
+      }
+    }
+  }
+
   // ---------- 4.5：未被解析的行内加粗 ----------
   // 只查正文，跳过代码块（代码块里的 ** 是字面量，如模拟模型输出）
+  // 同样要跳过行内代码：`2**(bits-1)` 这类算式里的 ** 不是加粗标记
   {
-    const body = text.replace(/```[\s\S]*?```/g, '');
+    const body = text.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
     const lines2 = body.split('\n');
     for (let i = 0; i < lines2.length; i++) {
       const ln = lines2[i];

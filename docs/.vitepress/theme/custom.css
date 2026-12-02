@@ -223,7 +223,9 @@ html.dark {
   padding: 0 1.1rem;
 }
 
-/* 复制按钮：常态隐藏，hover 出现 */
+/* 复制按钮
+   桌面端平时淡出，鼠标移上来才显形，不抢正文注意力；
+   触摸屏没有 hover 事件，必须常显——否则手机上永远点不到。 */
 .vp-doc div[class*='language-'] > button.copy {
   top: 9px;
   right: 9px;
@@ -235,9 +237,17 @@ html.dark {
   transition: opacity 0.2s;
 }
 
-.vp-doc div[class*='language-']:hover > button.copy {
+.vp-doc div[class*='language-']:hover > button.copy,
+.vp-doc div[class*='language-'] > button.copy:focus-visible {
   opacity: 1;
 }
+
+@media (hover: none) {
+  .vp-doc div[class*='language-'] > button.copy { opacity: 1; }
+}
+
+/* 复制成功后按钮会带 .copied，给个明确的反馈 */
+.vp-doc div[class*='language-'] > button.copy.copied { opacity: 1; }
 
 /* diff 视图配色（```diff 语法） */
 .vp-doc .diff.add {
@@ -487,6 +497,53 @@ html.dark {
  */
 .vp-doc {
   counter-reset: fig;
+}
+
+/* ============ 专注阅读模式 ============ */
+
+/* 两侧目录常驻会挤压正文：13 寸屏幕上一行不到 20 个汉字。
+   打开专注阅读后收起左右两侧，正文放宽到大约 30~40 个汉字一行——
+   这是中文长文比较舒服的阅读宽度，再宽眼球回行会累。
+   状态由 FocusMode.vue 写到 <html data-ez-focus>，刷新后保留。 */
+html[data-ez-focus='on'] .VPSidebar,
+html[data-ez-focus='on'] .VPDocAside,
+html[data-ez-focus='on'] .VPLocalNav {
+  display: none !important;
+}
+
+html[data-ez-focus='on'] .VPContent.has-sidebar {
+  padding-left: 0 !important;
+}
+
+/* 别用 ch：ch 量的是「0」的宽度，中文一个字比它宽得多，
+   76ch 实际会撑成 765px（约 48 个汉字一行），回行时容易串行。
+   直接给像素——720px 在 16px 字号下大约 45 个汉字一行。 */
+html[data-ez-focus='on'] .VPDoc.has-aside .content-container {
+  max-width: 720px;
+}
+
+html[data-ez-focus='on'] .VPDoc {
+  padding-left: 0;
+}
+
+/* 专注模式下正文整体居中，左右留白自然对半分 */
+html[data-ez-focus='on'] .VPDoc .container {
+  justify-content: center;
+}
+
+html[data-ez-focus='on'] .VPDoc .content {
+  padding: 0 32px;
+}
+
+html[data-ez-focus='on'] .VPDoc .aside {
+  display: none;
+}
+
+/* 窄屏本来就没有侧栏，专注模式只做一件有用的事：把字号略微放大 */
+@media (max-width: 959px) {
+  html[data-ez-focus='on'] .vp-doc {
+    font-size: 16.5px;
+  }
 }
 
 /* ============ 首页（自定义布局） ============ */
