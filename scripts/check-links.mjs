@@ -46,7 +46,10 @@ for (const m of configSrc.matchAll(/p\('([^']+)',\s*'(\d+)',\s*'([^']+)'\)/g)) {
     sidebarMissing.push(`${dir}/${no}-${title}（整个目录不存在）`)
     continue
   }
-  if (!readdirSync(dirPath).some((f) => f.startsWith(`${no}-`) && f.endsWith('.md'))) {
+  // 必须按「编号-标题.md」全名比对，不能只比编号前缀。
+  // p() 的第三个参数同时拼 URL，写成 p('xx','010','别名') 时文件在、
+  // 编号也对，但线上路径是 010-别名.html，访问必然 404——前缀匹配查不出来。
+  if (!readdirSync(dirPath).includes(`${no}-${title}.md`)) {
     sidebarMissing.push(`${dir}/${no}-${title}.md`)
   }
 }
