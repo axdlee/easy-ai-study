@@ -6,8 +6,11 @@
  */
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
+import { h } from 'vue'
 
 import './custom.css'
+
+import Swatches from './components/Swatches.vue'
 
 import Fig from './components/Fig.vue'
 import Anim from './components/Anim.vue'
@@ -25,6 +28,11 @@ import BoxHandsOn from './components/BoxHandsOn.vue'
 
 export default {
   extends: DefaultTheme,
+  Layout() {
+    return h(DefaultTheme.Layout, null, {
+      'nav-bar-content-after': () => h(Swatches),
+    })
+  },
   enhanceApp({ app }) {
     app.component('Fig', Fig)
     app.component('Anim', Anim)

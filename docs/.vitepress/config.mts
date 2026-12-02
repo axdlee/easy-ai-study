@@ -103,7 +103,7 @@ export default defineConfig({
         { text: '084 · 渲染组件总览', link: '/08-附录/084-渲染组件总览' }
       ]}]
     },
-    socialLinks: [{ icon: 'github', link: 'https://github.com/' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/axdlee/easy-ai-study' }],
     docFooter: { prev: '上一篇', next: '下一篇' },
     returnToTopLabel: '回到顶部',
     sidebarMenuLabel: '目录',
