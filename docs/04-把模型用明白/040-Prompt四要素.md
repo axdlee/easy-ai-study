@@ -3,10 +3,13 @@ title: Prompt 四要素
 description: 为什么同样的模型，别人问出来的答案就是比你好
 ---
 
+# Prompt 四要素
+
+
 <div class="chapter-meta">
 <span>⏱ 约 20 分钟</span>
 <span>🧱 必修</span>
-<span>前置：<a href="/02-模型是怎么想的/033-上下文窗口">033 上下文窗口</a></span>
+<span>前置：<a href="/03-第一次动手/033-上下文窗口">033 上下文窗口</a></span>
 <span>🧪 有代码</span>
 </div>
 

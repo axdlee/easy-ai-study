@@ -12,6 +12,7 @@ import './custom.css'
 
 import Swatches from './components/Swatches.vue'
 
+import Roadmap from './components/Roadmap.vue'
 import Fig from './components/Fig.vue'
 import Anim from './components/Anim.vue'
 import Steps from './components/Steps.vue'
@@ -34,6 +35,7 @@ export default {
     })
   },
   enhanceApp({ app }) {
+    app.component('Roadmap', Roadmap)
     app.component('Fig', Fig)
     app.component('Anim', Anim)
     app.component('Steps', Steps)

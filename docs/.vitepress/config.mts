@@ -1,18 +1,18 @@
 import { defineConfig } from 'vitepress'
 import { markdownEnhance } from './markdown/index'
+import { BASE } from './site'
 
 export default defineConfig({
   lang: 'zh-CN',
   title: 'Easy AI Study',
-  description: '写给小白的 AI 学习手册：像给 5 岁孩子讲解一样，用生活类比和真实实验讲清 AI',
-  base: '/easy-ai-study/',
-  description: '写给普通人的 AI 入门图解教程：像讲故事一样，把 AI 讲明白',
+  description: '写给小白的 AI 学习手册：用生活类比 + 图解 + 可跑通实验，把 AI 从零讲明白',
+  base: BASE,
   cleanUrls: true,
   // 教程是逐章写的，尚未动笔的章节会先以链接形式出现，构建阶段不阻断
   ignoreDeadLinks: true,
   lastUpdated: true,
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}logo.svg` }],
     ['meta', { name: 'theme-color', content: '#5b8def' }]
   ],
   markdown: {

@@ -3,6 +3,9 @@ title: token 与分词
 description: 模型不是按字读书的，它是按"积木块"读书的。这一章讲清楚这块积木，以及它带来的一切怪事。
 ---
 
+# token 与分词
+
+
 <div class="chapter-meta">
 <span>⏱ 约 25 分钟</span>
 <span>🧱 必修</span>
@@ -266,15 +269,15 @@ AI 读文字，和拼乐高是一模一样的过程：
 <animate attributeName="opacity" values="0;1;1;0;0;0" keyTimes="0;0.01;0.19;0.20;1;1" dur="12s" repeatCount="indefinite"/>
 </g>
 <g opacity="0">
-<rect x="24" y="40" width="712" height="62" rx="8" fill="#eef4ff" stroke="#3b6fe0" stroke-width="1.6"/>
+<rect x="24" y="40" width="712" height="62" rx="8" fill="#eef4ff" stroke="var(--vp-c-brand-1)" stroke-width="1.6"/>
 <text x="42" y="62" class="b-lbl" font-size="12" font-weight="600" fill="#1e3a8a">第 1 轮 · 「e + s」出现 9 次，最频繁 → 合成新块</text>
-<text x="42" y="86" class="b-mono" font-size="15" fill="#3b6fe0">l·o·w    l·o·w·e·r    n·e·w·<tspan font-weight="700" fill="#1e3a8a">es</tspan>·t</text>
+<text x="42" y="86" class="b-mono" font-size="15" fill="var(--vp-c-brand-1)">l·o·w    l·o·w·e·r    n·e·w·<tspan font-weight="700" fill="#1e3a8a">es</tspan>·t</text>
 <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.19;0.20;0.39;0.40;1" dur="12s" repeatCount="indefinite"/>
 </g>
 <g opacity="0">
-<rect x="24" y="40" width="712" height="62" rx="8" fill="#eef4ff" stroke="#3b6fe0" stroke-width="1.6"/>
+<rect x="24" y="40" width="712" height="62" rx="8" fill="#eef4ff" stroke="var(--vp-c-brand-1)" stroke-width="1.6"/>
 <text x="42" y="62" class="b-lbl" font-size="12" font-weight="600" fill="#1e3a8a">第 2 轮 · 「es + t」出现 9 次 → 再合成</text>
-<text x="42" y="86" class="b-mono" font-size="15" fill="#3b6fe0">l·o·w    l·o·w·e·r    n·e·w·<tspan font-weight="700" fill="#1e3a8a">est</tspan></text>
+<text x="42" y="86" class="b-mono" font-size="15" fill="var(--vp-c-brand-1)">l·o·w    l·o·w·e·r    n·e·w·<tspan font-weight="700" fill="#1e3a8a">est</tspan></text>
 <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.39;0.40;0.59;0.60;1" dur="12s" repeatCount="indefinite"/>
 </g>
 <g opacity="0">
@@ -309,10 +312,10 @@ AI 读文字，和拼乐高是一模一样的过程：
   </defs>
   <text x="20" y="26" class="lbl" font-size="14" font-weight="700" fill="#1f2937">一次调用的账单，由两块拼成</text>
   <!-- 输入 -->
-  <rect x="20" y="44" width="330" height="90" rx="10" fill="#eef4ff" stroke="#3b6fe0" stroke-width="2"/>
+  <rect x="20" y="44" width="330" height="90" rx="10" fill="#eef4ff" stroke="var(--vp-c-brand-1)" stroke-width="2"/>
   <text x="40" y="72" class="lbl" font-size="14" font-weight="700" fill="#1e3a8a">输入（input / prompt）</text>
   <text x="40" y="98" class="lbl" font-size="13" fill="#374151">你发过去的东西：系统提示 + 历史 + 资料 + 问题</text>
-  <text x="40" y="120" class="lbl" font-size="13" fill="#3b6fe0" font-weight="600">单价基准：1×</text>
+  <text x="40" y="120" class="lbl" font-size="13" fill="var(--vp-c-brand-1)" font-weight="600">单价基准：1×</text>
   <!-- 输出 -->
   <rect x="20" y="148" width="330" height="90" rx="10" fill="#fff8e6" stroke="#f0a020" stroke-width="2"/>
   <text x="40" y="176" class="lbl" font-size="14" font-weight="700" fill="#92400e">输出（output / completion）</text>
@@ -403,10 +406,10 @@ AI 读文字，和拼乐高是一模一样的过程：
 <path d="M330 180 L450 180 L390 120 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
 <line x1="150" y1="100" x2="630" y2="100" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
 <line x1="390" y1="100" x2="390" y2="82" stroke="#64748b" stroke-width="4"/>
-<circle cx="390" cy="78" r="7" fill="#3b6fe0"/>
-<rect x="88" y="106" width="128" height="86" rx="8" fill="#eef4ff" stroke="#3b6fe0" stroke-width="2"/>
+<circle cx="390" cy="78" r="7" fill="var(--vp-c-brand-1)"/>
+<rect x="88" y="106" width="128" height="86" rx="8" fill="#eef4ff" stroke="var(--vp-c-brand-1)" stroke-width="2"/>
 <text x="152" y="130" class="w-lbl" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">小词表</text>
-<text x="152" y="150" class="w-mono" font-size="12" fill="#3b6fe0" text-anchor="middle">3 万</text>
+<text x="152" y="150" class="w-mono" font-size="12" fill="var(--vp-c-brand-1)" text-anchor="middle">3 万</text>
 <text x="152" y="172" class="w-lbl" font-size="11" fill="#475569" text-anchor="middle">embedding 矩阵小</text>
 <text x="152" y="186" class="w-lbl" font-size="11" fill="#475569" text-anchor="middle">省显存</text>
 <rect x="564" y="106" width="128" height="86" rx="8" fill="#e6f7ea" stroke="#22803a" stroke-width="2"/>
@@ -504,6 +507,11 @@ AI 读文字，和拼乐高是一模一样的过程：
 # 安装：pip install tiktoken
 import tiktoken
 
+def to_text(enc, token_id):
+    """把单个 token 还原成字面量；劈开的半个汉字会变成乱码占位符"""
+    raw = enc.decode_single_token_bytes(token_id)
+    return raw.decode("utf-8", errors="replace")
+
 def show(enc_name, texts):
     enc = tiktoken.get_encoding(enc_name)
     print(f"\n{'=' * 62}")
@@ -513,12 +521,14 @@ def show(enc_name, texts):
     print("-" * 62)
     for t in texts:
         ids = enc.encode(t)
-        pieces = [enc.decode_single_token_bytes(i).decode("utf-8", errors="replace")
-                  for i in ids]
+        pieces = [to_text(enc, i) for i in ids]
         shown = " | ".join(p if p.strip() else "␣" for p in pieces)
         print(f"{t:<20}{len(ids):>6}   [{shown}]")
 
-texts = ["人工智能", "我爱学习人工智能。", "strawberry", "龘靐齉", "2024年10月1日"]
+texts = [
+    "人工智能", "我爱学习人工智能。",
+    "strawberry", "龘靐齉", "2024年10月1日",
+]
 show("cl100k_base", texts)
 show("o200k_base", texts)
 ```
@@ -581,13 +591,16 @@ def measure():
 
 def cost(input_tokens, output_tokens, price_in, price_out, calls=1):
     """价格单位：美元 / 百万 token"""
-    per_call = (input_tokens * price_in + output_tokens * price_out) / 1_000_000
+    cost_in = input_tokens * price_in
+    cost_out = output_tokens * price_out
+    per_call = (cost_in + cost_out) / 1_000_000
     return per_call, per_call * calls
 
 if __name__ == "__main__":
     measure()
 
-    print("\n\n场景：每天 1000 次调用，每次 3000 token 输入 + 500 token 输出")
+    print("\n\n场景：每天 1000 次调用，"
+          "每次 3000 token 输入 + 500 token 输出")
     print("-" * 70)
     print(f"{'模型档位':<22}{'单次':>10}{'每天':>12}{'每月':>14}")
     print("-" * 70)

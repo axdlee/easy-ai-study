@@ -11,6 +11,38 @@
  */
 
 import type MarkdownIt from 'markdown-it'
+import { BASE } from '../site'
+
+/**
+ * 给手写 HTML 里的站内链接补 base 前缀
+ *
+ * 为什么需要：Markdown 语法 `[x](/path)` 由 VitePress 自己处理，会自动带 base；
+ * 但教程里为了给首页卡片、正文跳转加上 class，大量用了手写 `<a href="/path">`。
+ * 这类 HTML 会原样输出，base 不会自动加，线上就是 404——首页 11 个链接全中招。
+ *
+ * 规则：只改 href，且只改以单个 `/` 开头的站内路径。
+ * 不碰 src——图片等静态资源由 VitePress 的模板编译 + Vite 资源管道处理，
+ * 在这里提前拼 base 反而会让 Rollup 找不到文件（build 直接失败）。
+ * 已经带了 base 的跳过；外链、锚点、相对路径一律不碰。
+ */
+function baseLinks(md: MarkdownIt) {
+  const ATTR = /(\bhref=")(\/[^/"][^"]*)(")/g
+  const fix = (html: string) =>
+    html.replace(ATTR, (_m, pre: string, url: string, post: string) =>
+      url.startsWith(BASE) ? _m : `${pre}${BASE.replace(/\/$/, '')}${url}${post}`
+    )
+
+  // html_block / html_inline 覆盖手写标签；link_open 覆盖 [x](/path) 兜底
+  for (const rule of ['html_block', 'html_inline']) {
+    const orig = md.renderer.rules[rule]
+    md.renderer.rules[rule] = (tokens, idx, opts, env, self) => {
+      const html = orig
+        ? orig(tokens, idx, opts, env, self)
+        : self.renderToken(tokens, idx, opts)
+      return fix(html)
+    }
+  }
+}
 
 /** 表格外层容器 */
 function tableWrapper(md: MarkdownIt) {
@@ -205,7 +237,32 @@ function inlineComponentMarkdown(md: MarkdownIt) {
   })
 }
 
+/**
+ * 纯文本代码块关掉行号
+ *
+ * VitePress 的 lineNumbers 只接受布尔值，但它认 fence 的 info 语法：
+ * 只要 info 里带 :no-line-numbers 就跳过行号。```text 装的是提示词范例、
+ * 结构示意这类内容，配上 1-30 的行号会让人误以为那是可执行文件。
+ * 在渲染前统一补上这个标记，省得每个 md 文件手写一遍。
+ */
+function plainTextNoLineNumbers(md: MarkdownIt) {
+  const fence = md.renderer.rules.fence!
+  md.renderer.rules.fence = (tokens, idx, opts, env, self) => {
+    const token = tokens[idx]
+    const lang = (token.info || '').trim().split(/\s+/)[0]
+    if (PLAIN_LANGS.has(lang) && !/:no-line-numbers/.test(token.info)) {
+      token.info = `${token.info.trim()} :no-line-numbers`
+    }
+    return fence(tokens, idx, opts, env, self)
+  }
+}
+
+/** 不当作「代码」看的语言标记 */
+const PLAIN_LANGS = new Set(['text', 'plain', 'plaintext', 'markdown', 'md'])
+
 export function markdownEnhance(md: MarkdownIt) {
+  baseLinks(md)
+  plainTextNoLineNumbers(md)
   tableWrapper(md)
   externalLinks(md)
   cjkBold(md)
