@@ -15,7 +15,7 @@
   <div class="roadmap-wrap">
     <p class="roadmap-hint">← 左右滑动看完整路线 →</p>
     <div class="roadmap">
-    <svg viewBox="0 0 1000 840" role="img" aria-label="九章学习路线全景图">
+    <svg viewBox="0 0 1000 848" role="img" aria-label="九章学习路线全景图">
       <defs>
         <marker
           id="rm-arrow"
@@ -128,7 +128,7 @@
       </g>
 
       <!-- 08 的「随时查」标注 -->
-      <text class="rm-hint" x="815" y="824" text-anchor="middle">不按顺序读也行，随时回来翻</text>
+      <text class="rm-hint" x="815" y="830" text-anchor="middle">不按顺序读也行，随时回来翻</text>
       </svg>
     </div>
   </div>
