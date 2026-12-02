@@ -8,7 +8,7 @@ description: 想象一位坐在玻璃房里的顾问。问他成都今天天气�
 <div class="chapter-meta">
 <span>⏱ 约 25 分钟</span>
 <span>🧱 必修</span>
-<span>前置：045 API工程</span>
+<span>前置：046 上下文工程</span>
 <span>💻 含代码</span>
 </div>
 
