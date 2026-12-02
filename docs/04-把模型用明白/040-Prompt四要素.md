@@ -375,7 +375,7 @@ for name, p in [("v1 一句话", v1), ("v2 加任务", v2), ("v3 四要素", v3)
 <text x="40" y="60" font-size="13" font-weight="700" fill="#6b7280">v2「……200 字左右，突出续航能力。」</text>
 <rect x="40" y="80" width="420" height="130" rx="10" fill="#fafbfc" stroke="#e5e7eb" stroke-width="2"/>
 <text x="60" y="110" font-size="12.5" fill="#64748b">这款智能手环采用低功耗芯片与智能省电算法，</text>
-<text x="60" y="132" font-size="12.5" fill="#64748b">一次充电可实现长达 14 天的续航表现，</text>
+<text x="60" y="132" font-size="12.5" fill="#64748b">一次充电即可满足多日使用需求，</text>
 <text x="60" y="154" font-size="12.5" fill="#64748b">让您告别频繁充电的烦恼……</text>
 <rect x="500" y="110" width="220" height="70" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
 <text x="610" y="140" font-size="12.5" font-weight="700" fill="#c2410c" text-anchor="middle">说明书体 📖</text>
