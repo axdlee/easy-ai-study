@@ -183,7 +183,7 @@ finish_reason: stop
 <rect x="16" y="16" width="700" height="118" rx="10" fill="#FFF7E8"/>
 <text x="366" y="46" text-anchor="middle" font-size="13.5" fill="#8A6D1F" font-weight="bold">模型拿到工具返回的数据，给出具体答案</text>
 <text x="366" y="78" text-anchor="middle" font-size="12.5" fill="#6B5A1E">12°C 阴小雨 → 长袖打底 + 薄羽绒服 + 带伞</text>
-<text x="366" y="108" text-anchor="middle" font-size="12" fill="#6B5A1E">finish_reason: stop —— 信息够了，循环结束</text>
+<text x="366" y="108" text-anchor="middle" font-size="12" fill="#6B5A1E">finish_reason: stop —— 模型不再申请调用工具，循环结束</text>
 </g>
 <animate href="#f1" attributeName="opacity" values="1;1;0;0;0;0" keyTimes="0;0.30;0.34;0.63;0.67;1" dur="6s" repeatCount="indefinite"/>
 <animate href="#f2" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.30;0.34;0.63;0.67;1" dur="6s" repeatCount="indefinite"/>
@@ -227,7 +227,7 @@ finish_reason: stop
 
 从只查不改的工具开始试。比如做个会议室助手，先问「明天下午哪间空」，核对它查的是不是明天，而不是今天。再问「替我订下来」，这时如果还没接预订工具，答复应说没法代订，不能只凭查到空位就说已订好。等接上预订工具，先让程序展示待确认的房间和时段，用户确认后再执行；最终答复以工具回执为准。
 
-你还可以故意让查询失败一次。检查助手是否能讲明白「日历没查到」，而不是给出「没有空房」。前者是暂时没拿到信息，后者是查清了每一间都有人用，两种情况的下一步不同。
+你还可以故意让查询失败一次。检查助手是否能讲明白「日历没查到」，而不是武断地说「没有空房」。前者是暂时没拿到信息，后者是查清了每一间都有人用，两种情况的下一步不同。
 
 <Fig caption="Agent 站在工具箱前挑选：给它的工具清单决定它能干哪些活——工具越准，Agent 越靠谱。">
 
@@ -258,6 +258,15 @@ def chat(messages, tools=None):
     return json.loads(
         urllib.request.urlopen(req, timeout=60).read())
 
+def safe_eval(expr):
+    """只允许数字和 + - * / ( ) 空格，其余直接拒绝。
+    不用裸 eval：模型吐什么就执行什么，等于把 shell 交给它。"""
+    if not set(expr) <= set('0123456789.+-*/() '):
+        raise ValueError('表达式里有不允许的字符: ' + expr)
+    if '**' in expr:                    # ** 是乘方不是乘法，超出四则运算
+        raise ValueError('不支持乘方: ' + expr)
+    return eval(expr, {'__builtins__': {}}, {})   # 字符已过滤，进不来东西
+
 TOOLS = [{
     'type': 'function',
     'function': {
@@ -286,7 +295,7 @@ for _ in range(5):                 # 最多转 5 圈，防失控
         break
     for tc in msg['tool_calls']:
         args = json.loads(tc['function']['arguments'])
-        result = eval(args['expr'])   # 演示用；生产禁 eval
+        result = safe_eval(args['expr'])   # 只认数字和 + - * /，其余一律拒绝
         print('工具被调用:', args['expr'], '=', result)
         messages.append({'role': 'tool',
                          'tool_call_id': tc['id'],
@@ -337,7 +346,7 @@ for _ in range(5):                 # 最多转 5 圈，防失控
 
 <KeyPoint title="误区二：arguments 是现成的对象">先用 `json.loads` 把字符串读成对象，再看字段和类型对不对。要是模型漏填了城市，把错误说清楚再回给它，别让程序崩掉。别偷偷填一个默认城市；否则用户明明问成都，最后却可能收到另一座城的穿衣建议。</KeyPoint>
 
-<KeyPoint title="误区三：工具越多越强">每一轮都要带着清单，工具多了就占 token。名字和说明再长得像，模型也容易拿错。比如把「查空房」和「预订空房」都叫「处理会议室」，它就很难区分哪一个会改日历。工具名称要分开，程序也要单独拦住还没确认的预订。</KeyPoint>
+<KeyPoint title="误区三：工具越多越强">每一轮都要带着清单，工具多了就占 token。名字和说明再长得像，模型也容易拿错。比如把「查空房」和「预订空房」都叫「处理会议室」，它就很难区分哪一个会改日历。工具名称要分开，程序也要单独拦住用户还没确认的预订。</KeyPoint>
 
 <KeyPoint title="误区四：Agent 不需要评测和兜底">碰上工具超时，整次任务要有轮数上限，也要看这一步能不能重试。查天气没回音，可以再查；预订没回音，房间可能已经订了，先查订单再决定要不要重来。评测除了看参数有没有拿对，还应记录它实际做了什么、是不是多做了一次。</KeyPoint>
 
