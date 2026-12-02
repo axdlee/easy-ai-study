@@ -924,6 +924,30 @@ html[data-ez-focus='on'] .VPDoc .aside {
   color: var(--vp-c-text-3);
 }
 
+/* 第一张卡横跨整行：13 张卡放进 3 列网格会剩一张落单，
+   让 00 章占满一行，后面的 12 章正好排成整齐的 4 行。 */
+.ez-home-page .ez-chapter--wide {
+  grid-column: 1 / -1;
+}
+
+.ez-chapter-tail {
+  margin: 18px 0 0;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--vp-c-text-2);
+}
+.ez-chapter-tail a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  font-weight: 600;
+}
+.ez-chapter-tail a:hover { text-decoration: underline; }
+
+@media (max-width: 959px) {
+  /* 两列时不再横跨，回到普通卡片避免拉得过高 */
+  .ez-home-page .ez-chapter--wide { grid-column: auto; }
+}
+
 /* ---- 结尾 CTA ---- */
 
 .ez-endcap {

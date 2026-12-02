@@ -37,8 +37,25 @@ function headingSlugs(md) {
   })
 }
 
+// ---------- 1.5 侧边栏完整性：config.mts 里每个 p('目录','编号','标题') 都应有对应 md ----------
+const sidebarMissing = []
+for (const m of configSrc.matchAll(/p\('([^']+)',\s*'(\d+)',\s*'([^']+)'\)/g)) {
+  const [, dir, no, title] = m
+  const dirPath = join(DOCS, dir)
+  if (!statSync(dirPath, { throwIfNoEntry: false })) {
+    sidebarMissing.push(`${dir}/${no}-${title}（整个目录不存在）`)
+    continue
+  }
+  if (!readdirSync(dirPath).some((f) => f.startsWith(`${no}-`) && f.endsWith('.md'))) {
+    sidebarMissing.push(`${dir}/${no}-${title}.md`)
+  }
+}
+
 // ---------- 扫描链接 ----------
 const errors = []
+if (sidebarMissing.length) {
+  errors.push(...sidebarMissing.map((s) => `侧边栏声明了但文件不存在：${s}`))
+}
 const linkRe = /\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g
 for (const f of files) {
   const relName = f.replace(ROOT + '/', '')
@@ -49,6 +66,7 @@ for (const f of files) {
     const raw = m[1]
     if (/^(https?:|mailto:|#)/.test(raw) && !raw.startsWith('#')) continue
     if (raw.startsWith('http')) continue
+    if (raw === 'escaped') continue // 代码块内的示例链接，不是真链接
     let page = raw, anchor = ''
     const hashIdx = raw.indexOf('#')
     if (hashIdx >= 0) {

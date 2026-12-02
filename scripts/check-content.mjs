@@ -127,6 +127,33 @@ for (const file of files) {
     }
   }
 
+  // ---------- 4.35：<div class="box …"> 必须闭合 ----------
+  // 这是 build 报 "Element is missing end tag" 最常见的成因：
+  // 一个 box 里塞了代码块，忘了在代码块结束的 ``` 之后补 </div>，
+  // 后面的内容就被整段吞进去。扫全文行数差能提前发现。
+  {
+    let depth = 0
+    let openAt = 0
+    let inFence = false
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i]
+      if (/^\s*```/.test(ln)) { inFence = !inFence; continue }
+      if (inFence) continue
+      // 统计全部 <div>（不止 box），自闭合的不算
+      for (const m of ln.matchAll(/<div\b[^>]*?>/g)) {
+        if (/\/>$/.test(m[0])) continue
+        if (depth === 0) openAt = i + 1
+        depth++
+      }
+      for (const _ of ln.matchAll(/<\/div\s*>/g)) depth--
+    }
+    if (depth > 0) {
+      problems.push({ level: 'error', line: openAt, msg: `<div class="box …"> 少写了 ${depth} 个 </div>（通常是在代码块结束的 \`\`\` 之后忘了闭合），build 会报 Element is missing end tag` })
+    } else if (depth < 0) {
+      problems.push({ level: 'error', line: 0, msg: `<div> 闭合标签比开标签多 ${-depth} 个` })
+    }
+  }
+
   // ---------- 4.4：组件「同行的内容」被空行截断 ----------
   // 合法写法有两种：
   //   A. 整段在一行：<KeyPoint title="…">一整段话</KeyPoint>
