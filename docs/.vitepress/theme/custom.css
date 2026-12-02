@@ -729,6 +729,8 @@ html.dark {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
+  /* 同一行的卡片等高，底部「N 页」才会齐 */
+  align-items: stretch;
 }
 
 .ez-trait {
@@ -848,11 +850,13 @@ html.dark {
 }
 .ez-chapter:hover .ez-chapter-name { color: var(--vp-c-brand-1); }
 
+/* 描述占满剩余空间，这样不管一行还是两行，
+   底部的「N 页」都对齐在同一水平线上。 */
 .ez-chapter-desc {
   font-size: 13px;
   line-height: 1.65;
   color: var(--vp-c-text-2);
-  min-height: 42px;
+  flex: 1;
 }
 
 .ez-chapter-meta {
