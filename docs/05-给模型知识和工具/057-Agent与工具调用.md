@@ -181,7 +181,7 @@ finish_reason: stop
 </g>
 <g id="f3" opacity="0">
 <rect x="16" y="16" width="700" height="118" rx="10" fill="#FFF7E8"/>
-<text x="366" y="46" text-anchor="middle" font-size="13.5" fill="#8A6D1F" font-weight="bold">模型拿到真实数据，给出具体答案</text>
+<text x="366" y="46" text-anchor="middle" font-size="13.5" fill="#8A6D1F" font-weight="bold">模型拿到工具返回的数据，给出具体答案</text>
 <text x="366" y="78" text-anchor="middle" font-size="12.5" fill="#6B5A1E">12°C 阴小雨 → 长袖打底 + 薄羽绒服 + 带伞</text>
 <text x="366" y="108" text-anchor="middle" font-size="12" fill="#6B5A1E">finish_reason: stop —— 信息够了，循环结束</text>
 </g>
