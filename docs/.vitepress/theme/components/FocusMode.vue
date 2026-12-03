@@ -147,7 +147,7 @@ onUnmounted(() => {
 /* ---- 顶部阅读进度线：贴着视口最上沿，比导航栏更高一层 ---- */
 .ez-focus-progress {
   position: fixed;
-  top: 0;
+  top: env(safe-area-inset-top, 0px);
   left: 0;
   right: 0;
   height: 3px;

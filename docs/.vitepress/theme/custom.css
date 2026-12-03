@@ -510,26 +510,41 @@ html.dark {
    4) 顶部阅读进度线 + 右下「F 退出」胶囊由 FocusMode.vue 渲染；
    5) Esc / F / 再点按钮三种方式退出，状态存 localStorage 翻页保持。 */
 
-/* ---- 一、把干扰全部收走 ---- */
+/* ---- 一、把干扰全部收走 ----
+   VPLocalNav 只在桌面隐藏：窄屏下它是唯一的导航入口（回首页/开章节菜单），
+   专注模式不能把移动端读者困在本页。 */
 html[data-ez-focus='on'] .VPSidebar,
 html[data-ez-focus='on'] .VPDocAside,
-html[data-ez-focus='on'] .VPLocalNav,
 html[data-ez-focus='on'] .VPNavBarMenu,
 html[data-ez-focus='on'] .VPNavBar .DocSearch-Button,
 html[data-ez-focus='on'] .VPDocFooter {
   display: none !important;
 }
 
-/* ---- 二、导航栏化成一层薄雾：去掉底色和分隔线，只留右上角按钮 ---- */
-html[data-ez-focus='on'] {
-  --vp-nav-bg-color: transparent;
+@media (min-width: 960px) {
+  html[data-ez-focus='on'] .VPLocalNav {
+    display: none !important;
+  }
 }
-html[data-ez-focus='on'] .VPNavBar,
-html[data-ez-focus='on'] .VPNavBar .divider,
-html[data-ez-focus='on'] .VPNavBar .content-body {
+
+/* ---- 二、导航栏化成一层薄雾：只在页面顶部透明 ----
+   无条件透明是误伤：导航是 fixed 的，滚下去正文会从它底下穿过、
+   和右上角按钮叠在一起。VitePress 给未滚动的导航挂 .top class，
+   只在 .top 时拆掉底色和分隔线；滚动后恢复默认半透明底 + 模糊，正文穿过时仍可读。 */
+html[data-ez-focus='on'] .VPNavBar.top,
+html[data-ez-focus='on'] .VPNavBar.top .content-body {
   background-color: transparent !important;
   border: none !important;
   backdrop-filter: none !important;
+}
+
+html[data-ez-focus='on'] .VPNavBar .divider {
+  display: none !important;
+}
+
+/* title 自带 1px 底边线（和侧栏边界相接的那条）；侧栏隐藏后它悬在半空，一并拆掉 */
+html[data-ez-focus='on'] .VPNavBar .title {
+  border-bottom: none !important;
 }
 
 /* ---- 三、空间回收与正文居中 ---- */
