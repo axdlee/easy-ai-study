@@ -815,14 +815,6 @@
       "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nA single centered scene. A cute teacher character with round glasses sits at a desk grading a neat stack of exactly 20 small exam papers; a red pen in hand, three papers beside the stack already stamped with green check icons and two stamped with red cross icons. A floating scoreboard above shows the Chinese text \"通过 18 / 20\" with a simple bar underneath almost full in green. Keep numbers exactly as stated."
     },
     {
-      "id": "044-f2",
-      "title": "改前改后的温度计",
-      "chapter": "044",
-      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
-      "text": "zh",
-      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nSplit the canvas into two vertical halves separated by a thin gray divider line.\n\nLEFT HALF - label \"改 prompt 前\" on top. A short thermometer filled to a low level in orange, next to a big label \"60%\"; below it a small sad stick-figure.\n\nRIGHT HALF - label \"改 prompt 后\" on top. The same thermometer filled almost to the top in green, next to a big label \"90%\"; below it a happy stick-figure with arms raised. Between the halves, a gray arrow labeled \"只改了提示词\" crosses the divider.\n\nKeep the thermometers identical in size so only the fill level and color differ."
-    },
-    {
       "id": "044-f3",
       "title": "两个老师改同一份卷",
       "chapter": "044",
@@ -861,14 +853,6 @@
       "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
       "text": "zh",
       "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nA single centered scene. A cute toll booth on a road: small cars pass through one by one, each car carrying a few letter blocks; above the booth a digital counter display labeled \"token 计费\" with a rising coin stack beside it. A small signpost at left reads \"长文 = 贵\" and another at right reads \"精简 = 省\". Keep the cars tiny and identical."
-    },
-    {
-      "id": "045-f4",
-      "title": "机房监控面板",
-      "chapter": "045",
-      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
-      "text": "zh",
-      "prompt": "Flat vector illustration, soft pastel colors, white background, cute rounded style, clean composition with generous whitespace.\n\nA single centered scene styled as a cute operations dashboard on a rounded monitor: three gauge dials in a row labeled \"延迟\" \"错误率\" \"费用\", the first two needles in the green zone and the third in yellow; below them a mini line chart with a mostly flat green line and one small orange spike circled in red with a magnifying glass icon. A small robot operator stands beside the monitor pointing at the circled spike."
     },
     {
       "id": "050-f1",
@@ -1147,14 +1131,6 @@
       "text": "zh"
     },
     {
-      "id": "063-f1",
-      "title": "声音变成文字",
-      "prompt": "Flat vector pastel illustration, a smiling person speaking, a wavy sound line flowing from the mouth into a microphone icon, then the wave passes through a small chip and comes out as neat text lines on a card, arrows showing the flow. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
-      "chapter": "063",
-      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
-      "text": "zh"
-    },
-    {
       "id": "063-f2",
       "title": "文字念出声",
       "prompt": "Flat vector pastel illustration, a text card feeding into a small chip, coming out as a wavy sound line toward a speaker with music notes, a happy robot listening with closed eyes. Soft pastel colors (cream, sky blue, coral), minimal geometric style, no other text.",
@@ -1177,14 +1153,6 @@
       "chapter": "063",
       "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
       "text": "zh"
-    },
-    {
-      "id": "070-f1",
-      "title": "把衣柜叠小一点",
-      "chapter": "070",
-      "canvas": "740x416",
-      "text": "float32 精确到每一根线头 / int8 差不多整齐 / int4 塞进小柜子",
-      "prompt": "Flat illustration: a wardrobe organizer concept, a big fluffy suitcase labeled 「float32」 taking huge space, a neatly folded medium box labeled 「int8」, and a tiny compressed cube labeled 「int4」 fitting into a small cabinet, with small Chinese labels 「精确」「够用」「压缩8倍」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
     },
     {
       "id": "070-f2",
@@ -1235,22 +1203,6 @@
       "prompt": "Flat illustration: a big cooking pot serving many small bowls at once instead of cooking one bowl at a time, robot chef, Chinese label 「一批一起算」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
     },
     {
-      "id": "071-f4",
-      "title": "输出越长等待越久",
-      "chapter": "071",
-      "canvas": "740x416",
-      "text": "字数和耗时成正比",
-      "prompt": "Flat illustration: a robot holding a stopwatch next to three messages of different lengths, short/medium/long, with growing time bars, Chinese label 「字数越长，等待越久」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
-    },
-    {
-      "id": "072-f1",
-      "title": "把模型请回家",
-      "chapter": "072",
-      "canvas": "740x416",
-      "text": "模型搬进自己电脑",
-      "prompt": "Flat illustration: a small robot carrying a big luggage box into a cozy house with a computer inside, Chinese label 「把模型请回家」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
-    },
-    {
       "id": "072-f2",
       "title": "仓库与工位",
       "chapter": "072",
@@ -1273,14 +1225,6 @@
       "canvas": "740x416",
       "text": "本地模型离线可用",
       "prompt": "Flat illustration: a robot chatting happily on a laptop with a wifi-off icon crossed out, cozy offline home scene, Chinese label 「离线也能聊」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
-    },
-    {
-      "id": "073-f1",
-      "title": "按字收费的账单",
-      "chapter": "073",
-      "canvas": "740x416",
-      "text": "输入输出都计费",
-      "prompt": "Flat illustration: a robot accountant holding a receipt with two columns, one for incoming letters one for outgoing letters, Chinese label 「输入输出都收费」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
     },
     {
       "id": "073-f2",
@@ -1375,17 +1319,6 @@
         "安全红线"
       ],
       "prompt": "Flat illustration: a restaurant front desk with a cute robot concierge; behind it a locked filing cabinet labeled 「系统提示词是内部资料」; a visitor with a sly face holding a gift box trying to peek; a red warning sign above reading 「安全红线」; Flat vector pastel illustration, wide 740x416, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition, Chinese labels use clear simplified Chinese sans-serif text, no other text, no watermark"
-    },
-    {
-      "id": "076-f2",
-      "title": "藏在数据里的注入",
-      "chapter": "076",
-      "canvas": "740x416",
-      "text": [
-        "正常留言",
-        "夹带指令"
-      ],
-      "prompt": "Flat illustration: an envelope being translated at a desk; the envelope contains a normal letter on top labeled 「正常留言」 and a hidden small note sticking out labeled 「夹带指令」 with a tiny mask on it; a magnifying glass examining it; Flat vector pastel illustration, wide 740x416, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition, Chinese labels use clear simplified Chinese sans-serif text, no other text, no watermark"
     },
     {
       "id": "076-f3",
