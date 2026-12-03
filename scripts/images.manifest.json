@@ -1713,6 +1713,30 @@
       "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
       "text": "zh",
       "prompt": "A little user on the left sends a speech bubble \"怎么变慢了？\" toward a small app house labeled \"AI 应用\". Inside the house, a dashboard shaped like a dashcam screen replays a timeline strip with five segment bars, the longest bar circled in red and tagged \"模型生成 2 秒\"; beside the house stands a small smoke alarm labeled \"告警\" ringing with alert lines, and a tiny notebook labeled \"日志\" lies on the ground."
+    },
+    {
+      "id": "970-f1",
+      "title": "仪表盘与汇率链条",
+      "chapter": "970",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split the canvas into two halves separated by a thin gray line. LEFT: a small childlike character drives a tiny car, glancing at a big round dashboard gauge whose needle points to a tag reading \"变化率\", with a thought bubble above showing speed lines but no distance marks. RIGHT: three currency signposts stand in a row like relay stations, labeled \"$美元\", \"€欧元\", \"¥人民币\" in sequence, connected by two bold multiplication signs; a small character walks along the chain carrying a bag, with a final tag \"0.9 × 7.8\"."
+    },
+    {
+      "id": "971-f1",
+      "title": "天气预报员的对账",
+      "chapter": "971",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split the canvas into two halves separated by a thin gray line. LEFT: a little weather forecaster holds up a card reading \"90% 下雨\" while real rain falls from a small cloud above; beside the scene floats a big soft-green stamp circle reading \"准\". RIGHT: the same forecaster holds the same card reading \"90% 下雨\" but the sky above is bright sun; beside the scene floats a big soft-red stamp circle reading \"罚\". Keep both scenes cute and hand-drawn."
+    },
+    {
+      "id": "972-f1",
+      "title": "拉橡皮膜：方向不变的箭头",
+      "chapter": "972",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A square rubber sheet drawn as a grid of soft squares, stretched wide by two little characters pulling from the left and right edges; most arrows on the sheet are bent or rotated away from their original direction, drawn in faded gray; exactly one horizontal arrow stays perfectly horizontal but visibly longer than before, drawn in bold orange with a small tag reading \"方向不变\" and a stretch tag reading \"×3\"."
     }
   ]
 }

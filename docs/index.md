@@ -19,7 +19,7 @@ pageClass: ez-home-page
     </div>
     <div class="ez-hero-badges">
       <span><b>13</b> 章</span>
-      <span><b>84</b> 页正文</span>
+      <span><b>87</b> 页正文</span>
       <span><b>250+</b> 张图解</span>
       <span><b>480+</b> 段代码</span>
     </div>
@@ -203,7 +203,9 @@ pageClass: ez-home-page
     </span>
     <span class="ez-chapter-name">做产品</span>
     <span class="ez-chapter-desc">选场景、做 Demo、压成本、上线之后与排查</span>
-    <span class="ez-chapter-meta">5 页 · 进阶</span>
+    <span class="ez-chapter-meta">5 页 · 进阶</span>,
+    <span class="ez-chapter-desc">导数与链式法则、概率与交叉熵、矩阵与特征值——把正文里三个数学黑盒拆开</span>
+    <span class="ez-chapter-meta">3 页 · 扩展</span>
   </a>
 </div>
 
