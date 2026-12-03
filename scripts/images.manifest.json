@@ -1838,6 +1838,14 @@
       "canvas": "1600x900",
       "text": "zh",
       "prompt": "Hand-drawn flat illustration, pastel colors, cute stick character, cream background #fdf8f0. Two people sitting at a table, each holding a stack of comment cards. Between them, three cards are floating in the air with visible disagreement — each card has two thought bubbles above it, one saying 投诉 and the other saying 咨询. Above the two people, a large book titled 标注指南 sits on a shelf, and beside it a small empty box labeled 缺一句. Warm, friendly, teaching-diagram style. All text in Simplified Chinese, clear and correctly written."
+    },
+    {
+      "id": "078-f1",
+      "title": "三条打架的路线怎么合成一条",
+      "chapter": "07-微调训练自己的模型",
+      "canvas": "1600x900",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel colors, cute stick character, cream background #fdf8f0. Left side: one small stick character standing before a map covered in three tangled overlapping colored routes that cross and knot together, the character scratching its head. Right side: the same map now clean — thin faint lines erased, only a few thick bold lines remain, with a clear single route highlighted. Between them a chunky arrow. Small labels: 擦掉细线 on the right and 多数人往哪走 drawn as a small voting box. Warm friendly teaching-diagram style. All text in Simplified Chinese, clear and correctly written."
     }
   ]
 }

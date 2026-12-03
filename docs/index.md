@@ -19,9 +19,9 @@ pageClass: ez-home-page
     </div>
     <div class="ez-hero-badges">
       <span><b>14</b> 章</span>
-      <span><b>109</b> 页正文</span>
-      <span><b>430+</b> 张图解</span>
-      <span><b>500+</b> 段代码</span>
+      <span><b>110</b> 页正文</span>
+      <span><b>435+</b> 张图解</span>
+      <span><b>630+</b> 段代码</span>
     </div>
   </div>
 
@@ -157,8 +157,8 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">🎛️</span>
     </span>
     <span class="ez-chapter-name">微调自己的模型</span>
-    <span class="ez-chapter-desc">准备数据、跑通 SFT、崩了怎么救、训完验收、RLHF 对齐、合并交付、标注质量</span>
-    <span class="ez-chapter-meta">8 页 · 选修</span>
+    <span class="ez-chapter-desc">准备数据、跑通 SFT、崩了怎么救、训完验收、RLHF 对齐、合并交付、标注质量、模型合并</span>
+    <span class="ez-chapter-meta">9 页 · 选修</span>
   </a>
   <a class="ez-chapter" href="/08-模型到底怎么想的/080-张量.html">
     <span class="ez-chapter-head">
