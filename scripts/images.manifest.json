@@ -1670,6 +1670,20 @@
       "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
       "text": "zh",
       "prompt": "A square rubber sheet drawn as a grid of soft squares, stretched wide by two little characters pulling from the left and right edges; most arrows on the sheet are bent or rotated away from their original direction, drawn in faded gray; exactly one horizontal arrow stays perfectly horizontal but visibly longer than before, drawn in bold orange with a small tag reading \"方向不变\" and a stretch tag reading \"×3\"."
+    },
+    {
+      "id": "057-f5",
+      "title": "MCP 开店指南",
+      "canvas": "handdrawn illustration, 16:9, cream paper background (#fdf8f0), cute stick figure character, flat pastel colors",
+      "text": "zh",
+      "prompt": "手绘信息图，主题「把自己做成一家外卖小店接入平台」。左边一个小人站在一家小店门口，店招牌写着「study-notes」，手里举着一张菜单，菜单上三条菜名：「list_notes 列笔记」「read_note 读笔记」「add_note 记笔记」。中间一个外卖骑手举着手机，手机屏幕写「AI 应用」。骑手和小店之间画一条虚线路径，路径上三个小标签：「握手」「要菜单」「点单」。右边一个大箭头指着成品菜（一张写着「已保存 todo.md」的便签）。底部横幅写：「店名 + 菜单 + 接单 = 接入整个生态」。全部中文标注，字要大而清晰，手绘涂鸦风。"
+    },
+    {
+      "id": "995-f1",
+      "title": "依赖采购清单",
+      "canvas": "handdrawn illustration, 16:9, cream paper background (#fdf8f0), cute stick figure character, flat pastel colors",
+      "text": "zh",
+      "prompt": "手绘信息图，主题「按菜谱买菜，不一次囤全」。一个小人推着购物车站在菜市场，购物车分四层格子，从上到下标签依次：「002 入门：openai+dotenv」「03~06 章：tiktoken」「08~09 章：numpy/sklearn」「07 章：torch 全家桶」，小人手里拿着一张购物清单写「读到哪章，装哪一批」。摊位上贴着标语「按里程碑装包」。角落一个小提示牌写「装完立刻验证」。全部中文标注，字要大而清晰，手绘涂鸦风。"
     }
   ]
 }

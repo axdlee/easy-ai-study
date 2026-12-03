@@ -19,7 +19,7 @@ pageClass: ez-home-page
     </div>
     <div class="ez-hero-badges">
       <span><b>14</b> 章</span>
-      <span><b>87</b> 页正文</span>
+      <span><b>88</b> 页正文</span>
       <span><b>380+</b> 张图解</span>
       <span><b>500+</b> 段代码</span>
     </div>
@@ -139,8 +139,8 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">🛠️</span>
     </span>
     <span class="ez-chapter-name">让模型会用工具</span>
-    <span class="ez-chapter-desc">Agent 循环、MCP、推理模型、AI 编程、客户端拆解、多智能体</span>
-    <span class="ez-chapter-meta">7 页 · 必修</span>
+    <span class="ez-chapter-desc">Agent 循环、MCP、推理模型、AI 编程、客户端拆解、多智能体、MCP Server 实战</span>
+    <span class="ez-chapter-meta">8 页 · 必修</span>
   </a>
   <a class="ez-chapter" href="/06-给模型知识/060-RAG全景.html">
     <span class="ez-chapter-head">
