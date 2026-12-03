@@ -19,7 +19,7 @@ pageClass: ez-home-page
     </div>
     <div class="ez-hero-badges">
       <span><b>14</b> 章</span>
-      <span><b>91</b> 页正文</span>
+      <span><b>92</b> 页正文</span>
       <span><b>380+</b> 张图解</span>
       <span><b>500+</b> 段代码</span>
     </div>
@@ -203,7 +203,7 @@ pageClass: ez-home-page
     </span>
     <span class="ez-chapter-name">做产品</span>
     <span class="ez-chapter-desc">选场景、做 Demo、压成本、上线之后与排查</span>
-    <span class="ez-chapter-meta">5 页 · 进阶</span>
+    <span class="ez-chapter-meta">6 页 · 进阶</span>
   </a>
   <a class="ez-chapter" href="/97-数学深水区/970-导数与链式法则.html">
     <span class="ez-chapter-head">

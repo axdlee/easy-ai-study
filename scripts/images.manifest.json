@@ -1708,6 +1708,14 @@
       "canvas": "16:9 landscape, hand-drawn flat illustration, warm cream background (#fdf8f0), cute stick figure character, soft pastel colors, clean composition",
       "text": "zh",
       "prompt": "Hand-drawn three-stage pipeline illustration: 三个接续的加工站从左到右排列。站1（红色屋顶，最大）标牌「① 预训练 · 几千万美元」，画一个小人往熔炉里倒成堆的书和纸张（标牌「互联网文本」），炉子下面写「基座模型」；传送带连到站2（橙色屋顶）标牌「② SFT · 几十天」，画一个戴厨师帽的师傅手把手教小人（标牌「人工问答对」）；再连到站3（绿色屋顶）标牌「③ 对齐 · 客人打分」，画几个小人举着打分牌（标牌「人类偏好」），出口是一个发光的成品厨师帽徽章（标牌「懂事助手」）。底部横幅大标题「知识、礼貌、品行，一站一站来」。手绘信息图风格，全部中文标注，文字准确清晰。"
+    },
+    {
+      "id": "125-f1",
+      "title": "毕业答辩现场",
+      "chapter": "125",
+      "canvas": "16:9 landscape, hand-drawn flat illustration, warm cream background (#fdf8f0), cute stick figure character, soft pastel colors, clean composition",
+      "text": "zh",
+      "prompt": "Hand-drawn graduation defense scene: 中央一个紧张又勇敢的小人站在讲台上（胸牌「我的客服 Demo」），台下坐四位严肃又可爱的答辩委员各举一块牌子：考官举「考卷 50 题」（戴圆眼镜）、安全员举「护栏检查」（戴安全帽）、财务举「账本对账」（脖挂算盘）、运维举「监控告警」（头戴耳机）。讲台侧有一块屏幕显示「体检 8/8 全绿」。右上角一颗大奖章写着「毕业证 🎓」（把 emoji 换成画一顶博士帽图形）。底部横幅大标题「答辩通过，才敢见人」。手绘信息图风格，全部中文标注，文字准确清晰。"
     }
   ]
 }
