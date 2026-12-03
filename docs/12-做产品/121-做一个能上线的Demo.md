@@ -67,7 +67,8 @@ description: 从零到一个能发给别人看的原型。这一页给的是完�
 <rect x="290" y="150" width="190" height="70" rx="8" fill="var(--ez-brand-soft)" stroke="var(--ez-warning)" stroke-width="2"/>
 <text x="385" y="180" text-anchor="middle" font-size="13" fill="var(--ez-warning)">日志</text>
 <text x="385" y="202" text-anchor="middle" font-size="12" fill="var(--vp-c-text-2)">谁问了什么、花了多少</text>
-<line x1="385" y1="112" x2="385" y2="146" stroke="var(--ez-warning)" stroke-width="2" marker-end="url(#ah12)"/>
+<line x1="385" y1="112" x2="385" y2="146" stroke="var(--ez-warning)" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#ah12)"/>
+<text x="385" y="140" text-anchor="middle" font-size="10" fill="var(--vp-c-text-2)">旁路记录，不挡主路</text>
 <rect x="290" y="260" width="190" height="70" rx="8" fill="var(--ez-brand-soft)" stroke="var(--ez-hands-on)" stroke-width="2"/>
 <text x="385" y="290" text-anchor="middle" font-size="13" fill="var(--ez-hands-on)">流式返回</text>
 <text x="385" y="312" text-anchor="middle" font-size="12" fill="var(--vp-c-text-2)">用户不用干等</text>
@@ -103,7 +104,7 @@ description: 从零到一个能发给别人看的原型。这一页给的是完�
 | 部分 | 选什么 | 为什么 |
 | --- | --- | --- |
 | 后端 | FastAPI | 一个文件就能跑，自带接口文档 |
-| 前端 | 单个 HTML 文件 | 不用构建工具，双击就能开 |
+| 前端 | 单个 HTML 文件 | 不用构建工具，用办法 A 托管 |
 | 部署 | 一台 2 核 2G 的云服务器 | 够用，几十块一个月 |
 
 **不要上 React、不要上 Docker、不要上 K8s。**
@@ -360,7 +361,7 @@ from fastapi.staticfiles import StaticFiles
 app.mount("/", StaticFiles(directory="static", html=True), name="static")
 ```
 
-**办法 B（开发时更灵活）**：HTML 单独用 `python -m http.server` 起一个，前端 `fetch` 时写全地址 `http://localhost:8000/api/stream`。
+**办法 B（开发时更灵活）**：HTML 单独用 `python -m http.server 8080` 起一个（避开 uvicorn 占用的 8000），前端 `fetch` 时写全地址 `http://localhost:8080/api/stream`。
 
 **办法 A 更接近上线后的样子，建议直接用它。**
 
@@ -432,7 +433,7 @@ def check_rate(ip: str, limit: int = 10, window: int = 60):
     hits[ip].append(now)
 ```
 
-在 `ask()` 开头调 `check_rate(request.client.host)`，`request` 从 FastAPI 注入。
+先把 `ask()` 的签名改成 `async def ask(body: AskIn, request: Request)`（文件顶部 import 里补 `Request`），再在开头调 `check_rate(request.client.host)`。
 
 **这是内存版，重启就清空。Demo 够用；正式产品要用 Redis。**
 
@@ -517,7 +518,7 @@ Demo 阶段：**不要。**
 
 **你的目标是验证「这个东西有没有用」，不是「做一个完整产品」。**
 
-如果怕被滥用，用「一个统一的口令」代替：
+如果怕被滥用，用「一个统一的口令」代替。注意：下面这段要**替换**原来的 `ask()`（删掉旧函数再贴这段，别两个都留，否则 FastAPI 会先匹配到没有口令的旧版，口令闸等于没装），并且文件顶部 import 里补上 `Header`：
 
 ```python
 @app.post("/api/ask")

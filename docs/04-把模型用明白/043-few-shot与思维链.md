@@ -161,7 +161,7 @@ few-shot：控制「它的输出应该长什么样」
 
 ### 示例的阴暗面：错例也会被学走
 
-刚才给的三个例子是对的。现在在后面加一条标错的：「下单后物流一星期没动静」也标成了 `bug`。按公司的规则，这条本该算咨询。看看新工单会怎么分：
+刚才给的三个例子是对的。现在在后面加一条标错的：「下单后物流一星期没动静」也标成了 `bug`。按 044 页定的口径（物流问题归咨询），这条本该算咨询。看看新工单会怎么分：
 
 > 快递显示已发货但十天了还没到。
 
@@ -359,7 +359,7 @@ E 一步步： 第一轮淘汰：60 ÷ 4 = 15 人
 <rect x="10" y="300" width="716" height="150" rx="12" fill="#FEF2F2"/>
 <text x="30" y="332" font-size="16" font-weight="bold" fill="#991B1B">帧 3 · 多给一条错例</text>
 <rect x="30" y="345" width="196" height="52" rx="8" fill="#FEE2E2" stroke="#F87171"/>
-<text x="128" y="366" text-anchor="middle" font-size="12" fill="#7F1D1D">「物流慢三天没到」</text>
+<text x="128" y="366" text-anchor="middle" font-size="12" fill="#7F1D1D">「物流一星期没动静」</text>
 <text x="128" y="385" text-anchor="middle" font-size="12" font-weight="bold" fill="#DC2626">→ bug · 高（错标）</text>
 <use href="#shotcard043b" x="250" y="345" fill="#D1FAE5" stroke="#34D399"/>
 <use href="#shotcard043c" x="470" y="345" fill="#D1FAE5" stroke="#34D399"/>

@@ -82,7 +82,7 @@ pageClass: ez-home-page
   <p class="ez-section-label">CONTENTS</p>
   <h2 class="ez-section-title">十三章，从「说上第一句话」到「做成一个产品」</h2>
   <p class="ez-section-desc">
-    前四章先用起来，五到七章让它更能干，八到十章回头看原理，最后两章工程化并做成产品。
+    前四章先用起来，五到七章让它更能干，八九章回头看原理，第十章玩多模态，最后两章工程化并做成产品。
     跳着读也行，但别跳过 01。
   </p>
 </div>
@@ -94,7 +94,7 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">🗺️</span>
     </span>
     <span class="ez-chapter-name">开始之前</span>
-    <span class="ez-chapter-desc">这本书怎么读、怎么装好工具箱、遇到坎怎么自救。三页，读完再往下走。</span>
+    <span class="ez-chapter-desc">这本书怎么读、一张学习地图、装好工具箱。三页，读完再往下走。</span>
     <span class="ez-chapter-meta">3 页 · 必修</span>
   </a>
   <a class="ez-chapter" href="/01-第一次对话/010-二十分钟跟AI说上第一句话">
@@ -103,7 +103,7 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">💬</span>
     </span>
     <span class="ez-chapter-name">第一次对话</span>
-    <span class="ez-chapter-desc">二十分钟让代码说上第一句话</span>
+    <span class="ez-chapter-desc">说上第一句话、两次回答为什么不一样、它的死穴在哪</span>
     <span class="ez-chapter-meta">3 页 · 必修</span>
   </a>
   <a class="ez-chapter" href="/02-看懂AI是什么/020-AI到底是什么">
