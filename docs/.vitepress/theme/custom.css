@@ -493,6 +493,25 @@ html.dark {
   .vp-doc .table-wrap td {
     padding: 0.55rem 0.7rem;
   }
+
+  /* 手机上的表格别硬塞进 342px。
+     不加这条时，四列以上的表会被压成竖条——每格只剩一两个字宽，
+     整格文字竖着排下来，读起来像乱码。给每列留一个下限，
+     装不下就横向滚动（滚动条和 SVG 图一样，容器自己管）。
+     两列表格不设下限：挤一挤还读得通，强行滚动反而更麻烦。 */
+  .vp-doc .table-wrap[data-cols='4'] table {
+    min-width: 30rem;
+  }
+  .vp-doc .table-wrap[data-cols='5'] table {
+    min-width: 36rem;
+  }
+  .vp-doc .table-wrap[data-cols='6'] table {
+    min-width: 42rem;
+  }
+  .vp-doc .table-wrap[data-cols='7'] table,
+  .vp-doc .table-wrap[data-cols='8'] table {
+    min-width: 46rem;
+  }
 }
 
 /* ---------- 图表编号的计数器作用域 ----------

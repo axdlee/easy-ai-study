@@ -44,6 +44,22 @@ function baseLinks(md: MarkdownIt) {
   }
 }
 
+/** 数一数这张表有几列：表头那一行里的 th 个数 */
+function countColumns(tokens: any[], idx: number): number {
+  for (let i = idx + 1; i < tokens.length; i++) {
+    const t = tokens[i]
+    if (t.type === 'tr_open') {
+      let n = 0
+      for (let j = i + 1; j < tokens.length && tokens[j].type !== 'tr_close'; j++) {
+        if (tokens[j].type === 'th_open' || tokens[j].type === 'td_open') n++
+      }
+      return n
+    }
+    if (t.type === 'table_close') break
+  }
+  return 0
+}
+
 /** 表格外层容器 */
 function tableWrapper(md: MarkdownIt) {
   const open = md.renderer.rules.table_open
@@ -53,7 +69,11 @@ function tableWrapper(md: MarkdownIt) {
     const inner = open
       ? open(tokens, idx, options, env, self)
       : self.renderToken(tokens, idx, options)
-    return `<div class="table-wrap">${inner}`
+    // 列数列在容器上，供 CSS 判断这张表窄屏下要不要横向滚动。
+    // 只有 2 列的表格挤一挤还能读；4 列以上在 342px 的手机上会被压成
+    // 竖条（每格一行一个字），必须给它一个下限宽度。
+    const cols = countColumns(tokens, idx)
+    return `<div class="table-wrap" data-cols="${cols}">${inner}`
   }
 
   md.renderer.rules.table_close = (tokens, idx, options, env, self) => {
