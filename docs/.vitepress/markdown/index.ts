@@ -267,4 +267,57 @@ export function markdownEnhance(md: MarkdownIt) {
   externalLinks(md)
   cjkBold(md)
   inlineComponentMarkdown(md)
+  svgScrollWrapper(md)
+}
+
+/**
+ * 正文裸 SVG 套横向滚动容器
+ *
+ * 问题：书里 55 个图解是直接写在正文的 `<svg viewBox="0 0 780 ...">`，
+ * 靠 `max-width:100%` 自适应。桌面没事，手机上正文只剩 327px，
+ * 780 的 viewBox 被压到 0.42 倍——12px 的字实际只有 5px，等于看不清。
+ *
+ * 为什么不用组件：Fig 自带「放大查看」弹层（弹层里按 1:1 显示，有横向滚动），
+ * Anim 有自己的暂停按钮和帧控制，两者都已经解决得比通用方案好。
+ * 只有「既没有弹层、也没有控件」的那批裸 SVG 缺一个兜底。
+ *
+ * 做法：markdown-it 把每个 `<svg>` 当成独立的 html_block。这里走一遍 token 流，
+ * 维护一个组件开闭栈——栈里非空说明这个 svg 在 Fig/Anim 内部，跳过；
+ * 栈空才包一层 `.svg-scroll`。不改 tokenizer，也不碰 Fig/Anim 的输出。
+ */
+function svgScrollWrapper(md: MarkdownIt) {
+  md.core.ruler.push('svg_scroll_wrapper', (state) => {
+    const stack: string[] = []
+
+    for (const token of state.tokens) {
+      if (token.type !== 'html_block') continue
+      const html = token.content.trim()
+
+      // 先判断这个块是不是"从组件开标签开始、且没有立即闭合"——
+      // 只有这种块才改变嵌套深度。
+      //
+      // 坑：<Quiz n="1" q="…"> 这种一行写完的组件，整块里同时含开闭标签
+      // （开标签、正文、</Quiz> 可能落在同一个 html_block）。早先只检查块
+      // 开头的写法，遇到它就只 push 不 pop，栈残留之后所有裸 svg 都被
+      // 误判成"在组件内部"而跳过（060/061 各漏了一处）。
+      // 所以这里扫块内所有标签、按出现顺序结算深度。
+      const tags = html.match(/<\/?([A-Z][\w]*)/g)
+
+      if (tags && tags.length) {
+        // 块里出现组件标签：只结算嵌套深度，绝不包裹这块。
+        // 否则 Fig 的开标签、svg、闭标签落在同一块时，结算完栈刚好为空，
+        // 会把整个 Fig 一起包进滚动容器（构建直接报 Element is missing end tag）。
+        for (const t of tags) {
+          if (t.startsWith('</')) stack.pop()
+          else stack.push(t.slice(1))
+        }
+        continue
+      }
+
+      // 裸 svg：栈空（不在 Fig/Anim 内部）时包一层横向滚动容器
+      if (stack.length === 0 && html.includes('<svg') && html.includes('</svg>')) {
+        token.content = `<div class="svg-scroll">\n${html}\n</div>`
+      }
+    }
+  })
 }

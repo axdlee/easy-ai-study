@@ -1105,6 +1105,49 @@ html[data-ez-focus='on'] .vp-doc div[class*='language-'] code {
   }
 }
 
+/* ---- 正文裸 SVG：窄屏下保留可读宽度，横向滚动 ---- */
+/* 由 markdown 插件 svgScrollWrapper 包出 .svg-scroll。
+   780 的 viewBox 塞进手机 327px 的正文，缩放 0.42 倍，
+   12px 的字实际只有 5px，等于看不清。这里给它一个下限宽度，
+   装不下就让容器横向滚动，而不是把字压扁。
+   桌面正文宽 688~1200，780 的图可以整幅显示，不需要滚动。 */
+.svg-scroll {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  /* 滚动时给右边缘一点内缩，避免文字贴边 */
+  padding-bottom: 2px;
+}
+
+.svg-scroll > svg {
+  display: block;
+  margin: 0 auto;
+  height: auto;
+  /* 一条规则管两头，不用媒体查询：
+     容器比 660 宽 → width:100% 铺满，不留白；
+     容器比 660 窄 → min-width 撑住 660，改由外层横向滚动。
+     660 是折中：780 的 viewBox 按 660 显示是 0.85 倍，12px 的字
+     还有 10.2px，够读；再高就会在 700px 左右的窄屏上冒出一条
+     只有 8px 的假滚动条。 */
+  width: 100%;
+  min-width: 660px;
+  max-width: 100%;
+}
+
+/* 横向滚动条的样式和表格保持一致 */
+.svg-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.svg-scroll::-webkit-scrollbar-thumb {
+  background: var(--vp-c-divider);
+  border-radius: 4px;
+}
+
+.svg-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--vp-c-text-3);
+}
+
 /* ---- 减少动态效果：动图里的 CSS keyframes 一律冻结 ---- */
 /* 系统开了 prefers-reduced-motion 的读者进场不该看到自动播放的动画。
    SMIL（<animate>）由 Anim.vue 挂载时的 pauseAnimations() 处理；

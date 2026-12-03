@@ -84,6 +84,17 @@ onMounted(() => {
   margin: 0 auto;
 }
 
+/* 780 的 viewBox 塞进手机 327px 会被压到 0.42 倍，12px 的字只剩 5px。
+   给 svg 一个下限宽度，装不下就让舞台横向滚动（暂停按钮仍固定在右下角）。 */
+.anim-stage {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.anim-stage :deep(svg) {
+  min-width: 660px;
+}
+
 /* 暂停：冻结所有 SMIL 动画 */
 .anim.paused .anim-stage :deep(svg *) {
   animation-play-state: paused !important;

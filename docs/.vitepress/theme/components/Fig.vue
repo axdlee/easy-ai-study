@@ -105,6 +105,17 @@ function openZoom(e: MouseEvent) {
   border-radius: 8px;
 }
 
+/* 同样不压扁：给下限宽度、装不下就横向滚动。
+   想看整幅还是走「放大查看」弹层（那里按 1:1 显示）。 */
+.fig-body {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fig-body :deep(svg) {
+  min-width: 660px;
+}
+
 /* 竖版插画（比如那种上山路线图）按宽度铺满会占满两三屏，
    读起来像翻海报。给它一个高度上限，宽度自适应，两侧留白。 */
 .fig-body :deep(img) {
