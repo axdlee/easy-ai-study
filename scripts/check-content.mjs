@@ -13,6 +13,7 @@
  *   4. div / span 标签不平衡 —— VitePress Vue 编译直接报错
  *   5. 图片引用了不存在的文件
  *   6. 指向未写章节的死链（已知，仅提示不阻断）
+ *   7. 空缺章号被当章/页引用、或出现在链接锚文本里（旧编号残留）
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -399,6 +400,51 @@ for (const file of files) {
         line: s.line,
         msg: `<${s.name}> 一直没有闭合（整段内容会被吞掉或报 Invalid end tag）`,
       })
+    }
+  }
+
+  // ---------- 5：旧章号残留 ----------
+  // 13 章重构后永久空缺的章号。正文以「章/页」语义引用它们、或把它们写在
+  // 链接锚文本里，必然是重构前的旧编号残留——曾以「URL 对、锚文本错」的
+  // 形态（[013](…/023-…)）漏出过一大批。这里固化成规则防复发。
+  // 只查空号（永不存在的号），不查「存在但语义错」的号——后者只能靠人工审计。
+  {
+    const GHOST = new Set([
+      '013', '014', '015', '016', '017', '018', '019',
+      '028', '029', '035', '036', '037', '038', '039',
+      '057', '058', '059', '076',
+    ])
+    let inCode = false
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i]
+      if (/^\s*(```|~~~)/.test(raw)) { inCode = !inCode; continue }
+      if (inCode) continue
+      const ln = raw.replace(/`[^`]*`/g, '""')
+
+      // 5a. 正文把空号当章/页引用：「015 章」「见 028 页」
+      const refRe = /\b(0\d{2})\s*(?=章|页)/g
+      let m
+      while ((m = refRe.exec(ln))) {
+        if (GHOST.has(m[1])) {
+          problems.push({
+            level: 'error',
+            line: i + 1,
+            msg: `引用了空缺章号 ${m[1]}——13 章重构后这个号永不使用，多半是重构前的旧编号`,
+          })
+        }
+      }
+
+      // 5b. 链接锚文本以空号开头：[013 · 标题](…) 或 [013](…)
+      const anchorRe = /\[(0\d{2})(?=[ ··\]])[^\]]*\]\(/g
+      while ((m = anchorRe.exec(ln))) {
+        if (GHOST.has(m[1])) {
+          problems.push({
+            level: 'error',
+            line: i + 1,
+            msg: `链接锚文本用了空缺章号 ${m[1]}——URL 可能是对的，但读者看到的编号是错的`,
+          })
+        }
+      }
     }
   }
 
