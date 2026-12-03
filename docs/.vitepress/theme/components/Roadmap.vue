@@ -4,7 +4,7 @@
  *
  * 为什么不用 mermaid：mermaid 的 flowchart 布局是自动的，十三章会被拉成
  * 高矮不一的方框、连线绕来绕去，反而看不清「先学什么、在哪转向」。
- * 这张图的结构是固定的（四段递进 + 一个附录），
+ * 这张图的结构是固定的（四段递进 + 数学扩展 + 附录），
  * 与其让布局引擎猜，不如把坐标写死——每次都长一样，也更像一张真正的路线图。
  *
  * 颜色全部走 CSS 变量，四套主题色和深浅色模式都能跟着变。
@@ -15,7 +15,7 @@
   <div class="roadmap-wrap">
     <p class="roadmap-hint">← 左右滑动看完整路线 →</p>
     <div class="roadmap">
-      <svg viewBox="0 0 1000 1760" role="img" aria-label="十三章学习路线全景图">
+      <svg viewBox="0 0 1000 1872" role="img" aria-label="全书学习路线全景图：十三章主线加数学扩展">
         <defs>
           <marker
             id="rm-arrow"
@@ -36,6 +36,7 @@
           <rect x="268" y="606" width="464" height="344" rx="18" />
           <rect x="268" y="974" width="464" height="344" rx="18" />
           <rect x="268" y="1342" width="464" height="232" rx="18" />
+          <rect x="268" y="1598" width="464" height="124" rx="18" />
         </g>
 
         <!-- ================= 段名 ================= -->
@@ -66,6 +67,7 @@
           <path d="M500,1302 L500,1358" marker-end="url(#rm-arrow)" />
           <path d="M500,1446 L500,1470" marker-end="url(#rm-arrow)" />
           <path d="M500,1558 L500,1614" marker-end="url(#rm-arrow)" />
+          <path d="M500,1702 L500,1726" marker-end="url(#rm-arrow)" />
         </g>
 
         <!-- ================= 00 ================= -->
@@ -159,14 +161,21 @@
           <text class="rm-sub" x="500" y="1534" text-anchor="middle">什么问题该交给 AI · 做 Demo · 上线之后</text>
         </g>
 
-        <!-- ================= 附录 ================= -->
-        <g class="rm-card rm-card--ref">
+        <!-- ================= 97 ================= -->
+        <g class="rm-card rm-card--extend">
           <rect x="300" y="1614" width="400" height="88" rx="14" />
-          <text class="rm-title" x="500" y="1650" text-anchor="middle">99 · 附录</text>
-          <text class="rm-sub" x="500" y="1678" text-anchor="middle">名词对照表 · 卡点急救包 · 参考资料</text>
+          <text class="rm-title" x="500" y="1650" text-anchor="middle">97 · 数学深水区（扩展）</text>
+          <text class="rm-sub" x="500" y="1678" text-anchor="middle">导数 · 交叉熵 · 特征值——选修，随时进随时出</text>
         </g>
 
-        <text class="rm-hint" x="500" y="1740" text-anchor="middle">附录不按顺序读也行，随时回来翻</text>
+        <!-- ================= 附录 ================= -->
+        <g class="rm-card rm-card--ref">
+          <rect x="300" y="1726" width="400" height="88" rx="14" />
+          <text class="rm-title" x="500" y="1762" text-anchor="middle">99 · 附录</text>
+          <text class="rm-sub" x="500" y="1790" text-anchor="middle">名词对照表 · 卡点急救包 · 参考资料</text>
+        </g>
+
+        <text class="rm-hint" x="500" y="1854" text-anchor="middle">97 章选修，不读不影响主线；附录不按顺序读也行，随时回来翻</text>
       </svg>
     </div>
   </div>
@@ -262,6 +271,12 @@
 
 .rm-card--advanced rect {
   stroke: color-mix(in srgb, var(--ez-analogy) 45%, var(--vp-c-divider));
+}
+
+.rm-card--extend rect {
+  stroke: color-mix(in srgb, var(--vp-c-brand-1) 45%, var(--vp-c-divider));
+  stroke-dasharray: 7 5;
+  fill: transparent;
 }
 
 .rm-card--ref rect {
