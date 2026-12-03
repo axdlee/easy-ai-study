@@ -1700,6 +1700,14 @@
       "canvas": "16:9 landscape, hand-drawn flat illustration, warm cream background (#fdf8f0), cute stick figure character, soft pastel colors, clean composition",
       "text": "zh",
       "prompt": "Hand-drawn family tree illustration: 顶部一本发光的菜谱书（标牌「Transformer 2017」），向下分出四条枝干到四个卡片房子。房子1（蓝色屋顶）标牌「BERT 只带眼睛」画一个戴圆眼镜看报纸的小人；房子2（绿色屋顶）标牌「GPT 只带嘴」画一个张嘴说话的小人，房子最大最亮有聚光；房子3（粉色屋顶）标牌「T5 手脚齐全」画一个同时拿书和笔的小人；房子4（紫色屋顶）标牌「ViT 会看图」画一个拿放大镜看照片块的小人。底部横幅大标题「同一套积木，四种活法」。手绘信息图风格，全部中文标注，文字准确清晰。"
+    },
+    {
+      "id": "098-f1",
+      "title": "预训练三部曲流水线",
+      "chapter": "098",
+      "canvas": "16:9 landscape, hand-drawn flat illustration, warm cream background (#fdf8f0), cute stick figure character, soft pastel colors, clean composition",
+      "text": "zh",
+      "prompt": "Hand-drawn three-stage pipeline illustration: 三个接续的加工站从左到右排列。站1（红色屋顶，最大）标牌「① 预训练 · 几千万美元」，画一个小人往熔炉里倒成堆的书和纸张（标牌「互联网文本」），炉子下面写「基座模型」；传送带连到站2（橙色屋顶）标牌「② SFT · 几十天」，画一个戴厨师帽的师傅手把手教小人（标牌「人工问答对」）；再连到站3（绿色屋顶）标牌「③ 对齐 · 客人打分」，画几个小人举着打分牌（标牌「人类偏好」），出口是一个发光的成品厨师帽徽章（标牌「懂事助手」）。底部横幅大标题「知识、礼貌、品行，一站一站来」。手绘信息图风格，全部中文标注，文字准确清晰。"
     }
   ]
 }
