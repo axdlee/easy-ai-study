@@ -1,9 +1,13 @@
 name: Deploy Pages
 
+# 只在 CI 全绿后发布，直接复用 CI 构建好的 dist：
+# - check 失败 → CI 红 → 不触发部署（真正的质量门）
+# - 省掉一次重复的 npm ci + check + build，发布产物与验证产物完全一致
+# 手动重发：在 Actions 页对失败的 CI run 点 re-run，成功后自动触发本 workflow
 on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
 
 permissions:
   contents: read
@@ -16,26 +20,19 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - name: 下载 CI 构建产物
+        uses: actions/download-artifact@v4
         with:
-          node-version: 22
-          cache: npm
-
-      - name: 安装依赖
-        run: npm ci
-
-      - name: 内容检查
-        run: npm run check
-
-      - name: 构建站点
-        run: npm run build
+          name: dist
+          path: docs/.vitepress/dist
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: 配置 Pages
         uses: actions/configure-pages@v5
