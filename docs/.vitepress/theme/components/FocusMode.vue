@@ -18,8 +18,17 @@ import { onMounted, onUnmounted, ref } from 'vue'
 
 const on = ref(false)
 const progress = ref(0)
+/* 胶囊闲置淡出：3 秒无操作缩到透明，鼠标靠近右下角热区再浮现 */
+const idle = ref(false)
 
 let raf = 0
+let idleTimer = 0
+
+function bumpIdle() {
+  idle.value = false
+  clearTimeout(idleTimer)
+  idleTimer = setTimeout(() => { idle.value = true }, 3000)
+}
 
 function measure() {
   raf = 0
@@ -34,11 +43,18 @@ function apply(v) {
   try { localStorage.setItem('ez-focus', v ? '1' : '') } catch {}
   if (v) {
     measure()
+    bumpIdle()
     window.addEventListener('scroll', scheduleMeasure, { passive: true })
     window.addEventListener('resize', scheduleMeasure)
+    window.addEventListener('pointermove', bumpIdle, { passive: true })
+    window.addEventListener('pointerdown', bumpIdle, { passive: true })
   } else {
     window.removeEventListener('scroll', scheduleMeasure)
     window.removeEventListener('resize', scheduleMeasure)
+    window.removeEventListener('pointermove', bumpIdle)
+    window.removeEventListener('pointerdown', bumpIdle)
+    clearTimeout(idleTimer)
+    idle.value = false
   }
 }
 
@@ -69,6 +85,9 @@ onUnmounted(() => {
   document.removeEventListener('keydown', onKey)
   window.removeEventListener('scroll', scheduleMeasure)
   window.removeEventListener('resize', scheduleMeasure)
+  window.removeEventListener('pointermove', bumpIdle)
+  window.removeEventListener('pointerdown', bumpIdle)
+  clearTimeout(idleTimer)
   if (raf) cancelAnimationFrame(raf)
 })
 </script>
@@ -98,12 +117,14 @@ onUnmounted(() => {
     <div class="ez-focus-progress" aria-hidden="true">
       <div class="ez-focus-progress-bar" :style="{ width: progress + '%' }" />
     </div>
-    <button class="ez-focus-pill" title="退出专注阅读（F / Esc）" @click="apply(false)">
-      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-      </svg>
-      <span>专注阅读 · <kbd>F</kbd> 退出</span>
-    </button>
+    <div class="ez-focus-pill-wrap" :class="{ 'is-idle': idle }">
+      <button class="ez-focus-pill" title="退出专注阅读（F / Esc）" @click="apply(false)">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span>专注阅读 · <kbd>F</kbd> 退出</span>
+      </button>
+    </div>
   </template>
 </template>
 
@@ -141,12 +162,17 @@ onUnmounted(() => {
   transition: width 0.12s linear;
 }
 
-/* ---- 右下退出胶囊：低调常驻，hover 才醒 ---- */
-.ez-focus-pill {
+/* ---- 右下退出胶囊：3 秒无操作淡出，鼠标靠近热区再浮现 ----
+   热区（wrapper）始终保持可 hover——鼠标挪到右下角附近胶囊就亮起来；
+   触屏没有 hover，但胶囊透明时依然可点（点它本身就是退出）。 */
+.ez-focus-pill-wrap {
   position: fixed;
-  right: 20px;
-  bottom: 22px;
+  right: 6px;
+  bottom: 8px;
   z-index: calc(var(--vp-nav-z-index, 30) + 5);
+  padding: 16px;
+}
+.ez-focus-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -156,11 +182,15 @@ onUnmounted(() => {
   background: var(--vp-c-bg);
   color: var(--vp-c-text-2);
   font-size: 12.5px;
-  opacity: 0.55;
+  opacity: 0.75;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  transition: opacity 0.2s, color 0.2s, border-color 0.2s;
+  transition: opacity 0.45s ease, color 0.2s, border-color 0.2s;
 }
-.ez-focus-pill:hover {
+.ez-focus-pill-wrap.is-idle .ez-focus-pill {
+  opacity: 0;
+}
+.ez-focus-pill-wrap:hover .ez-focus-pill,
+.ez-focus-pill-wrap:focus-within .ez-focus-pill {
   opacity: 1;
   color: var(--vp-c-brand-1);
   border-color: var(--vp-c-brand-1);
@@ -174,6 +204,7 @@ onUnmounted(() => {
   background: var(--vp-c-bg-soft);
 }
 @media (max-width: 640px) {
-  .ez-focus-pill { right: 12px; bottom: 14px; padding: 6px 11px; }
+  .ez-focus-pill-wrap { right: 0; bottom: 0; padding: 10px; }
+  .ez-focus-pill { padding: 6px 11px; }
 }
 </style>

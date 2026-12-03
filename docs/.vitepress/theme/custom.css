@@ -505,8 +505,7 @@ html.dark {
    被用户正确地吐槽「这叫什么专注模式」。
    重做后的定位：不是把字放大，而是把世界收走——
    1) 屏幕上只剩正文：左栏、右栏大纲、导航菜单、搜索框、页脚翻页条全部退场；
-   2) 正文列锁定 680px 居中（默认 688 的窄列本来就是中文长文的舒适宽度，
-      专注模式的价值在「排除干扰 + 排版呼吸感」，不在加宽）；
+   2) 正文列 688→1200px 居中放宽——收掉两侧的空间真正让给正文，一眼可见；
    3) 正文字号 16→17px、行高 1.85→1.92、段距拉开，进入状态可感知；
    4) 顶部阅读进度线 + 右下「F 退出」胶囊由 FocusMode.vue 渲染；
    5) Esc / F / 再点按钮三种方式退出，状态存 localStorage 翻页保持。 */
@@ -555,13 +554,14 @@ html[data-ez-focus='on'] .VPDoc .content {
   padding: 0 32px;
 }
 
-/* 不分有没有侧栏，一律 680px 居中。
-   别用 ch：ch 量的是「0」的宽度，中文一个字比它宽得多。
+/* 专注模式的核心体感：正文真变宽。默认列 688px（13 寸屏被两侧目录挤出来的），
+   收掉两侧之后放宽到 1200px——1440 宽屏上从 688 到 1200，一眼就能看出来。
+   图、表、代码块都是块级 width:100%，跟着列宽自然撑开。
    VitePress 自带 .VPDoc.has-aside .content-container[data-v-xxx]{max-width:688}
    带一个属性选择器，特异性 (0,4,0)，必须补一条同样带 .has-aside 的规则才压得住。 */
 html[data-ez-focus='on'] .VPDoc.has-aside .content-container,
 html[data-ez-focus='on'] .VPDoc .content-container {
-  max-width: 680px !important;
+  max-width: 1200px !important;
   margin: 0 auto;
 }
 
@@ -575,9 +575,15 @@ html[data-ez-focus='on'] .vp-doc p {
   margin: 1.15em 0;
 }
 
-/* 代码块字号不跟着正文放大，保持紧凑 */
+/* 代码块完全恢复默认观感：字号不跟正文放大，行高也不吃 1.92 的继承
+   （实测不钉的话 pre 行高被拉到 32.64px，代码变得稀松难读）。 */
+html[data-ez-focus='on'] .vp-doc div[class*='language-'] pre {
+  font-size: 16px;
+  line-height: 24px;
+}
+
 html[data-ez-focus='on'] .vp-doc div[class*='language-'] code {
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 /* 平滑过渡：进入/退出专注时宽度与字号渐变，而不是跳变 */
