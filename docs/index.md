@@ -19,7 +19,7 @@ pageClass: ez-home-page
     </div>
     <div class="ez-hero-badges">
       <span><b>14</b> 章</span>
-      <span><b>92</b> 页正文</span>
+      <span><b>94</b> 页正文</span>
       <span><b>380+</b> 张图解</span>
       <span><b>500+</b> 段代码</span>
     </div>
@@ -121,8 +121,8 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">🔑</span>
     </span>
     <span class="ez-chapter-name">第一次动手</span>
-    <span class="ez-chapter-desc">token、采样、窗口、流式</span>
-    <span class="ez-chapter-meta">5 页 · 必修</span>
+    <span class="ez-chapter-desc">token、采样、窗口、流式、多轮对话</span>
+    <span class="ez-chapter-meta">7 页 · 必修</span>
   </a>
   <a class="ez-chapter" href="/04-把模型用明白/040-Prompt四要素.html">
     <span class="ez-chapter-head">
