@@ -19,7 +19,7 @@ pageClass: ez-home-page
     </div>
     <div class="ez-hero-badges">
       <span><b>14</b> 章</span>
-      <span><b>101</b> 页正文</span>
+      <span><b>105</b> 页正文</span>
       <span><b>400+</b> 张图解</span>
       <span><b>500+</b> 段代码</span>
     </div>
@@ -139,8 +139,8 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">🛠️</span>
     </span>
     <span class="ez-chapter-name">让模型会用工具</span>
-    <span class="ez-chapter-desc">Agent 循环、MCP、推理模型、AI 编程、客户端拆解、多智能体、MCP Server 实战</span>
-    <span class="ez-chapter-meta">8 页 · 必修</span>
+    <span class="ez-chapter-desc">Agent 循环、MCP、推理模型、AI 编程、客户端拆解、多智能体、MCP Server 实战、长期记忆</span>
+    <span class="ez-chapter-meta">9 页 · 必修</span>
   </a>
   <a class="ez-chapter" href="/06-给模型知识/060-RAG全景.html">
     <span class="ez-chapter-head">
@@ -175,8 +175,8 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">🗿</span>
     </span>
     <span class="ez-chapter-name">深度学习全景</span>
-    <span class="ez-chapter-desc">传统机器学习、无监督、CNN、RNN、优化器——名词不再陌生</span>
-    <span class="ez-chapter-meta">7 页 · 进阶</span>
+    <span class="ez-chapter-desc">传统机器学习、无监督、CNN、RNN、优化器、MoE、开源模型怎么选</span>
+    <span class="ez-chapter-meta">9 页 · 进阶</span>
   </a>
   <a class="ez-chapter" href="/10-多模态/100-文生图原理.html">
     <span class="ez-chapter-head">
@@ -202,8 +202,8 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">🏗️</span>
     </span>
     <span class="ez-chapter-name">做产品</span>
-    <span class="ez-chapter-desc">选场景、做 Demo、压成本、上线之后与排查</span>
-    <span class="ez-chapter-meta">6 页 · 进阶</span>
+    <span class="ez-chapter-desc">选场景、做 Demo、压成本、上线之后、排查与数据飞轮</span>
+    <span class="ez-chapter-meta">7 页 · 进阶</span>
   </a>
   <a class="ez-chapter" href="/97-数学深水区/970-导数与链式法则.html">
     <span class="ez-chapter-head">

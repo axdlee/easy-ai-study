@@ -1781,6 +1781,34 @@
       "chapter": "109",
       "canvas": "16:9 手绘示意图",
       "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. Left side: a stick figure laying out note cards one after another in a single line like dominoes, label 文字接龙. Right side: a small four-piece band on a tiny stage, each musician playing a different instrument, musical notes rising from all of them at once and weaving into a wide net in the air above, label 音乐同时响. Chinese labels: 一条线, 一张网, 旋律, 和声, 节奏. Clean, friendly, educational."
+    },
+    {
+      "id": "096-f1",
+      "title": "八个专家两个出诊",
+      "chapter": "096",
+      "canvas": "16:9 手绘示意图",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. A hospital corridor scene: on the left a friendly nurse at a small triage desk pointing, in the middle eight little clinic doors in a row, only TWO of them lit up bright yellow with a doctor waving inside, the other six doors grey and dark with a small 'zzz' sleeping mark. A glass jar on the right labeled 显存 with all eight tiny doctor figures inside packed tight, and a speedometer below labeled 速度 showing only two figures running. Chinese labels: 分诊台, 八个专家, 只有两个出诊, 显存装八个, 速度算两个. Clean, friendly, educational."
+    },
+    {
+      "id": "097-f1",
+      "title": "参数表 销量榜 试驾",
+      "chapter": "097",
+      "canvas": "16:9 手绘示意图",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. Three panels left to right: (1) a stick figure holding up a long sales ranking board with tiny cars listed and a number 1 medal, label 销量榜; (2) the same figure reading a dense spec sheet with rows of numbers, label 参数表; (3) the same figure sitting in a small car driving on a bumpy winding road with potholes, label 开去你那条路. A thought bubble above with a question mark. Chinese labels: 销量榜, 参数表, 开去你那条路, 榜单第一名, 未必适合你. Clean, friendly, educational."
+    },
+    {
+      "id": "126-f1",
+      "title": "每天打烊翻本子",
+      "chapter": "126",
+      "canvas": "16:9 手绘示意图",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. A small noodle shop at night: a stick-figure shopkeeper closing the shutter, holding a small notebook and writing in it under a warm lamp. On the left a customer with a speech bubble asking a question he cannot answer yet, with a small red cross above. A circular arrow loop drawn around the shopkeeper connecting four small icons: a customer asking, a question mark, a hand giving an answer, and a notebook being written. Chinese labels: 打烊后翻本子, 没答上的记下来, 明天就答得上, 转一圈就强一点. Clean, friendly, educational."
+    },
+    {
+      "id": "058-f5",
+      "title": "失忆同事的三样东西",
+      "chapter": "058",
+      "canvas": "16:9 手绘示意图",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. A friendly stick-figure robot sitting at a desk with a big blank thought bubble and a confused face, a small clock above showing a new day. Around the robot three objects laid out: (1) a yellow sticky note stuck on its desk lamp, label 便利贴 贴在上下文里; (2) an open drawer cabinet with folders inside, label 档案柜 放在外面检索; (3) a small notebook held in its hand, label 小本子 抽成摘要常驻. Chinese labels: 每天早上都会失忆, 便利贴, 档案柜, 小本子, 记忆是我给他搭的. Clean, friendly, educational."
     }
   ]
 }
