@@ -54,7 +54,7 @@ const expanded = ref(false)
 }
 
 .fold-head:hover {
-  background: var(--vp-c-bg-mute);
+  background: var(--vp-c-bg-soft);
 }
 
 .fold-chevron {

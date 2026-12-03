@@ -53,7 +53,7 @@ description: 不看概念，看代码。把一个能查天气、能算数的 Age
 </defs>
 <rect x="40" y="30" width="700" height="52" rx="8" fill="var(--ez-brand-soft)" stroke="var(--vp-c-brand-1)" stroke-width="2"/>
 <text x="66" y="62" font-size="14" fill="var(--vp-c-text-1)">① 你问：「北京现在几度？比上海高多少？」</text>
-<rect x="40" y="100" width="700" height="66" rx="8" fill="var(--ez-brand-soft)" stroke="var(--ez-brand-1)" stroke-width="2"/>
+<rect x="40" y="100" width="700" height="66" rx="8" fill="var(--ez-brand-soft)" stroke="var(--vp-c-brand-1)" stroke-width="2"/>
 <text x="66" y="126" font-size="14" fill="var(--vp-c-text-1)">② 模型回答：「我要用 get_weather，参数 city=北京」</text>
 <text x="66" y="150" font-size="13" fill="var(--vp-c-text-2)">注意：它没有回答天气，它申请调用工具（finish_reason = tool_calls，意思是「这轮先别答，我要用工具」）</text>
 <rect x="40" y="184" width="700" height="66" rx="8" fill="var(--ez-brand-soft)" stroke="var(--ez-hands-on)" stroke-width="2"/>

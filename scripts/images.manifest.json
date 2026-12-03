@@ -1830,6 +1830,14 @@
       "chapter": "07",
       "canvas": "16:9 horizontal illustration, 1600x900",
       "prompt": "Hand-drawn flat illustration, pastel colors, cute round stick figure with simple dot eyes and rosy cheeks, cream background #fdf8f0. Left: a small worker holding a rolled-up blueprint in one hand and a cardboard box full of bricks and glass panes in the other, standing beside a half-finished house. Two forked paths go to the right. The upper path ends at a fully finished cozy house with a door and warm light, labelled in Chinese '装好了直接住'. The lower path ends at the same base house with a blueprint pinned beside it, labelled in Chinese '图纸分开留着'. Between the two paths, two small price-tag shapes, one labelled in Chinese '磁盘', the other in Chinese '灵活度'. All text must be short Chinese, clean handwritten style, generous white space, no English text."
+    },
+    {
+      "id": "077-f1",
+      "title": "两个标注员对灰色条目的分歧",
+      "chapter": "07-微调训练自己的模型",
+      "canvas": "1600x900",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel colors, cute stick character, cream background #fdf8f0. Two people sitting at a table, each holding a stack of comment cards. Between them, three cards are floating in the air with visible disagreement — each card has two thought bubbles above it, one saying 投诉 and the other saying 咨询. Above the two people, a large book titled 标注指南 sits on a shelf, and beside it a small empty box labeled 缺一句. Warm, friendly, teaching-diagram style. All text in Simplified Chinese, clear and correctly written."
     }
   ]
 }

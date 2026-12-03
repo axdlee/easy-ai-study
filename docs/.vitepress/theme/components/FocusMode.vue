@@ -164,7 +164,7 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   height: 3px;
-  z-index: calc(var(--vp-nav-z-index, 30) + 5);
+  z-index: calc(var(--vp-z-index-nav, 30) + 5);
   /* 0% 时也有一条淡轨道，让人知道进度线在；走到哪一段亮到哪 */
   background: color-mix(in srgb, var(--vp-c-brand-1) 14%, transparent);
   pointer-events: none;
@@ -182,7 +182,7 @@ onUnmounted(() => {
   position: fixed;
   right: 6px;
   bottom: 8px;
-  z-index: calc(var(--vp-nav-z-index, 30) + 5);
+  z-index: calc(var(--vp-z-index-nav, 30) + 5);
   padding: 16px;
 }
 .ez-focus-pill {
