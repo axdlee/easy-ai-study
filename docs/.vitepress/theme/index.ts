@@ -27,6 +27,7 @@ import Quiz from './components/Quiz.vue'
 import BoxCheck from './components/BoxCheck.vue'
 import BoxAnalogy from './components/BoxAnalogy.vue'
 import BoxHandsOn from './components/BoxHandsOn.vue'
+import VoteLab from './components/VoteLab.vue'
 
 export default {
   extends: DefaultTheme,
@@ -51,5 +52,6 @@ export default {
     app.component('BoxCheck', BoxCheck)
     app.component('BoxAnalogy', BoxAnalogy)
     app.component('BoxHandsOn', BoxHandsOn)
+    app.component('VoteLab', VoteLab)
   },
 } satisfies Theme
