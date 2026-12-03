@@ -10,6 +10,15 @@ export default defineConfig({
   description: '写给小白的 AI 学习手册：用生活类比 + 图解 + 可跑通实验，把 AI 从零讲明白',
   base: BASE,
   cleanUrls: false,
+  // VitePress 内置 sitemap：构建时生成 sitemap.xml。
+  // 坑：页面被生成为以 / 开头的相对路径，sitemap 库用 new URL(path, hostname)
+  // 拼接——/ 开头的路径会整体替换 hostname 里的路径，hostname 写成
+  // 'https://axdlee.github.io/easy-ai-study' 也没用（实测踩过）。
+  // 必须用官方 transformItems 钩子给每条 URL 手工补 base 前缀。
+  sitemap: {
+    hostname: 'https://axdlee.github.io',
+    transformItems: (items) => items.map((i) => ({ ...i, url: BASE + i.url }))
+  },
   // 教程是逐章写的，尚未动笔的章节会先以链接形式出现，构建阶段不阻断
   ignoreDeadLinks: true,
   lastUpdated: true,
