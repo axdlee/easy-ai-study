@@ -1684,6 +1684,14 @@
       "canvas": "handdrawn illustration, 16:9, cream paper background (#fdf8f0), cute stick figure character, flat pastel colors",
       "text": "zh",
       "prompt": "手绘信息图，主题「按菜谱买菜，不一次囤全」。一个小人推着购物车站在菜市场，购物车分四层格子，从上到下标签依次：「002 入门：openai+dotenv」「03~06 章：tiktoken」「08~09 章：numpy/sklearn」「07 章：torch 全家桶」，小人手里拿着一张购物清单写「读到哪章，装哪一批」。摊位上贴着标语「按里程碑装包」。角落一个小提示牌写「装完立刻验证」。全部中文标注，字要大而清晰，手绘涂鸦风。"
+    },
+    {
+      "id": "034-f1",
+      "title": "流式输出管道",
+      "chapter": "034",
+      "canvas": "16:9 landscape, hand-drawn flat illustration, warm cream background (#fdf8f0), cute stick figure character, soft pastel colors, clean composition",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration of a streaming pipeline: 左侧一个工厂车间传送带（标牌「服务端 逐块生成」），传送带上一个个小包裹（写着「增量块」）依次滚出，经过中间一条管道（标牌「SSE 单向推送」），管道箭头指向右侧一个亮着的手机屏幕（标牌「前端 边收边刷」），屏幕上文字逐词出现像打字机，屏幕旁一个开心的小人看着。底部横幅大标题「流式：不更快，但更早」。手绘信息图风格，全部中文标注，文字准确清晰。"
     }
   ]
 }
