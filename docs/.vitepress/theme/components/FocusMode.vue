@@ -1,29 +1,55 @@
 <script setup>
 /**
- * 专注阅读模式
+ * 专注阅读模式（沉浸式）
  *
- * 正文两侧分别挂着左侧章节目录和右侧本页大纲。读长文时它们一直占着宽度，
- * 正文被挤成一条窄带——尤其 13 寸笔记本和 iPad 横屏，一行只有十几个字。
+ * 早期版本只把正文从 688px 放宽到 720px——肉眼根本看不出来，
+ * 被用户正确地吐槽了。重做后的定位：不是「把字放大」，而是「把世界收走」。
  *
- * 这个开关把两侧都收起来，正文铺开到 76ch 左右（这个宽度一行 30~40 个汉字，
- * 是中文长文比较舒服的区间），再点一次恢复。
+ * 进入专注模式后：
+ * 1. 收掉左右侧栏、顶部导航菜单、页脚翻页条、返回顶部——屏幕上只剩正文；
+ * 2. 正文字号 16→17px、行高 1.85→1.92、段间距拉开，长文读起来不挤；
+ * 3. 顶部出现一条阅读进度线，右下角一枚「F 退出」胶囊；
+ * 4. ESC / F / 再点一次按钮，三种方式退出；
+ * 5. 状态记在 localStorage，翻页后保持。
  *
- * 状态记在 localStorage，并同步到 <html data-ez-focus>，样式全在 custom.css 里。
+ * 样式全在 custom.css 的「专注阅读模式」段，由 <html data-ez-focus> 驱动。
  */
 import { onMounted, onUnmounted, ref } from 'vue'
 
 const on = ref(false)
+const progress = ref(0)
+
+let raf = 0
+
+function measure() {
+  raf = 0
+  const doc = document.documentElement
+  const total = doc.scrollHeight - window.innerHeight
+  progress.value = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0
+}
 
 function apply(v) {
   on.value = v
   document.documentElement.dataset.ezFocus = v ? 'on' : ''
   try { localStorage.setItem('ez-focus', v ? '1' : '') } catch {}
+  if (v) {
+    measure()
+    window.addEventListener('scroll', scheduleMeasure, { passive: true })
+    window.addEventListener('resize', scheduleMeasure)
+  } else {
+    window.removeEventListener('scroll', scheduleMeasure)
+    window.removeEventListener('resize', scheduleMeasure)
+  }
+}
+
+function scheduleMeasure() {
+  if (!raf) raf = requestAnimationFrame(measure)
 }
 
 function toggle() { apply(!on.value) }
 
-// 快捷键 F（不在输入框里时）
 function onKey(e) {
+  if (e.key === 'Escape' && on.value) { e.preventDefault(); apply(false); return }
   if (e.key !== 'f' && e.key !== 'F') return
   const t = e.target
   if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return
@@ -39,7 +65,12 @@ onMounted(() => {
   document.addEventListener('keydown', onKey)
 })
 
-onUnmounted(() => document.removeEventListener('keydown', onKey))
+onUnmounted(() => {
+  document.removeEventListener('keydown', onKey)
+  window.removeEventListener('scroll', scheduleMeasure)
+  window.removeEventListener('resize', scheduleMeasure)
+  if (raf) cancelAnimationFrame(raf)
+})
 </script>
 
 <template>
@@ -47,7 +78,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKey))
     class="ez-focus-btn"
     :class="{ 'is-on': on }"
     :aria-pressed="on"
-    :title="on ? '退出专注阅读（F）' : '专注阅读：收起两侧目录（F）'"
+    :title="on ? '退出专注阅读（F / Esc）' : '专注阅读：收起两侧目录，只留正文（F）'"
     :aria-label="on ? '退出专注阅读' : '进入专注阅读'"
     @click="toggle"
   >
@@ -61,6 +92,19 @@ onUnmounted(() => document.removeEventListener('keydown', onKey))
       <path d="M5 5.4h6M5 8h6M5 10.6h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
     </svg>
   </button>
+
+  <!-- 专注中的两个悬浮件：顶部进度线 + 右下退出胶囊。不在专注时整块不渲染 -->
+  <template v-if="on">
+    <div class="ez-focus-progress" aria-hidden="true">
+      <div class="ez-focus-progress-bar" :style="{ width: progress + '%' }" />
+    </div>
+    <button class="ez-focus-pill" title="退出专注阅读（F / Esc）" @click="apply(false)">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <span>专注阅读 · <kbd>F</kbd> 退出</span>
+    </button>
+  </template>
 </template>
 
 <style scoped>
@@ -78,4 +122,58 @@ onUnmounted(() => document.removeEventListener('keydown', onKey))
 }
 .ez-focus-btn:hover { color: var(--vp-c-text-1); background: var(--vp-c-default-soft); }
 .ez-focus-btn.is-on { color: var(--vp-c-brand-1); background: color-mix(in srgb, var(--vp-c-brand-1) 12%, transparent); }
+
+/* ---- 顶部阅读进度线：贴着视口最上沿，比导航栏更高一层 ---- */
+.ez-focus-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: calc(var(--vp-nav-z-index, 30) + 5);
+  /* 0% 时也有一条淡轨道，让人知道进度线在；走到哪一段亮到哪 */
+  background: color-mix(in srgb, var(--vp-c-brand-1) 14%, transparent);
+  pointer-events: none;
+}
+.ez-focus-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--vp-c-brand-1), var(--vp-c-brand-2));
+  transition: width 0.12s linear;
+}
+
+/* ---- 右下退出胶囊：低调常驻，hover 才醒 ---- */
+.ez-focus-pill {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: calc(var(--vp-nav-z-index, 30) + 5);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 12.5px;
+  opacity: 0.55;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: opacity 0.2s, color 0.2s, border-color 0.2s;
+}
+.ez-focus-pill:hover {
+  opacity: 1;
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+.ez-focus-pill kbd {
+  font-family: inherit;
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+@media (max-width: 640px) {
+  .ez-focus-pill { right: 12px; bottom: 14px; padding: 6px 11px; }
+}
 </style>
