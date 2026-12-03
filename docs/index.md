@@ -19,7 +19,7 @@ pageClass: ez-home-page
     </div>
     <div class="ez-hero-badges">
       <span><b>14</b> 章</span>
-      <span><b>89</b> 页正文</span>
+      <span><b>90</b> 页正文</span>
       <span><b>380+</b> 张图解</span>
       <span><b>500+</b> 段代码</span>
     </div>
@@ -176,7 +176,7 @@ pageClass: ez-home-page
     </span>
     <span class="ez-chapter-name">深度学习全景</span>
     <span class="ez-chapter-desc">传统机器学习、无监督、CNN、RNN、优化器——名词不再陌生</span>
-    <span class="ez-chapter-meta">5 页 · 进阶</span>
+    <span class="ez-chapter-meta">6 页 · 进阶</span>
   </a>
   <a class="ez-chapter" href="/10-多模态/100-文生图原理.html">
     <span class="ez-chapter-head">

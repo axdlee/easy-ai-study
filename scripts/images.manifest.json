@@ -1692,6 +1692,14 @@
       "canvas": "16:9 landscape, hand-drawn flat illustration, warm cream background (#fdf8f0), cute stick figure character, soft pastel colors, clean composition",
       "text": "zh",
       "prompt": "Hand-drawn flat illustration of a streaming pipeline: 左侧一个工厂车间传送带（标牌「服务端 逐块生成」），传送带上一个个小包裹（写着「增量块」）依次滚出，经过中间一条管道（标牌「SSE 单向推送」），管道箭头指向右侧一个亮着的手机屏幕（标牌「前端 边收边刷」），屏幕上文字逐词出现像打字机，屏幕旁一个开心的小人看着。底部横幅大标题「流式：不更快，但更早」。手绘信息图风格，全部中文标注，文字准确清晰。"
+    },
+    {
+      "id": "095-f1",
+      "title": "Transformer 家族谱",
+      "chapter": "095",
+      "canvas": "16:9 landscape, hand-drawn flat illustration, warm cream background (#fdf8f0), cute stick figure character, soft pastel colors, clean composition",
+      "text": "zh",
+      "prompt": "Hand-drawn family tree illustration: 顶部一本发光的菜谱书（标牌「Transformer 2017」），向下分出四条枝干到四个卡片房子。房子1（蓝色屋顶）标牌「BERT 只带眼睛」画一个戴圆眼镜看报纸的小人；房子2（绿色屋顶）标牌「GPT 只带嘴」画一个张嘴说话的小人，房子最大最亮有聚光；房子3（粉色屋顶）标牌「T5 手脚齐全」画一个同时拿书和笔的小人；房子4（紫色屋顶）标牌「ViT 会看图」画一个拿放大镜看照片块的小人。底部横幅大标题「同一套积木，四种活法」。手绘信息图风格，全部中文标注，文字准确清晰。"
     }
   ]
 }
