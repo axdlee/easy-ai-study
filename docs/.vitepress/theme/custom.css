@@ -106,10 +106,16 @@
 /* 品牌色系的浅底色（正文内联 SVG 用，随主题切换） */
 :root {
   --ez-brand-soft: #eff4ff;
+  --ez-check-soft: #f5f2ff;
+  --ez-hands-on-soft: #f0f8f2;
+  --ez-warning-soft: #fdf3f0;
 }
 
 html.dark {
   --ez-brand-soft: #1b2337;
+  --ez-check-soft: #241f38;
+  --ez-hands-on-soft: #1b2a22;
+  --ez-warning-soft: #2f1f1c;
 }
 
 /* ============ 正文可读性 ============ */

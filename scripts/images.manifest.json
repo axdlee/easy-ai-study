@@ -1823,6 +1823,13 @@
       "chapter": "127",
       "canvas": "16:9 手绘示意图",
       "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. A friendly new customer-service stick figure standing behind a small service counter with a headset, surrounded by four items arranged around him: (1) top-left an open thick manual booklet with a bookmark, label 手册 口径定死; (2) top-right a grey filing cabinet with a drawer pulled open showing folders, label 文件柜 现查资料; (3) bottom-left two big round buttons on a panel, one green labeled 查订单, one orange labeled 退款 with a small red warning tag hanging on it; (4) bottom-right a clipboard with a checklist and a pencil, label 交接单 每单记一笔. A small thought bubble with a calm face. Chinese labels: 手册 口径定死, 文件柜 现查资料, 查订单, 退款, 交接单 每单记一笔. Clean, friendly, educational."
+    },
+    {
+      "id": "076-f5",
+      "title": "图纸加零件 vs 装好的房子",
+      "chapter": "07",
+      "canvas": "16:9 horizontal illustration, 1600x900",
+      "prompt": "Hand-drawn flat illustration, pastel colors, cute round stick figure with simple dot eyes and rosy cheeks, cream background #fdf8f0. Left: a small worker holding a rolled-up blueprint in one hand and a cardboard box full of bricks and glass panes in the other, standing beside a half-finished house. Two forked paths go to the right. The upper path ends at a fully finished cozy house with a door and warm light, labelled in Chinese '装好了直接住'. The lower path ends at the same base house with a blueprint pinned beside it, labelled in Chinese '图纸分开留着'. Between the two paths, two small price-tag shapes, one labelled in Chinese '磁盘', the other in Chinese '灵活度'. All text must be short Chinese, clean handwritten style, generous white space, no English text."
     }
   ]
 }
