@@ -19,24 +19,54 @@ const captionHtml = computed(() => miniMarkdown(props.caption))
 
 const zoomed = ref(false)
 const innerHTML = ref('')
+const bodyEl = ref<HTMLElement | null>(null)
+
+/**
+ * 图片加载策略微调。现状：VitePress 的 image.lazyLoading 只覆盖 md 的
+ * ![]() 语法，Fig slot 里原生 <img> 写法的图（全书 102 张）从未有过 lazy；
+ * 同时已有 lazy 的图里，首屏那张也被 lazy 拖慢 LCP。
+ * 这里按挂载时的位置双向修正：
+ *   - 视口内 → 摘掉 lazy（若有），首屏大图立即加载；
+ *   - 视口外 → 补上 lazy（若没有），走到附近再加载。
+ * 挂载时图片未加载、高度为 0，后面图的估算位置会偏高，少数视口外图
+ * 可能被误判为首屏而多加载——方向安全：宁可多加载，不可错延迟。
+ */
+function tuneImageLoading() {
+  const imgs = bodyEl.value?.querySelectorAll('img')
+  if (!imgs) return
+  const fold = window.innerHeight
+  imgs.forEach((img) => {
+    if (img.getBoundingClientRect().top <= fold) img.removeAttribute('loading')
+    else if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy')
+    if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async')
+  })
+}
 
 function onEsc(e: KeyboardEvent) {
   if (e.key === 'Escape') zoomed.value = false
 }
-onMounted(() => document.addEventListener('keydown', onEsc))
+onMounted(() => {
+  document.addEventListener('keydown', onEsc)
+  // 直链首载时 hydration 刚完成，正文样式可能尚未应用、布局塌缩，
+  // 此刻量 top 全部偏小（043 页 4 张图全被判成首屏）。推迟一帧，
+  // 等样式生效、文本布局真实后再判断；SPA 切页时同样安全。
+  requestAnimationFrame(tuneImageLoading)
+})
 onUnmounted(() => document.removeEventListener('keydown', onEsc))
 
 function openZoom(e: MouseEvent) {
   const target = e.currentTarget as HTMLElement
   const clone = target.cloneNode(true) as HTMLElement
+  // 弹层里的图必须立刻加载：懒加载在 fixed 弹层里仍按主文档位置判断，
+  // 克隆前先摘掉 lazy，避免放大后图迟迟不出现。
+  clone.querySelectorAll('img[loading="lazy"]').forEach((img) => img.removeAttribute('loading'))
   innerHTML.value = clone.innerHTML
   zoomed.value = true
-}
-</script>
+}</script>
 
 <template>
   <figure class="fig">
-    <div class="fig-body" @click="openZoom">
+    <div ref="bodyEl" class="fig-body" @click="openZoom">
       <slot />
       <span class="fig-zoom-hint" aria-hidden="true">点击放大</span>
     </div>
