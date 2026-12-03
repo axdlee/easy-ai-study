@@ -196,9 +196,9 @@ LoRA r=16 只训两块瘦矩阵：131,072 参数（占 0.78%）
 <rect x="120" y="92" width="490" height="40" rx="10" fill="#ECEFF4"/>
 <text x="365" y="117" text-anchor="middle" font-size="12.5" fill="#444746">多任务部署不再一任务一模型，一个底座多张卡带</text>
 </g>
-<animate href="#f1" attributeName="opacity" values="1;1;0;0;0;0" keyTimes="0;0.30;0.34;0.63;0.67;1" dur="6s" repeatCount="indefinite"/>
-<animate href="#f2" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.30;0.34;0.63;0.67;1" dur="6s" repeatCount="indefinite"/>
-<animate href="#f3" attributeName="opacity" values="0;0;0;0;1;1" keyTimes="0;0.30;0.34;0.63;0.67;1" dur="6s" repeatCount="indefinite"/>
+<animate href="#f1" attributeName="opacity" values="1;1;0;0;0;0" keyTimes="0;0.30;0.34;0.63;0.67;1" dur="9s" repeatCount="indefinite"/>
+<animate href="#f2" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.30;0.34;0.63;0.67;1" dur="9s" repeatCount="indefinite"/>
+<animate href="#f3" attributeName="opacity" values="0;0;0;0;1;1" keyTimes="0;0.30;0.34;0.63;0.67;1" dur="9s" repeatCount="indefinite"/>
 </svg>
 </Anim>
 

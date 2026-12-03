@@ -196,9 +196,9 @@ finish_reason: stop
 <text x="366" y="78" text-anchor="middle" font-size="12.5" fill="#6B5A1E">12°C 阴小雨 → 长袖打底 + 薄羽绒服 + 带伞</text>
 <text x="366" y="108" text-anchor="middle" font-size="12" fill="#6B5A1E">finish_reason: stop —— 模型不再申请调用工具，循环结束</text>
 </g>
-<animate href="#f1" attributeName="opacity" values="1;1;0;0;0;0" keyTimes="0;0.30;0.34;0.63;0.67;1" dur="6s" repeatCount="indefinite"/>
-<animate href="#f2" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.30;0.34;0.63;0.67;1" dur="6s" repeatCount="indefinite"/>
-<animate href="#f3" attributeName="opacity" values="0;0;0;0;1;1" keyTimes="0;0.30;0.34;0.63;0.67;1" dur="6s" repeatCount="indefinite"/>
+<animate href="#f1" attributeName="opacity" values="1;1;0;0;0;0" keyTimes="0;0.30;0.34;0.63;0.67;1" dur="9s" repeatCount="indefinite"/>
+<animate href="#f2" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.30;0.34;0.63;0.67;1" dur="9s" repeatCount="indefinite"/>
+<animate href="#f3" attributeName="opacity" values="0;0;0;0;1;1" keyTimes="0;0.30;0.34;0.63;0.67;1" dur="9s" repeatCount="indefinite"/>
 </svg>
 </Anim>
 

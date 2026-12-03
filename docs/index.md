@@ -19,8 +19,8 @@ pageClass: ez-home-page
     </div>
     <div class="ez-hero-badges">
       <span><b>14</b> 章</span>
-      <span><b>94</b> 页正文</span>
-      <span><b>380+</b> 张图解</span>
+      <span><b>101</b> 页正文</span>
+      <span><b>400+</b> 张图解</span>
       <span><b>500+</b> 段代码</span>
     </div>
   </div>
@@ -130,8 +130,8 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">✍️</span>
     </span>
     <span class="ez-chapter-name">把模型用明白</span>
-    <span class="ez-chapter-desc">提示词、结构化输出、few-shot、评测驱动、上下文工程、API 实战</span>
-    <span class="ez-chapter-meta">8 页 · 必修</span>
+    <span class="ez-chapter-desc">提示词、结构化输出、few-shot、评测驱动、上下文工程、多算几遍、结构化数据问答、API 实战</span>
+    <span class="ez-chapter-meta">10 页 · 必修</span>
   </a>
   <a class="ez-chapter" href="/05-让模型会用工具/050-Agent与工具调用.html">
     <span class="ez-chapter-head">
@@ -148,8 +148,8 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">📚</span>
     </span>
     <span class="ez-chapter-name">给模型知识</span>
-    <span class="ez-chapter-desc">RAG 全链路：切分、向量、检索、失败模式与 GraphRAG</span>
-    <span class="ez-chapter-meta">9 页 · 必修</span>
+    <span class="ez-chapter-desc">RAG 全链路：切分、向量、检索、失败模式、GraphRAG 与自建取舍</span>
+    <span class="ez-chapter-meta">10 页 · 必修</span>
   </a>
   <a class="ez-chapter" href="/07-微调训练自己的模型/070-微调之前先问三个问题.html">
     <span class="ez-chapter-head">
@@ -184,8 +184,8 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">🎨</span>
     </span>
     <span class="ez-chapter-name">多模态</span>
-    <span class="ez-chapter-desc">文生图、看图说话、语音、视频与局部重绘</span>
-    <span class="ez-chapter-meta">6 页 · 选修</span>
+    <span class="ez-chapter-desc">文生图、看图说话、语音对话、视频、局部重绘、PDF 解析、操作电脑与音乐生成</span>
+    <span class="ez-chapter-meta">10 页 · 选修</span>
   </a>
   <a class="ez-chapter" href="/11-工程化与前沿/110-量化与显存.html">
     <span class="ez-chapter-head">

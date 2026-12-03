@@ -1732,6 +1732,55 @@
       "canvas": "16:9 横版插画",
       "text": "zh",
       "prompt": "手绘插画。一只可爱的机械小鸟站在一条非常长的长纸带上，纸带上密密麻麻写着小字。纸带的开头一段和结尾一段被一束温暖的光照亮，颜色鲜明；中间很长一段灰暗、模糊、看不清。小鸟歪着头，一只翅膀抬起，眼神困惑，头顶有一个小问号。纸带旁有一支笔和几个小标记。米色背景，柔和色调，圆角，中文标注「开头」「中间」「结尾」清晰可读。"
+    },
+    {
+      "id": "048-f1",
+      "title": "投票救散不救齐",
+      "chapter": "048",
+      "canvas": "16:9 手绘示意图",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. Left side: one stick figure sitting at a desk looking worried at a sheet of paper with three different numbers written on it and a question mark above his head. Right side: fifty tiny stick figures each holding a small paper, their answer arrows converging toward one glowing correct answer in the middle, while a few crooked arrows point away to random directions. Chinese labels: 一个人算五次, 五十个人各算一遍, 正确答案, 票数最多. Clean, friendly, educational."
+    },
+    {
+      "id": "049-f1",
+      "title": "RAG 翻柜 vs SQL 算数",
+      "chapter": "049",
+      "canvas": "16:9 手绘示意图",
+      "prompt": "Hand-drawn flat illustration, pastel colors, cute stick character, cream background #fdf8f0. Two separate panels side by side, split by a vertical dashed line down the middle, NO arrows between the two panels. LEFT panel only: a person pulling papers out of a filing cabinet; above the cabinet a single label reading 翻文档. Caption at bottom left: 文档检索. RIGHT panel only, completely independent: the same person handing a yellow note card to a large friendly calculator with a smiling face; the note card reads 写成SQL, and the label on the calculator reads 数据库算; the calculator prints out a paper slip reading 结果. Caption at bottom right: 结构化查询. Symmetrical two-column composition, equal visual weight, absolutely no connection, no arrows, no path linking the left side to the right side. All text in Chinese, accurate and legible."
+    },
+    {
+      "id": "069-f1",
+      "title": "买现成 vs 自己磨",
+      "chapter": "069",
+      "canvas": "16:9 手绘示意图",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. Left side: a stick figure walking out of a bright small shop holding a ready-made cup, a price sign hanging above the shop door. Right side: the same stick figure at home wearing an apron, in front of a soy milk machine with a bag of beans, a strainer, and several dirty parts scattered on the counter. Chinese labels: 楼下买, 三块钱一杯, 自己磨, 豆浆机, 要洗的零件. Clean, friendly, educational."
+    },
+    {
+      "id": "106-f1",
+      "title": "双栏PDF劈开",
+      "chapter": "106",
+      "canvas": "16:9 手绘示意图",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. A two-column document page shown in the middle being split down the middle. Left half: the two columns' text lines are pulled out and tangled into a messy crossing bundle, showing scrambled reading order. Right half: the same document properly separated into two clean column stacks of text, each flowing top to bottom in order. Chinese labels: 按坐标从上到下, 文字交错, 先分栏再读, 通顺. Clean, friendly, educational."
+    },
+    {
+      "id": "107-f1",
+      "title": "七个格子两个类型",
+      "chapter": "107",
+      "canvas": "16:9 手绘示意图",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. A desktop screen showing a grid of small file thumbnails; a stick figure with a magnifying glass is staring at two thumbnails that look almost identical, sweating, one is a PNG and one is a JPG, both drawn as look-alike picture icons. A small robot arm holding a mouse cursor hovers above, hesitating. Chinese labels: 哪个是PNG, 看起来一样, 认错了. Clean, friendly, educational."
+    },
+    {
+      "id": "108-f1",
+      "title": "说话的间隙该不该接",
+      "chapter": "108",
+      "canvas": "16:9 手绘示意图",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. A person holding a phone, pausing mid-sentence while looking down at a second phone to find an order number, speech bubble trailing off with dots. Out of the phone's earpiece a small mechanical helper figure sticks out, holding an hourglass, with a question mark bubble above its head, clearly unsure whether to speak now. Chinese labels: 说到这里停一下, 现在该不该开口, 等一下. Clean, friendly, educational."
+    },
+    {
+      "id": "109-f1",
+      "title": "一条线 一张网",
+      "chapter": "109",
+      "canvas": "16:9 手绘示意图",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. Left side: a stick figure laying out note cards one after another in a single line like dominoes, label 文字接龙. Right side: a small four-piece band on a tiny stage, each musician playing a different instrument, musical notes rising from all of them at once and weaving into a wide net in the air above, label 音乐同时响. Chinese labels: 一条线, 一张网, 旋律, 和声, 节奏. Clean, friendly, educational."
     }
   ]
 }
