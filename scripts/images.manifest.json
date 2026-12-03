@@ -1846,6 +1846,14 @@
       "canvas": "1600x900",
       "text": "zh",
       "prompt": "Hand-drawn flat illustration, pastel colors, cute stick character, cream background #fdf8f0. Left side: one small stick character standing before a map covered in three tangled overlapping colored routes that cross and knot together, the character scratching its head. Right side: the same map now clean — thin faint lines erased, only a few thick bold lines remain, with a clear single route highlighted. Between them a chunky arrow. Small labels: 擦掉细线 on the right and 多数人往哪走 drawn as a small voting box. Warm friendly teaching-diagram style. All text in Simplified Chinese, clear and correctly written."
+    },
+    {
+      "id": "079-f1",
+      "title": "学徒听整屋录音 vs 师傅红笔圈重点",
+      "chapter": "07-微调训练自己的模型",
+      "canvas": "1600x900",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel colors, cute stick character, cream background #fdf8f0. Two panels side by side. Left panel titled 「整段录音都学」: a small stick apprentice character wearing headphones, hugging a big tape recorder, pointing at a long horizontal strip of speech bubbles where every bubble is marked with a small red check mark, looking tired and confused. Right panel titled 「只学该说的」: a stick master character holding a red pen, carefully circling only a few speech bubbles on the same long strip and crossing out the rest with light grey lines, the circled ones glowing yellow. Between the panels a thick yellow arrow. Bottom center: a small rounded label reading 「只有回答的部分才该学」. All Chinese text must be rendered correctly and legibly. Clean composition, generous white space, no clutter, no extra text."
     }
   ]
 }
