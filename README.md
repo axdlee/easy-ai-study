@@ -1,12 +1,18 @@
 # Easy AI Study · 把 AI 讲明白
 
-[![在线阅读](https://img.shields.io/badge/%F0%9F%93%96%20%E5%9C%A8%E7%BA%BF%E9%98%85%E8%AF%BB-axdlee.github.io%2Feasy--ai--study-8A2BE2)](https://axdlee.github.io/easy-ai-study/)
-[![CI](https://github.com/axdlee/easy-ai-study/actions/workflows/ci.yml/badge.svg)](https://github.com/axdlee/easy-ai-study/actions/workflows/ci.yml)
-[![Deploy Pages](https://github.com/axdlee/easy-ai-study/actions/workflows/deploy.yml/badge.svg)](https://github.com/axdlee/easy-ai-study/actions/workflows/deploy.yml)
-![正文章节](https://img.shields.io/badge/%E6%AD%A3%E9%A1%B5-87%20%E9%A1%B5%C2%B714%20%E7%AB%A0-3E8E5A)
-![插画](https://img.shields.io/badge/%E6%89%8B%E7%BB%98%E6%8F%92%E7%94%BB-218%20%E5%BC%A0-DE7A2E)
+<p align="center">
+  <a href="https://axdlee.github.io/easy-ai-study/">
+    <img src="https://img.shields.io/badge/%F0%9F%93%96%20%E5%9C%A8%E7%BA%BF%E9%98%85%E8%AF%BB%20%C2%B7%20%E7%82%B9%E8%BF%99%E9%87%8C-axdlee.github.io%2Feasy--ai--study-8A2BE2?style=for-the-badge" alt="在线阅读">
+  </a>
+</p>
+<p align="center">
+  <a href="https://github.com/axdlee/easy-ai-study/actions/workflows/ci.yml"><img src="https://github.com/axdlee/easy-ai-study/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/axdlee/easy-ai-study/actions/workflows/deploy.yml"><img src="https://github.com/axdlee/easy-ai-study/actions/workflows/deploy.yml/badge.svg" alt="Deploy Pages"></a>
+  <img src="https://img.shields.io/badge/%E6%AD%A3%E9%A1%B5-87%20%E9%A1%B5%C2%B714%20%E7%AB%A0-3E8E5A" alt="正文章节">
+  <img src="https://img.shields.io/badge/%E6%89%8B%E7%BB%98%E6%8F%92%E7%94%BB-218%20%E5%BC%A0-DE7A2E" alt="插画">
+</p>
 
-> **📖 在线阅读：https://axdlee.github.io/easy-ai-study/**
+<p align="center"><b>在线阅读：<a href="https://axdlee.github.io/easy-ai-study/">https://axdlee.github.io/easy-ai-study/</a></b></p>
 
 写给普通人的 AI 入门图解教程。不讲玄学，不堆公式，先给生活里的类比，再给图，最后给你能亲手跑通的代码。
 
