@@ -162,7 +162,8 @@ export default defineConfig({
         p('99-附录', '991', '卡点急救包'),
         p('99-附录', '992', '参考资料与致谢'),
         p('99-附录', '993', '配图规范'),
-        p('99-附录', '994', '渲染组件总览')
+        p('99-附录', '994', '渲染组件总览'),
+        p('99-附录', '995', '实验运行指南')
       ]}]
     },
     socialLinks: [{ icon: 'github', link: 'https://github.com/axdlee/easy-ai-study' }],
