@@ -28,7 +28,7 @@ description: 同一篇论文生出的四兄妹——读书的 BERT、接龙的 G
 
 **二哥 GPT** 开了家「接龙馆」：只留解码器那半套，每次只准看左边、猜下一个词。规矩最笨，但正是因为「猜下一个词」这个游戏**不需要人工标注答案**——世界上每一本书都是现成的考卷。他越练越大，最后通吃。
 
-**三姐 T5** 把全套积木都留下了：编码器先读懂原文，解码器再开口生成——天生干翻译、摘要这种「读懂了再说」的活。她的思路后来融进了各家指令微调的手艺里（[074](/07-微调训练自己的模型/074-用LoRA微调你的第一个模型) 那类），自己反而淡出了视野。
+**三姐 T5** 把全套积木都留下了：编码器先读懂原文，解码器再开口生成——天生干翻译、摘要这种「读懂了再说」的活。她的思路后来融进了各家指令微调的手艺里（[074](/07-微调训练自己的模型/074-训完之后怎么验) 那类），自己反而淡出了视野。
 
 **小妹 ViT** 最出格：她证明这套积木连图片都能读——把图剪成一个个小方块（[102](/10-多模态/102-看图说话) 里那个 Patch 切块），把每个方块当一个「字」来接龙。看图说话的底层，就是她。
 
@@ -57,40 +57,40 @@ description: 同一篇论文生出的四兄妹——读书的 BERT、接龙的 G
   <line x1="445" y1="92" x2="445" y2="112" stroke="#a3a3a3"/>
   <line x1="635" y1="92" x2="635" y2="112" stroke="#a3a3a3"/>
   <g>
-    <rect x="30" y="112" width="150" height="118" rx="10" fill="#dbeafe"/>
-    <text x="105" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">BERT</text>
-    <text x="105" y="152" text-anchor="middle" font-size="12" fill="#1e40af">只拿编码器</text>
-    <text x="105" y="172" text-anchor="middle" font-size="12" fill="#374151">完形填空式阅读</text>
-    <text x="105" y="190" text-anchor="middle" font-size="12" fill="#374151">前后文全都看得见</text>
-    <text x="105" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">去处：向量检索</text>
-    <text x="105" y="228" text-anchor="middle" font-size="11" fill="#b45309">062 · embedding</text>
+<rect x="30" y="112" width="150" height="118" rx="10" fill="#dbeafe"/>
+<text x="105" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">BERT</text>
+<text x="105" y="152" text-anchor="middle" font-size="12" fill="#1e40af">只拿编码器</text>
+<text x="105" y="172" text-anchor="middle" font-size="12" fill="#374151">完形填空式阅读</text>
+<text x="105" y="190" text-anchor="middle" font-size="12" fill="#374151">前后文全都看得见</text>
+<text x="105" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">去处：向量检索</text>
+<text x="105" y="228" text-anchor="middle" font-size="11" fill="#b45309">062 · embedding</text>
   </g>
   <g>
-    <rect x="220" y="112" width="150" height="118" rx="10" fill="#dcfce7"/>
-    <text x="295" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">GPT</text>
-    <text x="295" y="152" text-anchor="middle" font-size="12" fill="#166534">只拿解码器</text>
-    <text x="295" y="172" text-anchor="middle" font-size="12" fill="#374151">因果遮罩接龙</text>
-    <text x="295" y="190" text-anchor="middle" font-size="12" fill="#374151">只准看左边</text>
-    <text x="295" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">去处：全书主角</text>
-    <text x="295" y="228" text-anchor="middle" font-size="11" fill="#b45309">对话 · 代码 · Agent</text>
+<rect x="220" y="112" width="150" height="118" rx="10" fill="#dcfce7"/>
+<text x="295" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">GPT</text>
+<text x="295" y="152" text-anchor="middle" font-size="12" fill="#166534">只拿解码器</text>
+<text x="295" y="172" text-anchor="middle" font-size="12" fill="#374151">因果遮罩接龙</text>
+<text x="295" y="190" text-anchor="middle" font-size="12" fill="#374151">只准看左边</text>
+<text x="295" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">去处：全书主角</text>
+<text x="295" y="228" text-anchor="middle" font-size="11" fill="#b45309">对话 · 代码 · Agent</text>
   </g>
   <g>
-    <rect x="390" y="112" width="150" height="118" rx="10" fill="#fce7f3"/>
-    <text x="445" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#be185d">T5</text>
-    <text x="445" y="152" text-anchor="middle" font-size="12" fill="#9d174d">编码器+解码器</text>
-    <text x="445" y="172" text-anchor="middle" font-size="12" fill="#374151">先读懂，再开口</text>
-    <text x="445" y="190" text-anchor="middle" font-size="12" fill="#374151">天生干翻译摘要</text>
-    <text x="445" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">去处：思路融入</text>
-    <text x="445" y="228" text-anchor="middle" font-size="11" fill="#b45309">指令微调 · 074</text>
+<rect x="390" y="112" width="150" height="118" rx="10" fill="#fce7f3"/>
+<text x="445" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#be185d">T5</text>
+<text x="445" y="152" text-anchor="middle" font-size="12" fill="#9d174d">编码器+解码器</text>
+<text x="445" y="172" text-anchor="middle" font-size="12" fill="#374151">先读懂，再开口</text>
+<text x="445" y="190" text-anchor="middle" font-size="12" fill="#374151">天生干翻译摘要</text>
+<text x="445" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">去处：思路融入</text>
+<text x="445" y="228" text-anchor="middle" font-size="11" fill="#b45309">指令微调 · 074</text>
   </g>
   <g>
-    <rect x="560" y="112" width="150" height="118" rx="10" fill="#ede9fe"/>
-    <text x="635" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#6d28d9">ViT</text>
-    <text x="635" y="152" text-anchor="middle" font-size="12" fill="#5b21b6">解码器读「图片字」</text>
-    <text x="635" y="172" text-anchor="middle" font-size="12" fill="#374151">图片剪成小方块</text>
-    <text x="635" y="190" text-anchor="middle" font-size="12" fill="#374151">方块当 token 接龙</text>
-    <text x="635" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">去处：多模态</text>
-    <text x="635" y="228" text-anchor="middle" font-size="11" fill="#b45309">102 · 看图说话</text>
+<rect x="560" y="112" width="150" height="118" rx="10" fill="#ede9fe"/>
+<text x="635" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#6d28d9">ViT</text>
+<text x="635" y="152" text-anchor="middle" font-size="12" fill="#5b21b6">解码器读「图片字」</text>
+<text x="635" y="172" text-anchor="middle" font-size="12" fill="#374151">图片剪成小方块</text>
+<text x="635" y="190" text-anchor="middle" font-size="12" fill="#374151">方块当 token 接龙</text>
+<text x="635" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">去处：多模态</text>
+<text x="635" y="228" text-anchor="middle" font-size="11" fill="#b45309">102 · 看图说话</text>
   </g>
   <rect x="30" y="252" width="680" height="66" rx="10" fill="#fafafa" stroke="#d4d4d4"/>
   <text x="370" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="#525252">为什么最后是 GPT 系一统江湖？</text>
