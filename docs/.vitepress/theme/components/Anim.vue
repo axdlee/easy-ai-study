@@ -12,7 +12,7 @@
  *     <svg>…<animate …/>…</svg>
  *   </Anim>
  */
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { miniMarkdown } from '../mini-md'
 
 const props = withDefaults(
@@ -30,12 +30,26 @@ const captionHtml = computed(() => miniMarkdown(props.caption))
 
 function toggle() {
   playing.value = !playing.value
+  syncPlaying()
+}
+
+function syncPlaying() {
   if (!stage.value) return
   stage.value.querySelectorAll('svg').forEach((svg) => {
     if (playing.value) svg.unpauseAnimations()
     else svg.pauseAnimations()
   })
 }
+
+// 系统开了「减少动态效果」的读者（晕动症、前庭敏感），进场不自动播放，
+// 由读者自己点「▶ 播放」。SMIL 部分走 pauseAnimations()，
+// CSS keyframes 部分由 custom.css 里的 prefers-reduced-motion 规则兜底。
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    playing.value = false
+    syncPlaying()
+  }
+})
 </script>
 
 <template>

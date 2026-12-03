@@ -1098,3 +1098,15 @@ html[data-ez-focus='on'] .vp-doc div[class*='language-'] code {
     margin-left: 2px;
   }
 }
+
+/* ---- 减少动态效果：动图里的 CSS keyframes 一律冻结 ---- */
+/* 系统开了 prefers-reduced-motion 的读者进场不该看到自动播放的动画。
+   SMIL（<animate>）由 Anim.vue 挂载时的 pauseAnimations() 处理；
+   这里兜住 CSS animation（如 117 页三帧轮播），只限 .anim-stage
+   ——不能全局暂停，否则弹层淡入、进度线这类 UI 过渡会被冻在第一帧。 */
+@media (prefers-reduced-motion: reduce) {
+  .anim-stage svg,
+  .anim-stage svg * {
+    animation-play-state: paused !important;
+  }
+}
