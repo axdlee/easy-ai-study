@@ -1862,6 +1862,14 @@
       "canvas": "1600x900",
       "text": "zh",
       "prompt": "Hand-drawn flat illustration, pastel colors, cute stick character, cream background #fdf8f0. Four panels in a 2x2 grid, each showing the SAME task: a big stack of paper forms on a desk.\nTop-left panel titled 「CPU：一位老师傅」: one friendly stick character wearing glasses and an apron, sitting at a desk with a single form, thinking carefully, with small icons of a wrench, a calendar and a question mark floating around his head to show he can handle anything.\nTop-right panel titled 「GPU：三千个小工」: dozens of identical tiny stick workers standing in rows, each holding one form, all doing the same simple stamping motion at the same time, arms moving in unison.\nBottom-left panel titled 「TPU：专用流水线」: a long conveyor belt machine with five fixed stations, forms sliding along the belt, a big green box at the end labeled 「矩阵乘法」, one engineer character standing beside operating a control panel.\nBottom-right panel titled 「NPU：随身小工头」: a tiny stick worker standing on a giant smartphone, holding a magnifying glass up to a small face photo, a small battery icon beside him showing low power use.\nAll labels in Chinese, clean handwriting, consistent character style, soft pastel palette."
+    },
+    {
+      "id": "099-f2",
+      "title": "多卡与互联：机箱里握手，机箱外打电话",
+      "chapter": "09",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, 16:9. Two scenes side by side. LEFT: inside one computer case, four graphics cards sitting side by side with thick short orange cables connecting them directly card-to-card, drawn as thick solid arrows, label in Chinese '机箱里：粗线直连，快 18 倍', small tag 'NVLink'. RIGHT: two separate computer cases far apart, connected by a long thin blue cable crossing a wide gap, drawn as a dashed thin line with a small clock icon above it, label in Chinese '机箱外：细线绕远，慢多了', small tag 'InfiniBand'. At the bottom a small stick figure holding a stopwatch, comparing the two, thought bubble in Chinese '同样是八张卡'. All Chinese text must be written correctly and legibly.",
+      "text": "zh"
     }
   ]
 }

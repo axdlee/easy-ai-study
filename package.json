@@ -11,6 +11,7 @@
     "check": "node scripts/check-content.mjs && node scripts/check-links.mjs && node scripts/check-code.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:code": "node scripts/check-code.mjs",
+    "check:render": "node scripts/check-render.mjs",
     "gen:images": "node scripts/gen-images.mjs"
   },
   "devDependencies": {

@@ -20,8 +20,8 @@ pageClass: ez-home-page
     <div class="ez-hero-badges">
       <span><b>14</b> 章</span>
       <span><b>112</b> 页正文</span>
-      <span><b>437+</b> 张图解</span>
-      <span><b>630+</b> 段代码</span>
+      <span><b>450+</b> 张图解</span>
+      <span><b>640+</b> 段代码</span>
     </div>
   </div>
 

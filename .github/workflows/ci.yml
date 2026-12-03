@@ -25,6 +25,9 @@ jobs:
       - name: 构建站点
         run: npm run build
 
+      - name: 渲染检查（插图是否真的画出来、有没有横向溢出）
+        run: node scripts/check-render.mjs
+
       - name: 上传构建产物
         uses: actions/upload-artifact@v4
         with:
