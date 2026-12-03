@@ -18,10 +18,10 @@ pageClass: ez-home-page
       <a class="ez-btn ez-btn-ghost" href="/学习路线">先看学习路线</a>
     </div>
     <div class="ez-hero-badges">
-      <span><b>13</b> 章</span>
+      <span><b>14</b> 章</span>
       <span><b>87</b> 页正文</span>
-      <span><b>250+</b> 张图解</span>
-      <span><b>480+</b> 段代码</span>
+      <span><b>380+</b> 张图解</span>
+      <span><b>500+</b> 段代码</span>
     </div>
   </div>
 
@@ -80,10 +80,10 @@ pageClass: ez-home-page
 
 <div class="ez-section ez-section--tight">
   <p class="ez-section-label">CONTENTS</p>
-  <h2 class="ez-section-title">十三章，从「说上第一句话」到「做成一个产品」</h2>
+  <h2 class="ez-section-title">十三章主线，外加一间数学深水区</h2>
   <p class="ez-section-desc">
-    前四章先用起来，五到七章让它更能干，八九章回头看原理，第十章玩多模态，最后两章工程化并做成产品。
-    跳着读也行，但别跳过 01。
+    前四章先用起来，五到七章让它更能干，八九章回头看原理，第十章玩多模态，最后两章工程化并做成产品；
+    想再往数学深处走，去 97 章扩展包。跳着读也行，但别跳过 01。
   </p>
 </div>
 
@@ -130,7 +130,7 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">✍️</span>
     </span>
     <span class="ez-chapter-name">把模型用明白</span>
-    <span class="ez-chapter-desc">提示词、结构化输出、评测驱动、上下文工程</span>
+    <span class="ez-chapter-desc">提示词、结构化输出、few-shot、评测驱动、上下文工程、API 实战</span>
     <span class="ez-chapter-meta">8 页 · 必修</span>
   </a>
   <a class="ez-chapter" href="/05-让模型会用工具/050-Agent与工具调用">
@@ -139,7 +139,7 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">🛠️</span>
     </span>
     <span class="ez-chapter-name">让模型会用工具</span>
-    <span class="ez-chapter-desc">Agent 循环、MCP、客户端拆解、多智能体</span>
+    <span class="ez-chapter-desc">Agent 循环、MCP、推理模型、AI 编程、客户端拆解、多智能体</span>
     <span class="ez-chapter-meta">7 页 · 必修</span>
   </a>
   <a class="ez-chapter" href="/06-给模型知识/060-RAG全景">
@@ -157,7 +157,7 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">🎛️</span>
     </span>
     <span class="ez-chapter-name">微调自己的模型</span>
-    <span class="ez-chapter-desc">准备数据、跑通 SFT、崩了怎么救、RLHF 对齐</span>
+    <span class="ez-chapter-desc">准备数据、跑通 SFT、崩了怎么救、训完验收、RLHF 对齐</span>
     <span class="ez-chapter-meta">6 页 · 选修</span>
   </a>
   <a class="ez-chapter" href="/08-模型到底怎么想的/080-张量">
@@ -166,7 +166,7 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">⚙️</span>
     </span>
     <span class="ez-chapter-name">模型到底怎么想的</span>
-    <span class="ez-chapter-desc">张量、梯度、Transformer 与注意力</span>
+    <span class="ez-chapter-desc">张量、梯度、损失、过拟合、词向量、Transformer 与注意力</span>
     <span class="ez-chapter-meta">10 页 · 进阶</span>
   </a>
   <a class="ez-chapter" href="/09-深度学习全景/090-深度学习之前">
@@ -175,7 +175,7 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">🗿</span>
     </span>
     <span class="ez-chapter-name">深度学习全景</span>
-    <span class="ez-chapter-desc">CNN、RNN、优化器——名词不再陌生</span>
+    <span class="ez-chapter-desc">传统机器学习、无监督、CNN、RNN、优化器——名词不再陌生</span>
     <span class="ez-chapter-meta">5 页 · 进阶</span>
   </a>
   <a class="ez-chapter" href="/10-多模态/100-文生图原理">
@@ -203,8 +203,15 @@ pageClass: ez-home-page
     </span>
     <span class="ez-chapter-name">做产品</span>
     <span class="ez-chapter-desc">选场景、做 Demo、压成本、上线之后与排查</span>
-    <span class="ez-chapter-meta">5 页 · 进阶</span>,
-    <span class="ez-chapter-desc">导数与链式法则、概率与交叉熵、矩阵与特征值——把正文里三个数学黑盒拆开</span>
+    <span class="ez-chapter-meta">5 页 · 进阶</span>
+  </a>
+  <a class="ez-chapter" href="/97-数学深水区/970-导数与链式法则">
+    <span class="ez-chapter-head">
+      <span class="ez-chapter-no">97</span>
+      <span class="ez-chapter-icon">📐</span>
+    </span>
+    <span class="ez-chapter-name">数学深水区（扩展）</span>
+    <span class="ez-chapter-desc">导数与链式法则、概率与交叉熵、矩阵与特征值——把正文里三个数学黑盒拆开，选修</span>
     <span class="ez-chapter-meta">3 页 · 扩展</span>
   </a>
 </div>
