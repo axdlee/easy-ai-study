@@ -6,7 +6,7 @@ description: 从零到一个能发给别人看的原型。这一页给的是完�
 # 121 · 做一个能上线的 Demo
 
 <div class="chapter-meta">
-<span>⏱ 约 25 分钟</span>
+<span>⏱ 约 70 分钟（含 60 分钟动手）</span>
 <span>🧱 必修</span>
 <span>前置：120 什么问题该交给AI</span>
 <span>💻 含代码</span>
