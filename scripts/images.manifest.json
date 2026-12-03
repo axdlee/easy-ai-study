@@ -1342,14 +1342,6 @@
       "prompt": "Flat illustration: three tiers podium - cloud building on top, small house in middle, phone at bottom, robots on each tier working together, Chinese label 「云 · 边 · 端」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
     },
     {
-      "id": "075-f1",
-      "title": "给 AI 发考卷",
-      "chapter": "075",
-      "canvas": "740x416",
-      "text": "评测=标准化考试",
-      "prompt": "Flat illustration: a robot student at a desk taking an exam with paper sheets labeled 「评测集」, a teacher robot grading, Chinese label 「评测 = 标准考试」, Flat vector pastel illustration, soft cream background, gentle sky blue / coral / mint palette, rounded shapes, clean minimal composition. Chinese labels use clear simplified Chinese sans-serif text, no other text. No watermark."
-    },
-    {
       "id": "075-f2",
       "title": "一本正经地胡说",
       "chapter": "075",
@@ -1705,6 +1697,22 @@
       "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
       "text": "zh",
       "prompt": "A castle in the center labeled \"你的 AI 应用\". Outside the wall, little people wearing red hats push a battering ram cart loaded with three ammo crates labeled \"越狱话术\", \"注入样本\", \"假资料\". On the wall, three guards hold three shields labeled \"过滤\", \"权限\", \"监控\". One red-hat attacker slips under the wall through a small drain marked \"间接注入\", while a guard looks at the shields."
+    },
+    {
+      "id": "075-f5",
+      "title": "照菜谱学 vs 按客人口味调",
+      "chapter": "075",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "Split the canvas into two halves. LEFT: a little chef holds a thick stack of recipe books labeled \"标准菜谱\" and cooks one pot, with only one small tag on the pot reading \"一个味\". RIGHT: a guest at a table lifts a score card toward two dishes on plates; the card reads \"这盘更好\"; behind the guest, the same little chef adjusts seasoning on the better dish, with a small sign above reading \"按评分调整\"."
+    },
+    {
+      "id": "124-f1",
+      "title": "给应用装行车记录仪",
+      "chapter": "124",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
+      "text": "zh",
+      "prompt": "A little user on the left sends a speech bubble \"怎么变慢了？\" toward a small app house labeled \"AI 应用\". Inside the house, a dashboard shaped like a dashcam screen replays a timeline strip with five segment bars, the longest bar circled in red and tagged \"模型生成 2 秒\"; beside the house stands a small smoke alarm labeled \"告警\" ringing with alert lines, and a tiny notebook labeled \"日志\" lies on the ground."
     }
   ]
 }
