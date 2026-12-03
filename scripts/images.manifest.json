@@ -1809,6 +1809,20 @@
       "chapter": "058",
       "canvas": "16:9 手绘示意图",
       "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. A friendly stick-figure robot sitting at a desk with a big blank thought bubble and a confused face, a small clock above showing a new day. Around the robot three objects laid out: (1) a yellow sticky note stuck on its desk lamp, label 便利贴 贴在上下文里; (2) an open drawer cabinet with folders inside, label 档案柜 放在外面检索; (3) a small notebook held in its hand, label 小本子 抽成摘要常驻. Chinese labels: 每天早上都会失忆, 便利贴, 档案柜, 小本子, 记忆是我给他搭的. Clean, friendly, educational."
+    },
+    {
+      "id": "059-f1",
+      "title": "导航 vs 走熟的路",
+      "chapter": "059",
+      "canvas": "16:9 手绘示意图",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. Split into two halves by a soft vertical dashed line. LEFT HALF: a stick figure standing in an unfamiliar city with tall buildings, holding a phone showing a glowing map with a wiggling route and question marks, arrows pointing in several directions, label 每次现场算. RIGHT HALF: the same stick figure walking a calm familiar neighborhood street with a straight dotted path from a house to an office building, traffic light and a tree, steady calm expression, label 走熟了的路. Top banner: 去陌生城市 vs 每天上班. Chinese labels: 每次现场算, 走熟了的路, 去陌生城市, 每天上班. Clean, friendly, educational."
+    },
+    {
+      "id": "127-f1",
+      "title": "客服四件套",
+      "chapter": "127",
+      "canvas": "16:9 手绘示意图",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. A friendly new customer-service stick figure standing behind a small service counter with a headset, surrounded by four items arranged around him: (1) top-left an open thick manual booklet with a bookmark, label 手册 口径定死; (2) top-right a grey filing cabinet with a drawer pulled open showing folders, label 文件柜 现查资料; (3) bottom-left two big round buttons on a panel, one green labeled 查订单, one orange labeled 退款 with a small red warning tag hanging on it; (4) bottom-right a clipboard with a checklist and a pencil, label 交接单 每单记一笔. A small thought bubble with a calm face. Chinese labels: 手册 口径定死, 文件柜 现查资料, 查订单, 退款, 交接单 每单记一笔. Clean, friendly, educational."
     }
   ]
 }
