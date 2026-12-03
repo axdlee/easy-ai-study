@@ -20,6 +20,8 @@ const captionHtml = computed(() => miniMarkdown(props.caption))
 const zoomed = ref(false)
 const innerHTML = ref('')
 const bodyEl = ref<HTMLElement | null>(null)
+const rootEl = ref<HTMLElement | null>(null)
+let io: IntersectionObserver | null = null
 
 /**
  * 图片加载策略微调。现状：VitePress 的 image.lazyLoading 只覆盖 md 的
@@ -33,13 +35,43 @@ const bodyEl = ref<HTMLElement | null>(null)
  */
 function tuneImageLoading() {
   const imgs = bodyEl.value?.querySelectorAll('img')
-  if (!imgs) return
+  if (!imgs || !imgs.length) return
   const fold = window.innerHeight
   imgs.forEach((img) => {
+    // 已经加载完的别再塞回 lazy：兜底观察器可能刚把它救出来。
+    if (img.naturalWidth > 0) return
     if (img.getBoundingClientRect().top <= fold) img.removeAttribute('loading')
     else if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy')
     if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async')
   })
+}
+
+/**
+ * 原生懒加载的兜底。上一轮为了 SVG 横滚给 .fig-body 加 overflow 时踩到过
+ * 一个坑（image 的 intersection root 变成滚动容器、永远不可见），改掉之后
+ * 099 页仍有一张图不加载：那种「竖版插画限高」的写法 `width:auto` +
+ * `max-height` 下，图片未加载时自身宽高都是 0，Chrome 不会给一个没有
+ * 布局盒子的 lazy 图发请求，于是它既等不到加载、也就永远没有尺寸——
+ * 死锁。这里用 observer 看外层 figure（它有图注，始终有高度），一旦
+ * 接近视口就把 lazy 摘掉，退回浏览器的 eager 路径。
+ */
+function watchNearby() {
+  io?.disconnect()
+  const root = rootEl.value
+  if (!root || typeof IntersectionObserver === 'undefined') return
+  const pending = root.querySelectorAll('img[loading="lazy"]')
+  if (!pending.length) return
+  io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return
+        root.querySelectorAll('img[loading="lazy"]').forEach((img) => img.removeAttribute('loading'))
+        io?.disconnect()
+      })
+    },
+    { rootMargin: '900px 0px' }
+  )
+  io.observe(root)
 }
 
 function onEsc(e: KeyboardEvent) {
@@ -47,12 +79,18 @@ function onEsc(e: KeyboardEvent) {
 }
 onMounted(() => {
   document.addEventListener('keydown', onEsc)
+  // 兜底观察器必须立刻装上，不能等 rAF：页面在后台标签里时 rAF 根本不
+  // 触发（document.hidden 为 true），一旦把它塞进 rAF 就等于没有。
+  watchNearby()
   // 直链首载时 hydration 刚完成，正文样式可能尚未应用、布局塌缩，
   // 此刻量 top 全部偏小（043 页 4 张图全被判成首屏）。推迟一帧，
   // 等样式生效、文本布局真实后再判断；SPA 切页时同样安全。
   requestAnimationFrame(tuneImageLoading)
 })
-onUnmounted(() => document.removeEventListener('keydown', onEsc))
+onUnmounted(() => {
+  document.removeEventListener('keydown', onEsc)
+  io?.disconnect()
+})
 
 function openZoom(e: MouseEvent) {
   const target = e.currentTarget as HTMLElement
@@ -65,7 +103,7 @@ function openZoom(e: MouseEvent) {
 }</script>
 
 <template>
-  <figure class="fig">
+  <figure ref="rootEl" class="fig">
     <div ref="bodyEl" class="fig-body" @click="openZoom">
       <slot />
       <span class="fig-zoom-hint" aria-hidden="true">点击放大</span>
@@ -106,8 +144,14 @@ function openZoom(e: MouseEvent) {
 }
 
 /* 同样不压扁：给下限宽度、装不下就横向滚动。
-   想看整幅还是走「放大查看」弹层（那里按 1:1 显示）。 */
-.fig-body {
+   想看整幅还是走「放大查看」弹层（那里按 1:1 显示）。
+
+   只对「这一格装的是 SVG」的图开滚动。给所有 .fig-body 都开 overflow
+   会出一个隐蔽的坑：overflow 非 visible 的元素会变成里面图片的
+   intersection root（懒加载的观察根），而图片未加载时高度是 0、
+   永远落不进观察区——于是 loading="lazy" 的插图**永远不加载**，
+   整块只剩图注和一片空白。:has() 让它只在真需要横滚时才生效。 */
+.fig-body:has(svg) {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -121,6 +165,16 @@ function openZoom(e: MouseEvent) {
 .fig-body :deep(img) {
   max-height: 620px;
   width: auto;
+}
+
+/* 未加载的图片必须有占位高度，否则会死锁。
+   限高写法（height:auto + max-height）下，图片在拿到真实尺寸前高度是 0；
+   而浏览器给一张「没有布局盒子的 lazy 图」不发请求——它就永远等不到加载，
+   也就永远没有高度。vite 的 image.lazyLoading 只给 md 的 ![]() 语法加
+   loading="lazy"，于是同一页里原生 <img> 的图正常、markdown 写的图空白。
+   给一个最小高度当占位，进入视口后照常加载、加载完自然撑开。 */
+.fig-body :deep(img) {
+  min-height: 120px;
 }
 
 .fig-zoom-hint {
