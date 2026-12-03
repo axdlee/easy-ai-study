@@ -9,7 +9,7 @@ export default defineConfig({
   title: 'Easy AI Study',
   description: '写给小白的 AI 学习手册：用生活类比 + 图解 + 可跑通实验，把 AI 从零讲明白',
   base: BASE,
-  cleanUrls: true,
+  cleanUrls: false,
   // 教程是逐章写的，尚未动笔的章节会先以链接形式出现，构建阶段不阻断
   ignoreDeadLinks: true,
   lastUpdated: true,

@@ -15,6 +15,7 @@
  * 样式全在 custom.css 的「专注阅读模式」段，由 <html data-ez-focus> 驱动。
  */
 import { onMounted, onUnmounted, ref } from 'vue'
+import { useData } from 'vitepress'
 
 const on = ref(false)
 const progress = ref(0)
@@ -75,6 +76,18 @@ function onKey(e) {
 }
 
 onMounted(() => {
+  // GitHub Pages 不支持无后缀 URL 的 rewrite：直链/分享的「/01-.../010-xxx」会真 404。
+  // 落在 404 页且路径不带 .html 时补上后缀跳回正确页面；真 404 不会二次循环。
+  const { page } = useData()
+  if (page.value.isNotFound) {
+    const path = window.location.pathname
+    if (!path.endsWith('.html') && !path.endsWith('/')) {
+      window.location.replace(path + '.html')
+      return
+    }
+  }
+  // 404 页是错误提示页：专注模式在这里只剩「空白页 + 透明导航」的诡异观感，不启用
+  if (page.value.isNotFound) return
   let saved = ''
   try { saved = localStorage.getItem('ez-focus') || '' } catch {}
   apply(saved === '1')

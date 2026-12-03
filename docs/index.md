@@ -14,8 +14,8 @@ pageClass: ez-home-page
       最后给你一段能亲手跑通的代码。
     </p>
     <div class="ez-hero-actions">
-      <a class="ez-btn ez-btn-primary" href="/01-第一次对话/010-二十分钟跟AI说上第一句话">先跟 AI 说上话 →</a>
-      <a class="ez-btn ez-btn-ghost" href="/学习路线">先看学习路线</a>
+      <a class="ez-btn ez-btn-primary" href="/01-第一次对话/010-二十分钟跟AI说上第一句话.html">先跟 AI 说上话 →</a>
+      <a class="ez-btn ez-btn-ghost" href="/学习路线.html">先看学习路线</a>
     </div>
     <div class="ez-hero-badges">
       <span><b>14</b> 章</span>
@@ -88,7 +88,7 @@ pageClass: ez-home-page
 </div>
 
 <div class="ez-chapters">
-  <a class="ez-chapter ez-chapter--wide" href="/00-开始之前/000-这本书怎么读">
+  <a class="ez-chapter ez-chapter--wide" href="/00-开始之前/000-这本书怎么读.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">00</span>
       <span class="ez-chapter-icon">🗺️</span>
@@ -97,7 +97,7 @@ pageClass: ez-home-page
     <span class="ez-chapter-desc">这本书怎么读、一张学习地图、装好工具箱。三页，读完再往下走。</span>
     <span class="ez-chapter-meta">3 页 · 必修</span>
   </a>
-  <a class="ez-chapter" href="/01-第一次对话/010-二十分钟跟AI说上第一句话">
+  <a class="ez-chapter" href="/01-第一次对话/010-二十分钟跟AI说上第一句话.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">01</span>
       <span class="ez-chapter-icon">💬</span>
@@ -106,7 +106,7 @@ pageClass: ez-home-page
     <span class="ez-chapter-desc">说上第一句话、两次回答为什么不一样、它的死穴在哪</span>
     <span class="ez-chapter-meta">3 页 · 必修</span>
   </a>
-  <a class="ez-chapter" href="/02-看懂AI是什么/020-AI到底是什么">
+  <a class="ez-chapter" href="/02-看懂AI是什么/020-AI到底是什么.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">02</span>
       <span class="ez-chapter-icon">🧠</span>
@@ -115,7 +115,7 @@ pageClass: ez-home-page
     <span class="ez-chapter-desc">四个词的家族关系、历史、参数与数据</span>
     <span class="ez-chapter-meta">8 页 · 必修</span>
   </a>
-  <a class="ez-chapter" href="/03-第一次动手/030-token与分词">
+  <a class="ez-chapter" href="/03-第一次动手/030-token与分词.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">03</span>
       <span class="ez-chapter-icon">🔑</span>
@@ -124,7 +124,7 @@ pageClass: ez-home-page
     <span class="ez-chapter-desc">token、采样参数、上下文窗口</span>
     <span class="ez-chapter-meta">4 页 · 必修</span>
   </a>
-  <a class="ez-chapter" href="/04-把模型用明白/040-Prompt四要素">
+  <a class="ez-chapter" href="/04-把模型用明白/040-Prompt四要素.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">04</span>
       <span class="ez-chapter-icon">✍️</span>
@@ -133,7 +133,7 @@ pageClass: ez-home-page
     <span class="ez-chapter-desc">提示词、结构化输出、few-shot、评测驱动、上下文工程、API 实战</span>
     <span class="ez-chapter-meta">8 页 · 必修</span>
   </a>
-  <a class="ez-chapter" href="/05-让模型会用工具/050-Agent与工具调用">
+  <a class="ez-chapter" href="/05-让模型会用工具/050-Agent与工具调用.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">05</span>
       <span class="ez-chapter-icon">🛠️</span>
@@ -142,7 +142,7 @@ pageClass: ez-home-page
     <span class="ez-chapter-desc">Agent 循环、MCP、推理模型、AI 编程、客户端拆解、多智能体</span>
     <span class="ez-chapter-meta">7 页 · 必修</span>
   </a>
-  <a class="ez-chapter" href="/06-给模型知识/060-RAG全景">
+  <a class="ez-chapter" href="/06-给模型知识/060-RAG全景.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">06</span>
       <span class="ez-chapter-icon">📚</span>
@@ -151,7 +151,7 @@ pageClass: ez-home-page
     <span class="ez-chapter-desc">RAG 全链路：切分、向量、检索、失败模式与 GraphRAG</span>
     <span class="ez-chapter-meta">9 页 · 必修</span>
   </a>
-  <a class="ez-chapter" href="/07-微调训练自己的模型/070-微调之前先问三个问题">
+  <a class="ez-chapter" href="/07-微调训练自己的模型/070-微调之前先问三个问题.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">07</span>
       <span class="ez-chapter-icon">🎛️</span>
@@ -160,7 +160,7 @@ pageClass: ez-home-page
     <span class="ez-chapter-desc">准备数据、跑通 SFT、崩了怎么救、训完验收、RLHF 对齐</span>
     <span class="ez-chapter-meta">6 页 · 选修</span>
   </a>
-  <a class="ez-chapter" href="/08-模型到底怎么想的/080-张量">
+  <a class="ez-chapter" href="/08-模型到底怎么想的/080-张量.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">08</span>
       <span class="ez-chapter-icon">⚙️</span>
@@ -169,7 +169,7 @@ pageClass: ez-home-page
     <span class="ez-chapter-desc">张量、梯度、损失、过拟合、词向量、Transformer 与注意力</span>
     <span class="ez-chapter-meta">10 页 · 进阶</span>
   </a>
-  <a class="ez-chapter" href="/09-深度学习全景/090-深度学习之前">
+  <a class="ez-chapter" href="/09-深度学习全景/090-深度学习之前.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">09</span>
       <span class="ez-chapter-icon">🗿</span>
@@ -178,7 +178,7 @@ pageClass: ez-home-page
     <span class="ez-chapter-desc">传统机器学习、无监督、CNN、RNN、优化器——名词不再陌生</span>
     <span class="ez-chapter-meta">5 页 · 进阶</span>
   </a>
-  <a class="ez-chapter" href="/10-多模态/100-文生图原理">
+  <a class="ez-chapter" href="/10-多模态/100-文生图原理.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">10</span>
       <span class="ez-chapter-icon">🎨</span>
@@ -187,7 +187,7 @@ pageClass: ez-home-page
     <span class="ez-chapter-desc">文生图、看图说话、语音、视频与局部重绘</span>
     <span class="ez-chapter-meta">6 页 · 选修</span>
   </a>
-  <a class="ez-chapter" href="/11-工程化与前沿/110-量化与显存">
+  <a class="ez-chapter" href="/11-工程化与前沿/110-量化与显存.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">11</span>
       <span class="ez-chapter-icon">🚀</span>
@@ -196,7 +196,7 @@ pageClass: ez-home-page
     <span class="ez-chapter-desc">量化、提速、本地跑、成本、部署、评测、安全、红队、前沿</span>
     <span class="ez-chapter-meta">10 页 · 选修</span>
   </a>
-  <a class="ez-chapter" href="/12-做产品/120-什么问题该交给AI">
+  <a class="ez-chapter" href="/12-做产品/120-什么问题该交给AI.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">12</span>
       <span class="ez-chapter-icon">🏗️</span>
@@ -205,7 +205,7 @@ pageClass: ez-home-page
     <span class="ez-chapter-desc">选场景、做 Demo、压成本、上线之后与排查</span>
     <span class="ez-chapter-meta">5 页 · 进阶</span>
   </a>
-  <a class="ez-chapter" href="/97-数学深水区/970-导数与链式法则">
+  <a class="ez-chapter" href="/97-数学深水区/970-导数与链式法则.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">97</span>
       <span class="ez-chapter-icon">📐</span>
@@ -217,7 +217,7 @@ pageClass: ez-home-page
 </div>
 
 <p class="ez-chapter-tail">
-  另外还有 <a href="/99-附录/990-名词对照表">附录五页</a>：名词对照表、卡点急救包、参考资料、配图规范、组件总览。卡住的时候先翻<a href="/99-附录/991-卡点急救包">急救包</a>。
+  另外还有 <a href="/99-附录/990-名词对照表.html">附录五页</a>：名词对照表、卡点急救包、参考资料、配图规范、组件总览。卡住的时候先翻<a href="/99-附录/991-卡点急救包.html">急救包</a>。
 </p>
 
 <!-- ---------- 结尾 ---------- -->
@@ -226,7 +226,7 @@ pageClass: ez-home-page
   <h2>准备好了？从第一页开始。</h2>
   <p>全部内容开源免费。遇到讲得含糊的地方，欢迎来 GitHub 提 Issue——这本书就是被读者问出来的。</p>
   <div class="ez-hero-actions">
-    <a class="ez-btn ez-btn-primary" href="/01-第一次对话/010-二十分钟跟AI说上第一句话">开始读 →</a>
+    <a class="ez-btn ez-btn-primary" href="/01-第一次对话/010-二十分钟跟AI说上第一句话.html">开始读 →</a>
     <a class="ez-btn ez-btn-ghost" href="https://github.com/axdlee/easy-ai-study" target="_blank" rel="noopener">看源码</a>
   </div>
 </div>
