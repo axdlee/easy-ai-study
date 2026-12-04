@@ -1923,6 +1923,22 @@
       "canvas": "16:9 horizontal, hand-drawn flat illustration",
       "text": "zh",
       "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, 16:9 horizontal. One scene, left to right. A small robot intern wearing a visitor badge walks through three gates in a row, arrows on the floor pointing right. Gate 1: beside it a tool rack holding exactly two cards labeled 「查询」 and 「寄信」, an empty hook where a red card would hang, gate tag 「白名单」. Gate 2: a counter display reading 「4/4」, gate tag 「预算」. Gate 3: a signature desk where a stick-figure supervisor reviews a refund slip, gate tag 「确认门」. Bottom banner: 「模型会被说服，代码不会」. All text in Simplified Chinese, clear and correctly written, clean composition, generous white space."
+    },
+    {
+      "id": "128-f1",
+      "title": "按步骤给分与考卷三项体检",
+      "chapter": "12",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, 16:9 horizontal. One scene. Left: a stick-figure math teacher with glasses holding a big red pen, grading a large exam paper labeled 「客服考卷」, giving check marks to an answer sheet that lists three small step notes; the teacher's score card reads 「按步骤给分」. Middle: a second answer sheet with only one word 「退款」 circled in red, a small tag beside it reading 「只提了一个词」. Right: a small desk holding three checkup cards labeled 「覆盖」, 「污染」, 「漂移」. Bottom banner: 「分数不对，先查考卷」. All text in Simplified Chinese, clear and correctly written, clean composition, generous white space."
+    },
+    {
+      "id": "129-f1",
+      "title": "会偷懒的阅卷老师",
+      "chapter": "12",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, 16:9 horizontal. One scene. A robot grader with glasses sits at a desk facing two answer papers side by side; each paper has a small clock icon with a red cross (wrong business hours). In its left hand the robot holds up a card with five stars; beside it a reference card labeled 「标准答案要点」 and an arrow showing the star card swapped to one star. At the bottom right, the same two papers are swapped left-right and the robot points at the same paper with the same finger. Bottom banner: 「judge 是有偏好的老师」. All text in Simplified Chinese, clear and correctly written, clean composition, generous white space."
     }
   ]
 }
