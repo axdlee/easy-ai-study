@@ -7,8 +7,19 @@ on:
         description: '挂到哪个已存在的 release tag（如 v1.0.0）；留空则只产出 artifact'
         required: false
         default: ''
+      skip_build:
+        description: '跳过构建，直接用已有 run 的 book artifact 重试挂载'
+        required: false
+        default: 'false'
+      run_id:
+        description: 'book artifact 所在的 run id（skip_build=true 时填）'
+        required: false
+        default: ''
   push:
     tags: ['v*']
+
+permissions:
+  contents: write
 
 jobs:
   build-book:
@@ -17,39 +28,57 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 取上次构建产物（skip_build=true 时）
+        if: ${{ inputs.skip_build == 'true' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: book
+          path: exports/
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
       - uses: actions/setup-node@v4
+        if: ${{ inputs.skip_build != 'true' }}
         with:
           node-version: 22
           cache: npm
 
       - uses: actions/setup-python@v5
+        if: ${{ inputs.skip_build != 'true' }}
         with:
           python-version: '3.12'
 
       - name: 安装依赖
+        if: ${{ inputs.skip_build != 'true' }}
         run: npm ci
 
       - name: 中文字体（Chrome 打印 PDF 必需）
+        if: ${{ inputs.skip_build != 'true' }}
         run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
 
       - name: 准备 Chrome
+        if: ${{ inputs.skip_build != 'true' }}
         id: setup-chrome
         uses: browser-actions/setup-chrome@v1
         with:
           chrome-version: stable
 
       - name: 构建站点
+        if: ${{ inputs.skip_build != 'true' }}
         run: npm run build
 
       - name: 逐页打印 PDF（118 页）
+        if: ${{ inputs.skip_build != 'true' }}
         run: node scripts/gen-book.mjs
         env:
           CHROME_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
 
       - name: 合并整本 PDF（含章节书签）
+        if: ${{ inputs.skip_build != 'true' }}
         run: pip install pypdf && python scripts/merge-book.py
 
       - name: 打包 EPUB
+        if: ${{ inputs.skip_build != 'true' }}
         run: python scripts/gen-epub.py
 
       - name: 产物清单
@@ -58,7 +87,7 @@ jobs:
       - name: 上传构建产物
         uses: actions/upload-artifact@v4
         with:
-          name: book
+          name: book-${{ github.run_id }}
           path: exports/easy-ai-study-*
           retention-days: 30
 
@@ -76,7 +105,7 @@ jobs:
                   --jq ".[] | select(.name==\"$name\") | .id" || true)
             if [ -n "$aid" ]; then
               echo "删旧资产 $name ($aid)"
-              gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$aid"
+              gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$aid" || true
             fi
             gh release upload "$TAG" "$f" --clobber
           done
