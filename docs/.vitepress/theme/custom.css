@@ -272,6 +272,10 @@ html.dark {
   background: var(--vp-c-bg-soft);
   border: 1px solid var(--vp-c-divider);
   border-radius: 4px;
+  /* 长令牌（resp.choices[0].message.content 这类）没有空格不可断行，
+     网页字体没加载完时兜底字体更宽，会把容器顶穿（035 页实测 337>273）。
+     anywhere 允许在任意字符处救急断行，字体正常时不会触发。 */
+  overflow-wrap: anywhere;
 }
 
 /* 代码块内的中文注释统一走斜体灰，和代码区分开 */

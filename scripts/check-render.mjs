@@ -21,6 +21,9 @@
  * 用法：
  *   node scripts/check-render.mjs               # 全量
  *   node scripts/check-render.mjs 099 048       # 只查文件名含这些片段的页
+ *
+ * 设计取舍、负面测试方法、三次翻车记录（complete 陷阱 / 共用浏览器节流 /
+ * 探测太早）见 scripts/check-render.md——改这个脚本之前先读它。
  */
 import { createServer } from 'node:http'
 import { spawn } from 'node:child_process'

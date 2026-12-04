@@ -1,0 +1,93 @@
+# 渲染检查（check-render.mjs）的设计笔记
+
+写给以后要改这个脚本、或者想知道「为什么构建流程里多了一步真浏览器渲染」的人。
+
+## 它解决什么问题
+
+2026-12-03，099 页上线后读者在手机上看到**插图区域是空白的**。而当时：
+
+- 内容检查（check-content）：0 错 0 警
+- 内链检查（check-links）：通过
+- 代码检查（check-code）：253 块语法全对
+- `vitepress build`：成功
+- HTML 里也有 `<img src="/images/099/099-f2.webp">`，路径没写错
+
+问题出在 CSS 和懒加载的相互作用上（详见下文「翻车记录」），但重点是：**这类事故在源码里完全正常**。HTML 有图、路径对、构建绿，只有真浏览器渲染出来才知道图没画出来。
+
+## 设计立场：只看结果，不看源码
+
+空白的病因会换形态——这次是 `overflow-x` 改变了 intersection root，下次可能是别的。如果脚本去检查「某个具体 CSS 属性有没有写对」，每次病因换了它就失效。
+
+所以脚本不诊断原因，只断言**结果**，且结果只有一条：
+
+> 每一个 `<img>` 都真的画出来了（`naturalHeight > 0`），页面没有横向溢出，SVG 不被压成 0。
+
+谁改出空白图，这一步就红，红的时候不告诉你原因——原因你自己查，反正你肯定要在真浏览器里查。这是刻意的：诊断逻辑写进脚本只会变成第二套会过时的知识。
+
+## 它怎么工作（60 秒版）
+
+1. `vitepress build` 之后跑：读 `docs/.vitepress/dist` 下所有 html；
+2. 起一个本地静态服务器（端口随机挑）+ 4 个 Chrome 实例（CDP 驱动，无第三方依赖）；
+3. 每页在 1280px 和 390px 两个宽度下各渲染一次，滚到底触发懒加载；
+4. 轮询等所有图 `naturalHeight > 0`（最多 4 秒），没齐就再滚一遍重试 3 秒，还不齐就记失败；
+5. 顺带检查：页面横向溢出（`scrollWidth > innerWidth`）、SVG 尺寸 < 4px。
+
+## 负面测试：怎么证明它能抓到问题
+
+只跑全绿不算验证——要**故意弄坏一次**，看它红不红。两次上线前的自证：
+
+```bash
+# 负面测试 1：坏图（注意不能改 md 里的路径——指向不存在的文件会让 build 直接失败，
+# dist 不更新，脚本量的是旧产物，等于什么都没测。要放一个真实存在但损坏的文件）
+printf 'not a real webp' > docs/public/images/099/broken-probe.webp
+# 然后把某页的图引用指到它，yarn build，再跑：
+node scripts/check-render.mjs 099
+# 预期：报 `img 624x120  /easy-ai-study/images/099/broken-probe.webp`
+
+# 负面测试 2：横向溢出（在任意页面正文插一个超宽元素）
+# <div style="width:2400px;height:8px"></div>
+node scripts/check-render.mjs 099
+# 预期：报 `横向溢出 1456px`
+
+# 测完务必恢复原文件并重新 build
+```
+
+## 三次翻车记录（都真实发生过）
+
+### 1. 假通过：用 `img.complete` 判断「图就绪了」
+
+懒加载的图**还没发请求时 `complete` 也是 `true`**。于是「等图就绪」的循环第一圈就退出了，没加载的图全被当成「已就绪」，一个失败都不报——脚本看起来通过，实际什么都没验证。
+
+**规避**：判定只用 `naturalWidth / naturalHeight`。没加载 = 0，加载了 = 真实尺寸，这个信号不会撒谎。等待逻辑是轮询 4 秒，没齐就把整页**再滚一遍**（有些图要「再次进入视口」才肯发请求），再等 3 秒。
+
+### 2. 假失败：4 个标签页共用一个浏览器
+
+最初为省内存，4 个 worker 在同一个 Chrome 里各开一个标签页。结果并行跑报「图空白」，串行（`CONCURRENCY=1`）跑又全绿。
+
+原因：headless Chrome 里**只有一个标签页是「活动页」**，后台标签页的懒加载请求会被节流甚至不发出。量到的是浏览器的调度策略，不是页面的真实行为。
+
+**规避**：每个 worker 独占一个浏览器实例（各自 `--remote-debugging-port` + 各自 profile 目录）。每页再新开一个 target，避免上一页的滚动位置和缓存串味。
+
+### 3. 假失败：页面还没渲染完就开始量
+
+导航后马上执行探测，`scrollHeight` 还很小（文档只有骨架），一路「滚到底」其实没滚多远，后面的图根本没进过视口。同一页时而红时而绿，取决于机器快慢。
+
+**规避**：导航后先轮询 `document.readyState === 'complete' && .vp-doc img 数量 > 0`，再固定等 350ms 给水合（Vue 挂载、IntersectionObserver 安装）。宁可慢 350ms，不要飘。
+
+## 环境类的坑（简短）
+
+- **Chrome 单例**：`--user-data-dir` 固定路径时，上一个实例还活着，新进程会把参数丢给它然后退出——CDP 端口上跑的还是旧实例。profile 目录必须带 pid + 端口。
+- **端口冲突**：HTTP 和 CDP 端口都用「先 listen(0) 拿空闲端口」的方式分配。
+- **`timeout` 命令 macOS 没有**：脚本自带超时逻辑。
+- **headless 页面是「后台页」**：需要 `Emulation.setFocusEmulationEnabled({enabled:true})`，否则 `document.hidden === true`，懒加载和 IntersectionObserver 的行为都不可信。
+- **本地 `vitepress preview` 是长命进程**：改了 dist 之后它不会自动重新读文件，新图 404 先重启 preview 再怀疑别的。
+
+## 接入位置
+
+- CI（`.github/workflows/ci.yml`）：在 build 之后、上传产物之前。ubuntu-latest 自带 chrome。
+- 本地：`npm run check:render`，或 `node scripts/check-render.mjs 099 048` 只查部分页。
+- 全量 120 页 × 2 档约 6–8 分钟，所以没有并进 `npm run check`（那个只查源码，秒级）。
+
+## 维护约定
+
+改这个脚本之后，除了跑全量，**必须补一轮负面测试**（方法见上）。一个从没红过的检查，和没有这个检查，是一回事。
