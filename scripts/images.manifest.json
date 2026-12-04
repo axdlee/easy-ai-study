@@ -1939,6 +1939,34 @@
       "canvas": "16:9 horizontal, hand-drawn flat illustration",
       "text": "zh",
       "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, 16:9 horizontal. One scene. A robot grader with glasses sits at a desk facing two answer papers side by side; each paper has a small clock icon with a red cross (wrong business hours). In its left hand the robot holds up a card with five stars; beside it a reference card labeled 「标准答案要点」 and an arrow showing the star card swapped to one star. At the bottom right, the same two papers are swapped left-right and the robot points at the same paper with the same finger. Bottom banner: 「judge 是有偏好的老师」. All text in Simplified Chinese, clear and correctly written, clean composition, generous white space."
+    },
+    {
+      "id": "140-f1",
+      "title": "给失忆实习生配外部笔记本",
+      "chapter": "14",
+      "text": "zh",
+      "prompt": "16:9 horizontal, hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute simple characters, rounded shapes, generous whitespace, all text in Simplified Chinese, NO other text Scene: a cute stick-figure intern with a blank thought bubble above his head (memory wiped each morning), walking into an office; on the desk a thick notebook labeled 记忆档案 with small tabs; a big arrow from notebook to intern's head labeled 每天上班先翻笔记本; beside the notebook a computer monitor showing chat bubbles; bottom banner: 记忆不在脑子里，在笔记本上. All labels short and accurate."
+    },
+    {
+      "id": "141-f1",
+      "title": "向量检索记忆：问一句捞三张卡",
+      "chapter": "14",
+      "text": "zh",
+      "prompt": "16:9 horizontal, hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute simple characters, rounded shapes, generous whitespace, all text in Simplified Chinese, NO other text Scene: a filing cabinet labeled 记忆库 with many small cards sticking out; in front a cute stick-figure user asking a speech bubble 晚饭吃什么好？; the question turns into a small glowing vector bar; a robotic librarian arm pulls out the top 3 cards labeled 不吃辣 / 预算敏感 / 芒果过敏 and places them into a chat window where a cute robot answers with a bowl of noodles; a separate small locked box on top of the cabinet labeled 过敏·常驻 with a shield icon and a note 不走检索; bottom banner: 要命的记忆常驻，要用的记忆检索."
+    },
+    {
+      "id": "142-f1",
+      "title": "同一句话三版回答",
+      "chapter": "14",
+      "text": "zh",
+      "prompt": "16:9 horizontal, hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute simple characters, rounded shapes, generous whitespace, all text in Simplified Chinese, NO other text Scene: three service counters side by side, each with a cute robot staff and a stick-figure customer asking the same speech bubble 推荐个周末活动；counter 1 robot shrugs with a generic leaf icon and a plain tag 无画像·万金油；counter 2 robot holds a profile card labeled 画像 with icons house+child+hiking and hands over a detailed plan card labeled 太子湾野餐; counter 3 robot holds the same profile card plus a red stamp labeled 硬约束 and a plan card 植物园 with a ruler icon and self-check note 车程自查; bottom banner: 偏好是软的，约束是硬的."
+    },
+    {
+      "id": "143-f1",
+      "title": "过期记忆引错路",
+      "chapter": "14",
+      "text": "zh",
+      "prompt": "16:9 horizontal, hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute simple characters, rounded shapes, generous whitespace, all text in Simplified Chinese, NO other text Scene: a big worn-out address book with yellowed pages labeled 两年没整理; on its page an old entry 旧地址 circled in faded red with a small dust effect; a confused delivery courier stick-figure holding a parcel at the wrong door of an old house marked 旧小区; in the corner a second panel shows a bright new card labeled 新地址·当前有效 with a clock icon; a subtle cross-out line on the old entry labeled 已过期; bottom banner: 过期产生自信的错误."
     }
   ]
 }

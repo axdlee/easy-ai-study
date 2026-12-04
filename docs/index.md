@@ -19,7 +19,7 @@ pageClass: ez-home-page
     </div>
     <div class="ez-hero-badges">
       <span><b>15</b> 章</span>
-      <span><b>128</b> 页</span>
+      <span><b>131</b> 页</span>
       <span><b>450+</b> 张图解</span>
       <span><b>640+</b> 段代码</span>
     </div>
@@ -219,9 +219,9 @@ pageClass: ez-home-page
       <span class="ez-chapter-no">14</span>
       <span class="ez-chapter-icon">🧠</span>
     </span>
-    <span class="ez-chapter-name">记忆与个性化（写作中）</span>
+    <span class="ez-chapter-name">记忆与个性化</span>
     <span class="ez-chapter-desc">让 AI 记住你是谁、聊过什么、喜欢什么——检索记忆、用户画像、遗忘边界</span>
-    <span class="ez-chapter-meta">施工中 · 敬请期待</span>
+    <span class="ez-chapter-meta">4 页 · 必修</span>
   </a>
   <a class="ez-chapter" href="/97-数学深水区/970-导数与链式法则.html">
     <span class="ez-chapter-head">
