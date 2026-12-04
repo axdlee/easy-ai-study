@@ -230,7 +230,7 @@ pageClass: ez-home-page
     </span>
     <span class="ez-chapter-name">前沿新词拆解</span>
     <span class="ez-chapter-desc">Skills、A2A、工作模式、从 Prompt 到 Loop——用实验逐个拆穿新词，最后一页串起整条线</span>
-    <span class="ez-chapter-meta">4 页 · 拓展</span>
+    <span class="ez-chapter-meta">6 页 · 拓展</span>
   </a>
   <a class="ez-chapter" href="/97-数学深水区/970-导数与链式法则.html">
     <span class="ez-chapter-head">

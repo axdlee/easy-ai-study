@@ -1995,6 +1995,22 @@
       "chapter": "15",
       "text": "zh",
       "prompt": "16:9 horizontal, hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute simple characters, rounded shapes, generous whitespace, all text in Simplified Chinese, NO other text Scene: four ascending steps like stairs, each step a cute stick-figure scene with a small label plate: step1 labeled 说清楚 with a speech bubble; step2 labeled 给资料 with a folder; step3 labeled 配工位 with a small desk and fence; step4 labeled 自己转 with a figure operating a small turning gear wheel while a supervisor figure watches a checklist at the top; a subtle arrow along the steps; bottom banner: 模型没变，变的是它周围."
+    },
+    {
+      "id": "154-f1",
+      "title": "搭一个最小的Loop：五个阶段逐件点亮",
+      "chapter": "15",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, rounded edges, thick outlines. Five-step progression shown as five connected panels left to right like a comic strip, each panel a small kiosk shop getting upgrades: panel1 plain kiosk with coins slot (label 自动化·裸循环), panel2 kiosk + a small notebook on counter (label 熟客本·记忆), panel3 kiosk + a clipboard manual hanging (label 出品手册·规范), panel4 kiosk + a small inspector character with magnifier walking by (label 查账员·兼职就够), panel5 kiosk + cash drawer with a red limit line and small alarm bell (label 预算闸·消防栓). At the far right a tiny human character sits at a checkpoint desk labeled 验收点. Bottom banner: 「先裸跑，出问题再加件」. All text in Simplified Chinese, clean readable hand-drawn style, no English letters."
+    },
+    {
+      "id": "155-f1",
+      "title": "Agent深水区：三句俗语的实测报告",
+      "chapter": "15",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, rounded edges, thick outlines. Three vertical experiment report cards side by side like lab posters. Card1 titled 跑偏: a small car staying on the road but tiny extra packages slipping off the road edge, sub-caption 边界失守·不是忘主线, a small anchor flag icon mid-road labeled 锚点. Card2 titled 自评: a character holding a checklist scoring itself strictly finding red-cross flaws, sub-caption 病根是没清单·不是自己人, beside a judge character with empty hands shrugging holding a big 10分 sign. Card3 titled 稀释: a thick book with one glowing red sticky note buried in middle pages, cover clean, sub-caption 杀手是位置·不是长度. Bottom banner: 「俗语对一半，实验说了算」. All text in Simplified Chinese, clean readable hand-drawn style, no English letters."
     }
   ]
 }
