@@ -10,7 +10,8 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'book-dist', 'content')
 IMGS = os.path.join(ROOT, 'docs', 'public', 'images')
-OUT = os.path.join(ROOT, 'exports', 'easy-ai-study-v1.0.epub')
+VERSION = os.environ.get('BOOK_VERSION', 'v1.0')
+OUT = os.path.join(ROOT, 'exports', f'easy-ai-study-{VERSION}.epub')
 meta = json.load(open(os.path.join(ROOT, 'book-dist', 'meta.json')))
 
 CSS = '''body { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; line-height: 1.7; margin: 1em; }

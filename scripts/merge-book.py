@@ -8,7 +8,8 @@ from pypdf import PdfReader, PdfWriter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'book-dist', 'pdf')
-OUT = os.path.join(ROOT, 'exports', 'easy-ai-study-v1.0.pdf')
+VERSION = os.environ.get('BOOK_VERSION', 'v1.0')
+OUT = os.path.join(ROOT, 'exports', f'easy-ai-study-{VERSION}.pdf')
 meta = json.load(open(os.path.join(ROOT, 'book-dist', 'meta.json')))
 
 cover = os.path.join(SRC, '0000-cover.pdf')
