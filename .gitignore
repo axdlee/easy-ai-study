@@ -27,3 +27,7 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# 本地出书产物（PDF/EPUB 中间产物，发布走 GitHub Release）
+book-dist/
+exports/
