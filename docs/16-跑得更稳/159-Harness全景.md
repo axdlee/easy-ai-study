@@ -113,7 +113,7 @@ description: 15 章拆完新词，16 章跑稳循环——最后一页把它们�
 
 </Quiz>
 
-<Quiz n="5" q="五年五个新词（Prompt/Context/Rules/Loop/Engineering）都能映射到六层——这个映射为什么能让你不焦虑新词？">
+<Quiz n="5" q="Prompt、Context、Rules、Loop、Engineering 五个新词都能映射到六层——这个映射为什么能让你不焦虑新词？">
 
 因为映射证明了那些新词**没有发明新能力**，只是给六层里某一层的精细化起了名字：Prompt→①、Context Engineering→①②、Rules/AGENTS.md→④、Loop→⑤⑥的自动化、Agent Engineering→③。新词还会继续冒（下一个大词大概率还是六层之一），但你的判断流程不变——153 的三刀：**动哪一圈（六层里的哪层）？我经历过吗（那层的哪页讲过）？验收归谁（永远第⑥问）**。三刀过完，新词要么是老层的升级包，要么进学习清单——焦虑没有生存空间。
 
