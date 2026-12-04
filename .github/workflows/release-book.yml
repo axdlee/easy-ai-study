@@ -67,7 +67,7 @@ jobs:
         if: ${{ inputs.skip_build != 'true' }}
         run: npm run build
 
-      - name: 逐页打印 PDF（118 页）
+      - name: 逐页打印 PDF（137 页）
         if: ${{ inputs.skip_build != 'true' }}
         run: node scripts/gen-book.mjs
         env:
@@ -76,10 +76,14 @@ jobs:
       - name: 合并整本 PDF（含章节书签）
         if: ${{ inputs.skip_build != 'true' }}
         run: pip install pypdf && python scripts/merge-book.py
+        env:
+          BOOK_VERSION: ${{ inputs.tag || github.ref_name }}
 
       - name: 打包 EPUB
         if: ${{ inputs.skip_build != 'true' }}
         run: python scripts/gen-epub.py
+        env:
+          BOOK_VERSION: ${{ inputs.tag || github.ref_name }}
 
       - name: 产物清单
         run: ls -lh exports/
