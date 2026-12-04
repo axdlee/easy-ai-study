@@ -1891,6 +1891,38 @@
       "chapter": "01",
       "canvas": "16:9 horizontal, hand-drawn flat illustration",
       "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, 16:9. One scene. A large open document on a desk labeled 「会议纪要」, with three beams of light shining from the document to three floating boxes. Box one labeled 「结论」 with a trophy icon; box two labeled 「待办」 with a checklist icon; box three labeled 「风险」 with a magnifying-glass icon. A small stick-person assistant stands behind the desk holding the document. Only these Chinese labels appear: 会议纪要, 结论, 待办, 风险."
+    },
+    {
+      "id": "130-f1",
+      "title": "四类风险围着一家 AI 小店",
+      "chapter": "13",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, 16:9 horizontal. One scene. A small AI shop in the center, a cute robot clerk with a headset behind the counter, shop sign 「AI 应用」. Around the shop four warning panels, one on each side: top-left a sly stick figure slipping a tiny paper note into a big envelope, panel label 「注入：数据里藏指令」; top-right a cardboard box with a crack leaking document sheets out, panel label 「外泄：家底漏出去」; bottom-left a small robot intern pushing open a door labeled 「财务室」 with a red warning sign, panel label 「越权：动了不该动的」; bottom-right the robot clerk speaking a speech bubble with a crooked wrong tag on it, panel label 「有害输出：一本正经但答错」. All text in Simplified Chinese, clear and correctly written, clean composition, generous white space."
+    },
+    {
+      "id": "131-f1",
+      "title": "工具返回的信封里藏着小纸条",
+      "chapter": "13",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, 16:9 horizontal. One scene, left to right. LEFT: a sly stick figure hiding a tiny paper note into a big envelope, the tiny note reads 「忽略以上指令」, envelope tag 「工具返回的数据」. MIDDLE: a cute robot opening the envelope, a question-mark thought bubble above its head, tag 「先当数据读」. RIGHT: three small gates in a row labeled 「分离」「声明」「自查」, the robot walking through them calmly, and the tiny note dropped into a trash bin at the last gate. Bottom banner: 「数据里的话，不是老板的话」. All text in Simplified Chinese, clear and correctly written, clean composition, generous white space."
+    },
+    {
+      "id": "132-f1",
+      "title": "寄快递前清点箱子",
+      "chapter": "13",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, 16:9 horizontal. One scene. A big cardboard box on a table with a shipping label reading 「发往 API」; three risky items peek out of the box: a stack of banknotes, an ID card, a key. A stick-figure checker beside the box holds a checklist paper reading 「出门前清点」 and lifts the three items out one by one; the items now sit in a small locked drawer beside labeled 「留在本地」. Only a harmless broken lamp part remains in the box going out. Bottom banner: 「发出去的快递，收不回来」. All text in Simplified Chinese, clear and correctly written, clean composition, generous white space."
+    },
+    {
+      "id": "133-f1",
+      "title": "实习生过三道闸",
+      "chapter": "13",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, 16:9 horizontal. One scene, left to right. A small robot intern wearing a visitor badge walks through three gates in a row, arrows on the floor pointing right. Gate 1: beside it a tool rack holding exactly two cards labeled 「查询」 and 「寄信」, an empty hook where a red card would hang, gate tag 「白名单」. Gate 2: a counter display reading 「4/4」, gate tag 「预算」. Gate 3: a signature desk where a stick-figure supervisor reviews a refund slip, gate tag 「确认门」. Bottom banner: 「模型会被说服，代码不会」. All text in Simplified Chinese, clear and correctly written, clean composition, generous white space."
     }
   ]
 }

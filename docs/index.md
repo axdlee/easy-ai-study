@@ -18,8 +18,8 @@ pageClass: ez-home-page
       <a class="ez-btn ez-btn-ghost" href="/学习路线.html">先看学习路线</a>
     </div>
     <div class="ez-hero-badges">
-      <span><b>14</b> 章</span>
-      <span><b>121</b> 页</span>
+      <span><b>15</b> 章</span>
+      <span><b>126</b> 页</span>
       <span><b>450+</b> 张图解</span>
       <span><b>640+</b> 段代码</span>
     </div>
@@ -204,6 +204,24 @@ pageClass: ez-home-page
     <span class="ez-chapter-name">做产品</span>
     <span class="ez-chapter-desc">选场景、做 Demo、压成本、上线之后、排查、数据飞轮与完整项目</span>
     <span class="ez-chapter-meta">8 页 · 进阶</span>
+  </a>
+  <a class="ez-chapter" href="/13-安全实战/130-AI安全全景.html">
+    <span class="ez-chapter-head">
+      <span class="ez-chapter-no">13</span>
+      <span class="ez-chapter-icon">🛡️</span>
+    </span>
+    <span class="ez-chapter-name">安全实战</span>
+    <span class="ez-chapter-desc">风险地图、提示注入攻防实测、数据脱敏、权限护栏与 25 条上线清单</span>
+    <span class="ez-chapter-meta">4 页 · 必修</span>
+  </a>
+  <a class="ez-chapter" href="/14-记忆与个性化/140-给AI装上记忆.html">
+    <span class="ez-chapter-head">
+      <span class="ez-chapter-no">14</span>
+      <span class="ez-chapter-icon">🧠</span>
+    </span>
+    <span class="ez-chapter-name">记忆与个性化（写作中）</span>
+    <span class="ez-chapter-desc">让 AI 记住你是谁、聊过什么、喜欢什么——检索记忆、用户画像、遗忘边界</span>
+    <span class="ez-chapter-meta">施工中 · 敬请期待</span>
   </a>
   <a class="ez-chapter" href="/97-数学深水区/970-导数与链式法则.html">
     <span class="ez-chapter-head">
