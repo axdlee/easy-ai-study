@@ -67,7 +67,7 @@ jobs:
         if: ${{ inputs.skip_build != 'true' }}
         run: npm run build
 
-      - name: 逐页打印 PDF（137 页）
+      - name: 逐页打印 PDF
         if: ${{ inputs.skip_build != 'true' }}
         run: node scripts/gen-book.mjs
         env:
