@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // 生成整本书的中间产物（PDF/EPUB 导出的第一步）：
-//   /tmp/book/pdf/NNNN.pdf      每页一张 PDF（A4，已等懒加载图片就绪）
-//   /tmp/book/content/NNN.html  每页 .vp-doc 内部 HTML（epub 打包脚本消费）
-//   /tmp/book/meta.json         顺序 + 标题 + 章信息（python 合并/epub 脚本消费）
+//   book-dist/pdf/NNNN.pdf      每页一张 PDF（A4，已等懒加载图片就绪）
+//   book-dist/content/NNN.html  每页 .vp-doc 内部 HTML（epub 打包脚本消费）
+//   book-dist/meta.json         顺序 + 标题 + 章信息（python 合并/epub 脚本消费）
 // 用法：node scripts/gen-book.mjs [页码片段...]   例：node scripts/gen-book.mjs 099 035
 // 依赖：本机 Chrome（findChrome 同 check-render.mjs），dist 需先 yarn build
 import { createServer } from 'node:http';
@@ -21,7 +21,7 @@ if (!existsSync(join(DIST, 'index.html'))) {
 }
 
 // ---------- 1. 页面清单：按目录号 + 页号排序，天然等于侧边栏顺序 ----------
-const DIR_ORDER = ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '97', '99'];
+const DIR_ORDER = ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '97', '99'];
 const pages = [];
 for (const dir of readdirSync(join(ROOT, 'docs'), { withFileTypes: true })) {
   if (!dir.isDirectory()) continue;
