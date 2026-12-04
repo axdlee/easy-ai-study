@@ -1735,10 +1735,10 @@
     },
     {
       "id": "048-f1",
-      "title": "投票救散不救齐",
+      "title": "投票把 391 顶上来",
       "chapter": "048",
       "canvas": "16:9 手绘示意图",
-      "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. Left side: one stick figure sitting at a desk looking worried at a sheet of paper with three different numbers written on it and a question mark above his head. Right side: fifty tiny stick figures each holding a small paper, their answer arrows converging toward one glowing correct answer in the middle, while a few crooked arrows point away to random directions. Chinese labels: 一个人算五次, 五十个人各算一遍, 正确答案, 票数最多. Clean, friendly, educational."
+      "prompt": "Hand-drawn flat illustration, pastel palette, cute stick character, cream background #fdf8f0. Split into left and right halves. Left half: one stick figure at a desk, worried, holding a sheet of paper; on the paper exactly three handwritten numbers: 391, 401, 451; above him a small chalkboard reading 17 × 23 with the answer 391 circled. Right half: a crowd of about fifty tiny stick figures each holding up a small voting card; almost all cards read 391 (a few cards read 401 or 451); the 391 cards are highlighted with a soft glow and a small tally box reading 七票. Chinese labels: 一个人算五次, 五十个人各算一遍, 正确答案 391, 票数最多. Only these digits appear anywhere: 391, 401, 451, 17 × 23. Clean, friendly, educational."
     },
     {
       "id": "049-f1",
