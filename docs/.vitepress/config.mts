@@ -4,6 +4,10 @@ import { BASE } from './site'
 
 const p = (dir, n, t) => ({ text: `${n} · ${t}`, link: `/${dir}/${n}-${t}` })
 
+// 站点的绝对地址：og: 类 meta 必须是绝对 URL，爬虫才认。
+// BASE 带尾斜杠（'/easy-ai-study/'），剥掉再用，否则拼出 //og-image.png
+const SITE = ('https://axdlee.github.io' + BASE).replace(/\/$/, '')
+
 export default defineConfig({
   lang: 'zh-CN',
   title: 'Easy AI Study',
@@ -18,6 +22,26 @@ export default defineConfig({
   sitemap: {
     hostname: 'https://axdlee.github.io',
     transformItems: (items) => items.map((i) => ({ ...i, url: BASE + i.url }))
+  },
+  // 给每一页注入 og:/twitter: meta，让分享到微信/X 时有预览卡。
+  // og:image 是固定的一张站卡（docs/public/og-image.png，1200×630），
+  // 需要重画时用无头 Chrome 截 docs 里的卡片页即可，不走生图 API。
+  transformPageData: (pageData) => {
+    // 空串会绕过 ?? 兜底，必须用 ||（index 的 title 就是空串，实测踩过）
+    const ogTitle = pageData.title || 'Easy AI Study'
+    const ogDesc = pageData.description || '写给小白的 AI 学习手册：用生活类比 + 图解 + 可跑通实验，把 AI 从零讲明白'
+    const pageUrl = pageData.relativePath === 'index.md'
+      ? SITE + '/'
+      : `${SITE}/${encodeURI(pageData.relativePath.replace(/\.md$/, '.html'))}`
+    pageData.frontmatter.head ??= []
+    pageData.frontmatter.head.push(
+      ['meta', { property: 'og:title', content: ogTitle }],
+      ['meta', { property: 'og:description', content: ogDesc }],
+      ['meta', { property: 'og:image', content: `${SITE}/og-image.png` }],
+      ['meta', { property: 'og:url', content: pageUrl }],
+      ['meta', { property: 'og:type', content: 'article' }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }]
+    )
   },
   // 教程是逐章写的，尚未动笔的章节会先以链接形式出现，构建阶段不阻断
   ignoreDeadLinks: true,
