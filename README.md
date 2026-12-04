@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://github.com/axdlee/easy-ai-study/actions/workflows/ci.yml"><img src="https://github.com/axdlee/easy-ai-study/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/axdlee/easy-ai-study/actions/workflows/deploy.yml"><img src="https://github.com/axdlee/easy-ai-study/actions/workflows/deploy.yml/badge.svg" alt="Deploy Pages"></a>
-  <img src="https://img.shields.io/badge/%E5%85%A8%E4%B9%A6-118%20%E9%A1%B5%C2%B714%20%E7%AB%A0%C2%B7%E9%99%84%E5%BD%95-3E8E5A" alt="正文章节">
+  <img src="https://img.shields.io/badge/%E5%85%A8%E4%B9%A6-121%20%E9%A1%B5%C2%B714%20%E7%AB%A0%C2%B7%E9%99%84%E5%BD%95-3E8E5A" alt="正文章节">
   <img src="https://img.shields.io/badge/%E6%89%8B%E7%BB%98%E6%8F%92%E7%94%BB-255%20%E5%BC%A0-DE7A2E" alt="插画">
 </p>
 

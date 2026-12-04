@@ -1870,6 +1870,27 @@
       "canvas": "16:9 horizontal, hand-drawn flat illustration",
       "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, 16:9. Two scenes side by side. LEFT: inside one computer case, four graphics cards sitting side by side with thick short orange cables connecting them directly card-to-card, drawn as thick solid arrows, label in Chinese '机箱里：粗线直连，快 18 倍', small tag 'NVLink'. RIGHT: two separate computer cases far apart, connected by a long thin blue cable crossing a wide gap, drawn as a dashed thin line with a small clock icon above it, label in Chinese '机箱外：细线绕远，慢多了', small tag 'InfiniBand'. At the bottom a small stick figure holding a stopwatch, comparing the two, thought bubble in Chinese '同样是八张卡'. All Chinese text must be written correctly and legibly.",
       "text": "zh"
+    },
+    {
+      "id": "013-f6",
+      "title": "报错分两种：你的问题 / 别人的问题",
+      "chapter": "01",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, 16:9. One scene. A small stick person stands beside a car; behind the car a warning triangle is placed on the road; the person holds a paper ticket labeled 「401」. To the right a signpost splits into two directions: left board reads 「你的问题：改钥匙」, right board reads 「别人的问题：等一下」. Above the scene a small cloud with 「Error」 written inside. Only these Chinese labels appear: 401, 你的问题：改钥匙, 别人的问题：等一下, Error."
+    },
+    {
+      "id": "014-f5",
+      "title": "第一周练车计划表",
+      "chapter": "01",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, 16:9. One scene. A large weekly schedule board on an easel, titled 「第一周计划」. The board has seven rows, each row with a small hand-drawn icon and a short label: 「D1 一问五答」, 「D2 投喂报错」, 「D3 角色设定」, 「D4 让它提问」, 「D5 改写文风」, 「D6 拆解概念」, 「D7 复盘打卡」. A small stick person with a coach whistle stands beside the board pointing at row one; a small checkbox line at the board's bottom reads 「每天二十分钟 · 练完打卡」. Only these Chinese labels appear: 第一周计划, D1 一问五答, D2 投喂报错, D3 角色设定, D4 让它提问, D5 改写文风, D6 拆解概念, D7 复盘打卡, 每天二十分钟 · 练完打卡."
+    },
+    {
+      "id": "015-f5",
+      "title": "三连问：三个视角榨同一份材料",
+      "chapter": "01",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, 16:9. One scene. A large open document on a desk labeled 「会议纪要」, with three beams of light shining from the document to three floating boxes. Box one labeled 「结论」 with a trophy icon; box two labeled 「待办」 with a checklist icon; box three labeled 「风险」 with a magnifying-glass icon. A small stick-person assistant stands behind the desk holding the document. Only these Chinese labels appear: 会议纪要, 结论, 待办, 风险."
     }
   ]
 }

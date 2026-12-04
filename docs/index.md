@@ -19,7 +19,7 @@ pageClass: ez-home-page
     </div>
     <div class="ez-hero-badges">
       <span><b>14</b> 章</span>
-      <span><b>118</b> 页</span>
+      <span><b>121</b> 页</span>
       <span><b>450+</b> 张图解</span>
       <span><b>640+</b> 段代码</span>
     </div>
@@ -103,8 +103,8 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">💬</span>
     </span>
     <span class="ez-chapter-name">第一次对话</span>
-    <span class="ez-chapter-desc">说上第一句话、两次回答为什么不一样、它的死穴在哪</span>
-    <span class="ez-chapter-meta">3 页 · 必修</span>
+    <span class="ez-chapter-desc">说上第一句话、报错急救、一周练出手感、把材料丢给它</span>
+    <span class="ez-chapter-meta">6 页 · 必修</span>
   </a>
   <a class="ez-chapter" href="/02-看懂AI是什么/020-AI到底是什么.html">
     <span class="ez-chapter-head">
