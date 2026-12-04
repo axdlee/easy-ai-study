@@ -74,6 +74,28 @@ node scripts/check-render.mjs 099
 
 **规避**：导航后先轮询 `document.readyState === 'complete' && .vp-doc img 数量 > 0`，再固定等 350ms 给水合（Vue 挂载、IntersectionObserver 安装）。宁可慢 350ms，不要飘。
 
+### 4. 假定位：querySelector 只取第一个元素
+
+排查 035 那次挤压时，手工探针 `document.querySelector('.keypoint-text')` 量到 273/273「装得下」，而脚本报 337/273「被裁」——对着同一份产物。折腾了半天字体 swap、缓存、profile，最后发现页面有**两个** `.keypoint-text`：第一个装的是短令牌（装得下），长令牌在第二个里。手工排查要 `querySelectorAll` 看全部，别被第一个元素带偏。
+
+### 5. 假归因：把等宽字体的锅扣给网页字体
+
+035 的令牌走等宽字体栈（`ui-monospace, Menlo, …`），它的宽度跟 Inter 加不加载**毫无关系**。最初「网页字体 265px / 兜底字体 337px」的归因是错的——两个数字来自不同元素。教训：下结论前先看元素的 `getComputedStyle().fontFamily`，别假设它用的是页面主字体。
+
+## 兜底字体第二轮（--fallback-fonts）
+
+第一轮断言「装得下」有个隐藏前提：字体按网页声明的样式加载。而读者侧字体可能加载失败、被插件拦截，或系统缺字——排版会落到兜底字体上，宽度就变了。所以 `--fallback-fonts` 会跑第二轮：`Network.setBlockedURLs` 拦掉全部 `woff2/woff` 请求（已实测：拦截态下字体面大量转 error、布局落到兜底字体），只重测窄屏 390px 一档。
+
+**为什么只测 390px**：挤坏是窄屏病。1280px 下正文容器 688px，从未被 30 字符的令牌顶穿；390px 下内容只有 342px，是所有挤压事故的现场。
+
+**这一轮抓什么**：拉丁文本类挤压——正文里的英文词（Self-Consistency、naturalHeight 这类）在网页字体和兜底字体下宽度差得很远。另一类挤压源头是等宽令牌（`resp.choices[0].message.content` 这种无空格长令牌），它们走系统等宽字体栈、跟网页字体无关，两轮的「元素裁剪探测」都直接抓它——035 页那次事故的真相就是它：31 字符令牌 337px，KeyPoint 内框只有 273px，没有空格不可断行，直接顶穿。修法是给 `:not(pre) > code` 加 `overflow-wrap: anywhere`。
+
+**元素裁剪探测怎么判**：遍历 `.vp-doc` 全部元素，`scrollWidth > clientWidth` 且祖上没有滚动兜底（pre / .svg-scroll / .table-wrap / .fig-body / .anim-stage 整棵子树跳过）就报警。注意两个细节：行内元素（code/span）没有 client 盒、scrollWidth 恒为 0，报警的是祖先块；扫描前要 `document.fonts.ready`（带 1.5s 超时），否则量到的是字体换装前的宽度。**只看 document.scrollWidth 抓不到这类病**——035 那次页面整体 388px < 视口 390px，文档级检查全绿，内容确实被裁了。
+
+**成本**：第二轮跳过滚动与图片判定，每页约 1.5–2s，全量 120 页约多花 3–4 分钟。CI 固定带这个开关；本地跑子集时加 `--fallback-fonts` 即可。
+
+**负面自证**：把 custom.css 里 `.vp-doc :not(pre) > code` 的 `overflow-wrap: anywhere` 注释掉 → `yarn build` → `node scripts/check-render.mjs --fallback-fonts 035` → 应当报「内容被裁 <DIV.keypoint-text> 337/273」；恢复后同命令应当全绿。
+
 ## 环境类的坑（简短）
 
 - **Chrome 单例**：`--user-data-dir` 固定路径时，上一个实例还活着，新进程会把参数丢给它然后退出——CDP 端口上跑的还是旧实例。profile 目录必须带 pid + 端口。

@@ -104,7 +104,7 @@ npm run preview  # 本地预览构建产物（记得带 /easy-ai-study/ 路径�
 
 内容质量由 `scripts/check-content.mjs` 把关（组件格式、链接锚点、代码块溢出等 40+ 条规则），配 `check-links.mjs`（全站内链）与 `check-code.mjs`（全部 Python 代码块语法检查），CI 与本地 `npm run check` 均可运行；GitHub Actions 在每次 push 后自动构建并部署到 GitHub Pages。
 
-渲染层另有 `scripts/check-render.mjs`（`npm run check:render`）：把构建产物在真 Chrome 里按 1280/390 两档逐页渲染，断言每张插图真的画出来（`naturalHeight > 0`）、页面无横向溢出——CSS 改动导致的「源码正常、渲染空白」只有它能抓。设计取舍与踩坑记录见 [scripts/check-render.md](./scripts/check-render.md)。CI 在 build 之后自动运行。
+渲染层另有 `scripts/check-render.mjs`（`npm run check:render`）：把构建产物在真 Chrome 里按 1280/390 两档逐页渲染，断言每张插图真的画出来（`naturalHeight > 0`）、页面无横向溢出——CSS 改动导致的「源码正常、渲染空白」只有它能抓。设计取舍与踩坑记录见 [scripts/check-render.md](./scripts/check-render.md)。CI 在 build 之后自动运行，并固定带 `--fallback-fonts`（拦掉字体请求、只用兜底字体重测窄屏的第二轮）。
 
 实验代码的原则：**正文里的输出块都是真实跑出来的结果**——换环境跑出不同结果，欢迎开 Issue 附上对照数据。
 

@@ -14,6 +14,8 @@
  *   1. 每个 <img> 的 naturalHeight > 0（滚动到底触发懒加载后再判定）
  *   2. 视口没有横向溢出（scrollWidth > innerWidth）
  *   3. 每个 <svg> 有非零尺寸（被压成 0 也是渲染事故）
+ *   4. 没有元素被容器裁掉（scrollWidth > clientWidth 且祖上无滚动兜底）
+ *      ——只看 2 抓不到这类病：内容可以顶穿容器，而页面整体仍在视口内
  *
  * 依赖：本机装了 Chrome / Chromium，通过 CDP 驱动。CI 的 ubuntu-latest
  * 自带 google-chrome，本地走默认安装路径。
@@ -21,6 +23,11 @@
  * 用法：
  *   node scripts/check-render.mjs               # 全量
  *   node scripts/check-render.mjs 099 048       # 只查文件名含这些片段的页
+ *   node scripts/check-render.mjs --fallback-fonts
+ *       # 追加第二轮：拦掉全部字体请求，只用浏览器兜底字体重测窄屏 390px。
+ *       # 站点「装得下」可能只是网页字体恰好够窄——035 页那个 31 字符的
+ *       # 令牌，Inter 下 265px 塞进 273px 的 KeyPoint，兜底字体一换就顶到
+ *       # 337px 被裁掉半截。CI 固定带这个开关。
  *
  * 设计取舍、负面测试方法、三次翻车记录（complete 陷阱 / 共用浏览器节流 /
  * 探测太早）见 scripts/check-render.md——改这个脚本之前先读它。
@@ -217,8 +224,23 @@ async function connect(port) {
  *   - complete 且 naturalHeight 为 0 → 确实坏了（404、解码失败）
  *   - complete 为 false → 再等一会儿；等到超时还是 0 才算空白
  */
-const PROBE = `
+/**
+ * 页面内执行的体检。
+ *
+ * 为什么要真滚动：`loading="lazy"` 与 IntersectionObserver 都只在滚动时更新判定，
+ * 不滚动就数不出「本该加载却没加载」的图。滚动要够快（否则全量渲染要跑十几分钟），
+ * 但步长必须小于一屏，否则可能整屏跳过某个观察区。
+ *
+ * 判定分两类，避免把「还在路上」误判成「坏了」：
+ *   - complete 且 naturalHeight 为 0 → 确实坏了（404、解码失败）
+ *   - complete 为 false → 再等一会儿；等到超时还是 0 才算空白
+ *
+ * fb=true（兜底字体第二轮）：字体不影响图片，跳过滚动与图片判定，
+ * 只做布局类检查（元素裁剪 + 文档溢出），把每页的增量成本压到最低。
+ */
+const PROBE = (fb) => `
 (async () => {
+  const FB = ${fb};
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const imgs = () => [...document.querySelectorAll('img')];
   const box = (el) => {
@@ -229,62 +251,100 @@ const PROBE = `
   window.scrollTo(0, 0);
   await sleep(60);
 
-  // 单遍滚到底：步长 0.9 屏，每步 45ms，9 屏高的页面约 0.4 秒。
-  const step = Math.max(200, Math.floor(window.innerHeight * 0.9));
-  const max = document.documentElement.scrollHeight;
-  for (let y = 0; y < max; y += step) {
-    window.scrollTo(0, y);
-    await sleep(45);
-  }
-  window.scrollTo(0, max);
-
-  // 等图真的画出来。
-  // 注意不能用 img.complete 判：lazy 图「还没发请求」时 complete 也是 true，
-  // 会瞬间当成立刻全部就绪，把还在路上的图误判成空白。改成轮询 naturalWidth。
-  const deadline = Date.now() + 4000;
-  let settled = false;
-  while (Date.now() < deadline) {
-    if (imgs().every((i) => i.naturalHeight > 0)) {
-      settled = true;
-      break;
-    }
-    await sleep(100);
-  }
-  if (!settled) {
-    // 还没齐：再滚一遍，有些图要「再次进入视口」才肯发请求。
+  const broken = [];
+  if (!FB) {
+    // 单遍滚到底：步长 0.9 屏，每步 45ms，9 屏高的页面约 0.4 秒。
+    const step = Math.max(200, Math.floor(window.innerHeight * 0.9));
+    const max = document.documentElement.scrollHeight;
     for (let y = 0; y < max; y += step) {
       window.scrollTo(0, y);
-      await sleep(60);
+      await sleep(45);
     }
     window.scrollTo(0, max);
-    const retryBy = Date.now() + 3000;
-    while (Date.now() < retryBy) {
-      if (imgs().every((i) => i.naturalHeight > 0)) break;
+
+    // 等图真的画出来。
+    // 注意不能用 img.complete 判：lazy 图「还没发请求」时 complete 也是 true，
+    // 会瞬间当成立刻全部就绪，把还在路上的图误判成空白。改成轮询 naturalWidth。
+    const deadline = Date.now() + 4000;
+    let settled = false;
+    while (Date.now() < deadline) {
+      if (imgs().every((i) => i.naturalHeight > 0)) {
+        settled = true;
+        break;
+      }
       await sleep(100);
     }
-  }
-  await sleep(150);
+    if (!settled) {
+      // 还没齐：再滚一遍，有些图要「再次进入视口」才肯发请求。
+      for (let y = 0; y < max; y += step) {
+        window.scrollTo(0, y);
+        await sleep(60);
+      }
+      window.scrollTo(0, max);
+      const retryBy = Date.now() + 3000;
+      while (Date.now() < retryBy) {
+        if (imgs().every((i) => i.naturalHeight > 0)) break;
+        await sleep(100);
+      }
+    }
+    await sleep(150);
 
-  const broken = [];
-  imgs().forEach((img) => {
-    if (img.naturalHeight > 0) return;
-    broken.push({
-      kind: 'img',
-      src: img.getAttribute('src') || '(no src)',
-      box: box(img),
-      lazy: img.getAttribute('loading') || '-',
-      complete: img.complete,
-    });
-  });
-  document.querySelectorAll('svg').forEach((svg) => {
-    const r = svg.getBoundingClientRect();
-    if (r.height < 4 || r.width < 4) {
+    imgs().forEach((img) => {
+      if (img.naturalHeight > 0) return;
       broken.push({
-        kind: 'svg',
-        src: (svg.querySelector('title') || {}).textContent || '(svg)',
-        box: box(svg),
-        lazy: '-',
-        complete: true,
+        kind: 'img',
+        src: img.getAttribute('src') || '(no src)',
+        box: box(img),
+        lazy: img.getAttribute('loading') || '-',
+        complete: img.complete,
+      });
+    });
+    document.querySelectorAll('svg').forEach((svg) => {
+      const r = svg.getBoundingClientRect();
+      if (r.height < 4 || r.width < 4) {
+        broken.push({
+          kind: 'svg',
+          src: (svg.querySelector('title') || {}).textContent || '(svg)',
+          box: box(svg),
+          lazy: '-',
+          complete: true,
+        });
+      }
+    });
+  }
+
+  // 元素级裁剪：容器装不下内容、又没有滚动兜底。
+  // 先等字体 settle（网页字体带 font-display:swap，先按兜底字体排版再换；
+  // 兜底字体轮里被拦的请求以失败收场，fonts.ready 照样兑现），量到的才是定稿宽度。
+  // 注意行内元素（code/span）没有 client 盒，scrollWidth 恒为 0，
+  // 报警的是它们的祖先块——这正是我们要的：谁裁掉了内容谁挨报。
+  // 已知有滚动兜底的容器（pre、svg-scroll、table-wrap、fig-body、anim-stage）
+  // 整棵子树跳过；其余元素 scrollWidth 超出 clientWidth 就是被裁。
+  try {
+    await Promise.race([document.fonts.ready, sleep(1500)]);
+  } catch {
+    /* 字体接口不可用就按现状量 */
+  }
+  await sleep(80);
+  const hasScrollFallback = (el) =>
+    el.closest('pre') ||
+    el.closest('.svg-scroll') ||
+    el.closest('.table-wrap') ||
+    el.closest('.fig-body') ||
+    el.closest('.anim-stage') ||
+    el.closest('.roadmap');
+  const clipped = [];
+  document.querySelectorAll('.vp-doc *').forEach((el) => {
+    if (hasScrollFallback(el)) return;
+    const cw = el.clientWidth;
+    const sw = el.scrollWidth;
+    if (cw > 0 && sw > cw + 1) {
+      clipped.push({
+        tag: el.tagName,
+        cls: String(el.className || '').slice(0, 40),
+        sw,
+        cw,
+        text: (el.textContent || '').trim().slice(0, 50),
       });
     }
   });
@@ -294,6 +354,7 @@ const PROBE = `
 
   return {
     broken,
+    clipped,
     overflow: document.documentElement.scrollWidth - window.innerWidth,
     imgs: imgs().length,
     svgs: document.querySelectorAll('svg').length,
@@ -302,7 +363,7 @@ const PROBE = `
 })()
 `
 
-async function checkPage(session, file, width) {
+async function checkPage(session, file, width, fb) {
   const rel = relative(DIST, file).split('\\').join('/')
   const url = `http://127.0.0.1:${HTTP_PORT}${BASE}/${encodeURI(rel)}`
   await session.send('Emulation.setDeviceMetricsOverride', {
@@ -314,6 +375,11 @@ async function checkPage(session, file, width) {
   // headless 下页面可能是 hidden，懒加载与 IntersectionObserver 都不会触发，会假阴性。
   await session.send('Emulation.setFocusEmulationEnabled', { enabled: true })
   await session.send('Network.setCacheDisabled', { cacheDisabled: true })
+  if (fb) {
+    // 兜底字体第二轮：把字体请求全部拦掉，浏览器只能用系统兜底字体排版。
+    // 站点「装得下」可能只是网页字体恰好够窄，这一轮量的是最坏情况。
+    await session.send('Network.setBlockedURLs', { urls: ['*.woff2', '*.woff', '*fonts*'] })
+  }
   await session.send('Page.navigate', { url })
 
   // 先等页面渲染完再体检。
@@ -337,7 +403,7 @@ async function checkPage(session, file, width) {
   while (Date.now() - started < PAGE_TIMEOUT) {
     await new Promise((r) => setTimeout(r, 400))
     const probe = await session.send('Runtime.evaluate', {
-      expression: PROBE,
+      expression: PROBE(fb),
       awaitPromise: true,
       returnByValue: true,
     })
@@ -346,12 +412,14 @@ async function checkPage(session, file, width) {
       break
     }
   }
-  if (!result) return { rel, width, timeout: true, broken: [{ kind: 'timeout', src: '页面 12 秒内没有完成渲染', box: '-' }], overflow: 0 }
-  return { rel, width, ...result }
+  if (!result) return { rel, width, fb, timeout: true, broken: [{ kind: 'timeout', src: '页面 12 秒内没有完成渲染', box: '-' }], clipped: [], overflow: 0 }
+  return { rel, width, fb, ...result }
 }
 
 async function main() {
-  const filters = process.argv.slice(2)
+  const argv = process.argv.slice(2)
+  const FALLBACK = argv.includes('--fallback-fonts')
+  const filters = argv.filter((a) => !a.startsWith('--'))
   if (!existsSync(DIST)) {
     console.error(`✗ 找不到构建产物：${DIST}\n  先跑 npm run build`)
     process.exit(1)
@@ -377,9 +445,16 @@ async function main() {
   const failures = []
   const widths = [1280, 390]
   const jobs = []
-  for (const file of pages) for (const w of widths) jobs.push({ file, w })
+  for (const file of pages) for (const w of widths) jobs.push({ file, w, fb: false })
+  // 兜底字体第二轮：只跑窄屏 390px——挤坏是窄屏病，1280px 的 688px 容器
+  // 从来没被 30 字符的令牌顶穿过，多跑一档只是白花时间。
+  if (FALLBACK) for (const file of pages) jobs.push({ file, w: 390, fb: true })
 
-  console.log(`检查 ${pages.length} 个页面 × ${widths.length} 档宽度 = ${jobs.length} 次渲染…`)
+  console.log(
+    FALLBACK
+      ? `检查 ${pages.length} 个页面 × ${widths.length} 档宽度 + 兜底字体 390px 第二轮 = ${jobs.length} 次渲染…`
+      : `检查 ${pages.length} 个页面 × ${widths.length} 档宽度 = ${jobs.length} 次渲染…`,
+  )
 
   // 每个 worker 独占一个浏览器实例。
   //
@@ -418,12 +493,14 @@ async function main() {
         const page = await session.newPage()
         let res
         try {
-          res = await checkPage(page, job.file, job.w)
+          res = await checkPage(page, job.file, job.w, job.fb)
         } catch (err) {
           res = {
             rel: relative(DIST, job.file),
             width: job.w,
+            fb: job.fb,
             broken: [{ kind: 'error', src: String(err).slice(0, 120), box: '-' }],
+            clipped: [],
             overflow: 0,
           }
         } finally {
@@ -431,7 +508,7 @@ async function main() {
         }
         done++
         if (done % 40 === 0) process.stdout.write(`  ${done}/${jobs.length}\n`)
-        if (res.broken.length || res.overflow > 1) failures.push(res)
+        if (res.broken.length || res.overflow > 1 || res.clipped.length) failures.push(res)
       }
     } finally {
       session.close()
@@ -441,17 +518,25 @@ async function main() {
   await cleanup()
 
   if (!failures.length) {
-    console.log(`✓ 渲染检查通过：${pages.length} 页 × ${widths.length} 档宽度，没有空白图、没有横向溢出`)
+    console.log(
+      FALLBACK
+        ? `✓ 渲染检查通过：${pages.length} 页 × ${widths.length} 档宽度 + 兜底字体第二轮，没有空白图、没有横向溢出、没有内容被裁`
+        : `✓ 渲染检查通过：${pages.length} 页 × ${widths.length} 档宽度，没有空白图、没有横向溢出、没有内容被裁`,
+    )
     await cleanup()
     process.exit(0)
   }
 
   console.log(`\n✗ 渲染检查失败：${failures.length} 处\n`)
   for (const f of failures) {
-    console.log(`  ${f.rel}  @${f.width}px`)
+    console.log(`  ${f.rel}  @${f.width}px${f.fb ? '（兜底字体）' : ''}`)
     if (f.overflow > 1) console.log(`    · 横向溢出 ${f.overflow}px`)
     for (const b of f.broken.slice(0, 8)) console.log(`    · ${b.kind} ${b.box}  ${b.src}`)
     if (f.broken.length > 8) console.log(`    · …… 还有 ${f.broken.length - 8} 个`)
+    for (const c of f.clipped.slice(0, 8)) {
+      console.log(`    · 内容被裁 <${c.tag}${c.cls ? '.' + c.cls.replace(/\s+/g, '.') : ''}> ${c.sw}/${c.cw}  「${c.text}…」`)
+    }
+    if (f.clipped.length > 8) console.log(`    · …… 还有 ${f.clipped.length - 8} 个被裁元素`)
   }
   console.log('')
   await cleanup()
