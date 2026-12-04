@@ -1967,6 +1967,34 @@
       "chapter": "14",
       "text": "zh",
       "prompt": "16:9 horizontal, hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute simple characters, rounded shapes, generous whitespace, all text in Simplified Chinese, NO other text Scene: a big worn-out address book with yellowed pages labeled 两年没整理; on its page an old entry 旧地址 circled in faded red with a small dust effect; a confused delivery courier stick-figure holding a parcel at the wrong door of an old house marked 旧小区; in the corner a second panel shows a bright new card labeled 新地址·当前有效 with a clock icon; a subtle cross-out line on the old entry labeled 已过期; bottom banner: 过期产生自信的错误."
+    },
+    {
+      "id": "150-f1",
+      "title": "目录卡常驻，手册按需抽",
+      "chapter": "15",
+      "text": "zh",
+      "prompt": "16:9 horizontal, hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute simple characters, rounded shapes, generous whitespace, all text in Simplified Chinese, NO other text Scene: a cute stick-figure intern holding a small index card labeled 目录卡 showing 5 numbered sections; behind him a bookshelf with 5 thick binders labeled 周报规范 with tabs 项目/个人/销售/运营/研发; his other hand pulls out only one binder (tab 项目) from the shelf, glowing slightly; small speech bubble with a checkmark; bottom banner: 目录常驻，正文按需."
+    },
+    {
+      "id": "151-f1",
+      "title": "名片、任务卡、结果卡三件套",
+      "chapter": "15",
+      "text": "zh",
+      "prompt": "16:9 horizontal, hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute simple characters, rounded shapes, generous whitespace, all text in Simplified Chinese, NO other text Scene: three cute characters around a table: in the middle a coordinator robot with a clipboard labeled 协调者; left a worker robot holding up a business card labeled 能力名片 with small icons; right another worker robot; on the table a task slip labeled 任务卡 with a checkbox and a return slip labeled 结果卡; arrows coordinator-left-right showing exchange; bottom banner: 协议管交接，验收归你."
+    },
+    {
+      "id": "152-f1",
+      "title": "四种干法四格图",
+      "chapter": "15",
+      "text": "zh",
+      "prompt": "16:9 horizontal, hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute simple characters, rounded shapes, generous whitespace, all text in Simplified Chinese, NO other text Scene: a 2x2 comic grid, each panel one cute stick-figure builder team: panel1 labeled 边想边做 shows a figure walking forward while thinking with speech bubble; panel2 labeled 先画图再开工 shows a figure drawing a blueprint on an easel before touching bricks; panel3 labeled 干完自查 shows a figure inspecting a finished small wall with a magnifying glass; panel4 labeled 拆组协作 shows two small teams each building one corner; bottom banner: 审图比砸墙便宜."
+    },
+    {
+      "id": "153-f1",
+      "title": "从说到转到四级台阶",
+      "chapter": "15",
+      "text": "zh",
+      "prompt": "16:9 horizontal, hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute simple characters, rounded shapes, generous whitespace, all text in Simplified Chinese, NO other text Scene: four ascending steps like stairs, each step a cute stick-figure scene with a small label plate: step1 labeled 说清楚 with a speech bubble; step2 labeled 给资料 with a folder; step3 labeled 配工位 with a small desk and fence; step4 labeled 自己转 with a figure operating a small turning gear wheel while a supervisor figure watches a checklist at the top; a subtle arrow along the steps; bottom banner: 模型没变，变的是它周围."
     }
   ]
 }

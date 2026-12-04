@@ -19,7 +19,7 @@ pageClass: ez-home-page
     </div>
     <div class="ez-hero-badges">
       <span><b>15</b> 章</span>
-      <span><b>131</b> 页</span>
+      <span><b>135</b> 页</span>
       <span><b>450+</b> 张图解</span>
       <span><b>640+</b> 段代码</span>
     </div>
@@ -222,6 +222,15 @@ pageClass: ez-home-page
     <span class="ez-chapter-name">记忆与个性化</span>
     <span class="ez-chapter-desc">让 AI 记住你是谁、聊过什么、喜欢什么——检索记忆、用户画像、遗忘边界</span>
     <span class="ez-chapter-meta">4 页 · 必修</span>
+  </a>
+  <a class="ez-chapter" href="/15-前沿新词拆解/150-Skills给AI配一本工作手册.html">
+    <span class="ez-chapter-head">
+      <span class="ez-chapter-no">15</span>
+      <span class="ez-chapter-icon">🧭</span>
+    </span>
+    <span class="ez-chapter-name">前沿新词拆解</span>
+    <span class="ez-chapter-desc">Skills、A2A、工作模式、从 Prompt 到 Loop——用实验逐个拆穿新词，最后一页串起整条线</span>
+    <span class="ez-chapter-meta">4 页 · 拓展</span>
   </a>
   <a class="ez-chapter" href="/97-数学深水区/970-导数与链式法则.html">
     <span class="ez-chapter-head">
