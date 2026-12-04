@@ -142,18 +142,25 @@ async function startChrome(bin, port, dir) {
     'about:blank',
   ]
   const proc = spawn(bin, args, { stdio: 'ignore', detached: false })
+  // spawn 失败（比如镜像上根本没装这个二进制）只会触发 error 事件，
+  // 不监听的话错误被吞掉，30 秒超时的文案会把真实原因藏起来。
+  const spawnError = new Promise((_, reject) => {
+    proc.on('error', (err) => reject(new Error(`浏览器启动失败 ${bin}: ${err.message}`)))
+  })
   const deadline = Date.now() + 30000
-  while (Date.now() < deadline) {
-    try {
-      const r = await fetch(`http://127.0.0.1:${port}/json/version`)
-      if (r.ok) return proc
-    } catch {
-      /* 还没起来 */
+  const poll = (async () => {
+    while (Date.now() < deadline) {
+      try {
+        const r = await fetch(`http://127.0.0.1:${port}/json/version`)
+        if (r.ok) return proc
+      } catch {
+        /* 还没起来 */
+      }
+      await new Promise((r) => setTimeout(r, 300))
     }
-    await new Promise((r) => setTimeout(r, 300))
-  }
-  proc.kill()
-  throw new Error('Chrome 30 秒内没起来（CDP 端口无响应）')
+    throw new Error('浏览器 30 秒内没起来（CDP 端口无响应）')
+  })()
+  return Promise.race([poll, spawnError])
 }
 
 /**
@@ -429,6 +436,7 @@ async function main() {
     console.error('✗ 找不到 Chrome / Chromium。设 CHROME_PATH 环境变量指向可执行文件。')
     process.exit(1)
   }
+  console.log(`使用浏览器：${chrome}`)
 
   let pages = await listPages()
   if (filters.length) {
