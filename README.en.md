@@ -10,11 +10,13 @@
 <p align="center">
   <a href="https://github.com/axdlee/easy-ai-study/actions/workflows/ci.yml"><img src="https://github.com/axdlee/easy-ai-study/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/axdlee/easy-ai-study/actions/workflows/deploy.yml"><img src="https://github.com/axdlee/easy-ai-study/actions/workflows/deploy.yml/badge.svg" alt="Deploy Pages"></a>
-  <img src="https://img.shields.io/badge/Main%20chapters-112%20pages%20%C2%B7%2014%20chapters-3E8E5A" alt="Chapters">
+  <img src="https://img.shields.io/badge/Full%20book-118%20pages%C2%B714%20chapters%C2%B7appendix-3E8E5A" alt="Chapters">
   <img src="https://img.shields.io/badge/Hand--drawn%20art-255%20pieces-DE7A2E" alt="Illustrations">
 </p>
 
 <p align="center"><b>Read online: <a href="https://axdlee.github.io/easy-ai-study/">https://axdlee.github.io/easy-ai-study/</a></b></p>
+
+<p align="center"><b>Offline:</b> <a href="https://github.com/axdlee/easy-ai-study/releases/latest">📕 Full PDF (844 pages)</a> · <a href="https://github.com/axdlee/easy-ai-study/releases/latest">📱 EPUB (e-readers)</a></p>
 
 A picture-first AI primer for ordinary people. No mysticism, no formula dumps: first an analogy from everyday life, then a diagram, then code you can actually run and watch work.
 

@@ -10,11 +10,13 @@
 <p align="center">
   <a href="https://github.com/axdlee/easy-ai-study/actions/workflows/ci.yml"><img src="https://github.com/axdlee/easy-ai-study/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/axdlee/easy-ai-study/actions/workflows/deploy.yml"><img src="https://github.com/axdlee/easy-ai-study/actions/workflows/deploy.yml/badge.svg" alt="Deploy Pages"></a>
-  <img src="https://img.shields.io/badge/%E6%AD%A3%E9%A1%B5-112%20%E9%A1%B5%C2%B714%20%E7%AB%A0-3E8E5A" alt="正文章节">
+  <img src="https://img.shields.io/badge/%E5%85%A8%E4%B9%A6-118%20%E9%A1%B5%C2%B714%20%E7%AB%A0%C2%B7%E9%99%84%E5%BD%95-3E8E5A" alt="正文章节">
   <img src="https://img.shields.io/badge/%E6%89%8B%E7%BB%98%E6%8F%92%E7%94%BB-255%20%E5%BC%A0-DE7A2E" alt="插画">
 </p>
 
 <p align="center"><b>在线阅读：<a href="https://axdlee.github.io/easy-ai-study/">https://axdlee.github.io/easy-ai-study/</a></b></p>
+
+<p align="center"><b>离线版：</b><a href="https://github.com/axdlee/easy-ai-study/releases/latest">📕 PDF 全书（844 页）</a> · <a href="https://github.com/axdlee/easy-ai-study/releases/latest">📱 EPUB（手机/阅读器）</a></p>
 
 写给普通人的 AI 入门图解教程。不讲玄学，不堆公式，先给生活里的类比，再给图，最后给你能亲手跑通的代码。
 
