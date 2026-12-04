@@ -2011,6 +2011,38 @@
       "canvas": "16:9 horizontal, hand-drawn flat illustration",
       "text": "zh",
       "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, rounded edges, thick outlines. Three vertical experiment report cards side by side like lab posters. Card1 titled 跑偏: a small car staying on the road but tiny extra packages slipping off the road edge, sub-caption 边界失守·不是忘主线, a small anchor flag icon mid-road labeled 锚点. Card2 titled 自评: a character holding a checklist scoring itself strictly finding red-cross flaws, sub-caption 病根是没清单·不是自己人, beside a judge character with empty hands shrugging holding a big 10分 sign. Card3 titled 稀释: a thick book with one glowing red sticky note buried in middle pages, cover clean, sub-caption 杀手是位置·不是长度. Bottom banner: 「俗语对一半，实验说了算」. All text in Simplified Chinese, clean readable hand-drawn style, no English letters."
+    },
+    {
+      "id": "156-f1",
+      "title": "三类失败三副药：会自愈的重试、不自愈的亮红灯、超限转人工",
+      "chapter": "16",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, rounded edges, thick outlines. Three panels side by side showing a delivery courier facing three situations. Panel1 titled 瞬时失败: courier knocking on a door with nobody answering, beside him a staircase with steps labeled 0.5秒 1秒 2秒 and a curved arrow back to the door, caption 会自己好→退避重试. Panel2 titled 永久失败: courier holding a package in front of a nonexistent address on the map with a big red traffic light and a phone icon, caption 不会自己好→停下核实. Panel3 titled 超限: courier at a service counter with a red limit meter showing full and a small flag labeled 转人工, caption 烧完预算→上报. Bottom banner: 「先问会不会自己好」. All text in Simplified Chinese, clean readable hand-drawn style, no English letters."
+    },
+    {
+      "id": "157-f1",
+      "title": "状态外化与干净窗口：全历史 vs 进度本",
+      "chapter": "16",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, rounded edges, thick outlines. Split scene comparing two workers. Left half: a tired character carrying a huge stack of luggage boxes labeled 第1批 第2批 第3批 第4批 growing taller along a path, walking bow-legged, caption 全历史·越走越重. Right half: a relaxed character with empty hands walking past a filing cabinet, at each checkpoint writing a short line into a notebook, caption 外化·桌面常清; an arrow from notebook to a clean new window frame labeled 干净窗口. Bottom banner: 「记忆搬出对话，窗口保持干净」. All text in Simplified Chinese, clean readable hand-drawn style, no English letters."
+    },
+    {
+      "id": "158-f1",
+      "title": "AI slop：坏风格会传染吗",
+      "chapter": "16",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, rounded edges, thick outlines. A character copying homework at a desk: left side shows an old sloppy notebook with messy tangled lines being traced by a character, caption 照着坏的学·传染了; right side shows the same character with a clear style rule card held up, drawing neat tidy lines, caption 给尺子·拦住了. Middle a magnifier inspecting code lines. Bottom banner: 「临帖临的是风格，不是错误」. All text in Simplified Chinese, clean readable hand-drawn style, no English letters."
+    },
+    {
+      "id": "159-f1",
+      "title": "Harness 六层全景",
+      "chapter": "16",
+      "canvas": "16:9 horizontal, hand-drawn flat illustration",
+      "text": "zh",
+      "prompt": "Hand-drawn flat illustration, pastel palette, cream background #fdf8f0, cute stick-figure characters, rounded edges, thick outlines. A cute robot head in the center wearing a cozy jacket vest made of six labeled patches arranged around it like padding layers, each patch a small icon: speech bubble (提示), notebook (记忆), toolbox (工具), checklist clipboard (规范), safety gate (护栏), checklist stamp (验收). A human stick figure stands beside pointing at the jacket. Bottom banner: 「模型裸奔，Harness 是那件工装」. All text in Simplified Chinese, clean readable hand-drawn style, no English letters."
     }
   ]
 }

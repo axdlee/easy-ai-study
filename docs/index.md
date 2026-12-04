@@ -19,7 +19,7 @@ pageClass: ez-home-page
     </div>
     <div class="ez-hero-badges">
       <span><b>15</b> 章</span>
-      <span><b>135</b> 页</span>
+      <span><b>141</b> 页</span>
       <span><b>450+</b> 张图解</span>
       <span><b>640+</b> 段代码</span>
     </div>
@@ -203,7 +203,7 @@ pageClass: ez-home-page
     </span>
     <span class="ez-chapter-name">做产品</span>
     <span class="ez-chapter-desc">选场景、做 Demo、压成本、上线之后、排查、数据飞轮与完整项目</span>
-    <span class="ez-chapter-meta">8 页 · 进阶</span>
+    <span class="ez-chapter-meta">10 页 · 进阶</span>
   </a>
   <a class="ez-chapter" href="/13-安全实战/130-AI安全全景.html">
     <span class="ez-chapter-head">
@@ -231,6 +231,15 @@ pageClass: ez-home-page
     <span class="ez-chapter-name">前沿新词拆解</span>
     <span class="ez-chapter-desc">Skills、A2A、工作模式、从 Prompt 到 Loop——用实验逐个拆穿新词，最后一页串起整条线</span>
     <span class="ez-chapter-meta">6 页 · 拓展</span>
+  </a>
+  <a class="ez-chapter" href="/16-跑得更稳/156-Agent失败了怎么办.html">
+    <span class="ez-chapter-head">
+      <span class="ez-chapter-no">16</span>
+      <span class="ez-chapter-icon">🧰</span>
+    </span>
+    <span class="ez-chapter-name">跑得更稳</span>
+    <span class="ez-chapter-desc">失败分类、状态外化、AI slop、Harness 全景——把循环装进真实世界，穿好六层工装</span>
+    <span class="ez-chapter-meta">4 页 · 拓展</span>
   </a>
   <a class="ez-chapter" href="/97-数学深水区/970-导数与链式法则.html">
     <span class="ez-chapter-head">

@@ -16,7 +16,7 @@
 
 <p align="center"><b>Read online: <a href="https://axdlee.github.io/easy-ai-study/">https://axdlee.github.io/easy-ai-study/</a></b></p>
 
-<p align="center"><b>Offline:</b> <a href="https://github.com/axdlee/easy-ai-study/releases/latest">📕 Full PDF (844 pages)</a> · <a href="https://github.com/axdlee/easy-ai-study/releases/latest">📱 EPUB (e-readers)</a></p>
+<p align="center"><b>Offline:</b> <a href="https://github.com/axdlee/easy-ai-study/releases/latest">📕 Full PDF</a> · <a href="https://github.com/axdlee/easy-ai-study/releases/latest">📱 EPUB (e-readers)</a></p>
 
 A picture-first AI primer for ordinary people. No mysticism, no formula dumps: first an analogy from everyday life, then a diagram, then code you can actually run and watch work.
 

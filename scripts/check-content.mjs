@@ -451,6 +451,34 @@ for (const file of files) {
     }
   }
 
+  // ---------- 6：章卡「N 页」与目录实扫对比 ----------
+  // 章卡数字靠手维护，128/129 上线后 12 章卡还写着 8 页——漂了没人知道。
+  // 规则：章卡块内最近的 href 前缀定章，拿实扫页数对卡片上的「N 页」。
+  if (rel === 'docs/index.md') {
+    const dirByPrefix = {}
+    for (const e of fs.readdirSync(DOCS, { withFileTypes: true })) {
+      const pm = e.name.match(/^(\d{2})-/)
+      if (e.isDirectory() && pm) dirByPrefix[pm[1]] = e.name
+    }
+    let curDir = null
+    for (let i = 0; i < lines.length; i++) {
+      const href = lines[i].match(/href="\/(\d{2})-[^/"]*\//)
+      if (href) curDir = href[1]
+      const meta = lines[i].match(/ez-chapter-meta">(\d+)\s*页/)
+      if (!meta || !curDir || !dirByPrefix[curDir]) continue
+      const real = fs
+        .readdirSync(path.join(DOCS, dirByPrefix[curDir]))
+        .filter((f) => /^\d{3}-/.test(f)).length
+      if (real !== Number(meta[1])) {
+        problems.push({
+          level: 'error',
+          line: i + 1,
+          msg: `章卡写「${meta[1]} 页」，但 ${dirByPrefix[curDir]}/ 实扫 ${real} 页——卡片数字漂了`,
+        })
+      }
+    }
+  }
+
   if (problems.length) {
     console.log(`\n${rel}`);
     for (const p of problems.sort((a, b) => a.line - b.line)) {

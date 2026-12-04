@@ -21,7 +21,7 @@ if (!existsSync(join(DIST, 'index.html'))) {
 }
 
 // ---------- 1. 页面清单：按目录号 + 页号排序，天然等于侧边栏顺序 ----------
-const DIR_ORDER = ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '97', '99'];
+const DIR_ORDER = ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '97', '99'];
 const pages = [];
 for (const dir of readdirSync(join(ROOT, 'docs'), { withFileTypes: true })) {
   if (!dir.isDirectory()) continue;
@@ -217,6 +217,20 @@ async function printHtml(html, outPath) {
 const meta = { base: BASE, generatedAt: new Date().toISOString(), pages: [] };
 
 // 封面 + 目录
+// 统计数字实扫，不再手写（450+/640+ 手写会漂）：
+//   图解 = docs/public/images 递归文件数；实验代码 = 正文 ```python 围栏块数
+function walkAll(dir, out = []) {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) walkAll(p, out); else out.push(p);
+  }
+  return out;
+}
+const imgCount = walkAll(join(ROOT, 'docs/public/images')).length;
+let expCount = 0;
+for (const f of walkAll(join(ROOT, 'docs')).filter((f) => f.endsWith('.md')))
+  expCount += (readFileSync(f, 'utf8').match(/^```python/gm) || []).length;
+
 const chSummary = {};
 for (const p of pages) {
   const k = p.dir;
@@ -224,10 +238,11 @@ for (const p of pages) {
   chSummary[k]++;
 }
 await printHtml(`<div class="cover">
+  <img src="/og-image.png" style="width:62%;max-width:132mm;border-radius:14px;margin-bottom:24px" alt="Easy AI Study 站卡">
   <h1>把 AI 讲明白</h1>
   <div class="sub">Easy AI Study · 给普通人的 AI 入门图解教程</div>
   <div class="sub">类比 → 图解 → 能跑通的代码</div>
-  <div class="stats">${pages.length} 页正文 · ${DIR_ORDER.length} 个目录分区 · 450+ 图解 · 640+ 段真实实验<br>
+  <div class="stats">${pages.length} 页正文 · ${imgCount} 张图解 · ${expCount} 段真实实验代码<br>
   https://axdlee.github.io/easy-ai-study/<br>CC BY-NC-SA 4.0（文字与图解） / MIT（代码） · 生成于 ${new Date().toISOString().slice(0, 10)}</div>
 </div>`, join(OUT, 'pdf', '0000-cover.pdf'));
 console.log('封面 ✓');

@@ -16,7 +16,7 @@
 
 <p align="center"><b>在线阅读：<a href="https://axdlee.github.io/easy-ai-study/">https://axdlee.github.io/easy-ai-study/</a></b></p>
 
-<p align="center"><b>离线版：</b><a href="https://github.com/axdlee/easy-ai-study/releases/latest">📕 PDF 全书（844 页）</a> · <a href="https://github.com/axdlee/easy-ai-study/releases/latest">📱 EPUB（手机/阅读器）</a></p>
+<p align="center"><b>离线版：</b><a href="https://github.com/axdlee/easy-ai-study/releases/latest">📕 PDF 全书</a> · <a href="https://github.com/axdlee/easy-ai-study/releases/latest">📱 EPUB（手机/阅读器）</a></p>
 
 写给普通人的 AI 入门图解教程。不讲玄学，不堆公式，先给生活里的类比，再给图，最后给你能亲手跑通的代码。
 
