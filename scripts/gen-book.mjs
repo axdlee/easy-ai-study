@@ -116,7 +116,18 @@ async function newPage() {
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   await send('Page.enable', {}, sessionId);
   await send('Emulation.setFocusEmulationEnabled', { enabled: true }, sessionId);
-  return sessionId;
+  return { sessionId, targetId };
+}
+
+// 每页硬性墙钟兜底：CDP 卡死（导航/求值永不返回）就放弃该页，继续下一页
+function withTimeout(promise, ms, label) {
+  return Promise.race([
+    promise,
+    new Promise((_, rej) => setTimeout(() => rej(new Error(`硬超时(${ms}ms): ${label}`)), ms)),
+  ]);
+}
+async function closePage(targetId) {
+  try { await send('Target.closeTarget', { targetId }); } catch {}
 }
 
 const WAIT_READY = `new Promise(res => {
@@ -185,7 +196,7 @@ const PRINT_CSS = `
 `;
 
 async function printHtml(html, outPath) {
-  const sid = await newPage();
+  const { sessionId: sid, targetId } = await newPage();
   try {
     const htmlStr = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>${PRINT_CSS}</style></head><body>${html}</body></html>`;
     const tmpHtml = join(OUT, 'pdf', `${outPath.split('/').pop()}.html`);
@@ -200,7 +211,7 @@ async function printHtml(html, outPath) {
       preferCSSPageSize: false,
     }, sid);
     writeFileSync(outPath, Buffer.from(data, 'base64'));
-  } finally { /* 目标页留着，最后统一关浏览器 */ }
+  } finally { await closePage(targetId); }
 }
 
 const meta = { base: BASE, generatedAt: new Date().toISOString(), pages: [] };
@@ -233,21 +244,23 @@ let i = 0;
 for (const p of list) {
   i++;
   const seq = String(i).padStart(4, '0');
-  const sid = await newPage();
+  const { sessionId: sid, targetId } = await newPage();
   try {
-    await send('Page.navigate', { url: `http://127.0.0.1:${httpPort}${p.url}` }, sid);
-    await send('Runtime.evaluate', { expression: WAIT_READY, awaitPromise: true }, sid).catch(() => {});
-    await send('Runtime.evaluate', { expression: SCROLL_AND_WAIT_IMGS, awaitPromise: true }, sid).catch(() => {});
-    const r = await send('Runtime.evaluate', { expression: EXTRACT, returnByValue: true }, sid);
-    const data = JSON.parse(r.result.value);
-    if (data.error) { console.error(`✗ ${p.file}: ${data.error}`); process.exitCode = 1; continue; }
-    writeFileSync(join(OUT, 'content', `${p.file.replace(/\.md$/, '')}.html`), data.html);
-    await printHtml(`<div class="page">${data.html}</div>`, join(OUT, 'pdf', `${seq}.pdf`));
-    meta.pages.push({ seq, dir: p.dir, file: p.file, title: data.title, url: p.url });
-    console.log(`[${i}/${list.length}] ${p.file} 「${data.title.slice(0, 24)}」 ✓`);
+    await withTimeout((async () => {
+      await send('Page.navigate', { url: `http://127.0.0.1:${httpPort}${p.url}` }, sid);
+      await send('Runtime.evaluate', { expression: WAIT_READY, awaitPromise: true }, sid).catch(() => {});
+      await send('Runtime.evaluate', { expression: SCROLL_AND_WAIT_IMGS, awaitPromise: true }, sid).catch(() => {});
+      const r = await send('Runtime.evaluate', { expression: EXTRACT, returnByValue: true }, sid);
+      const data = JSON.parse(r.result.value);
+      if (data.error) throw new Error(data.error);
+      writeFileSync(join(OUT, 'content', `${p.file.replace(/\.md$/, '')}.html`), data.html);
+      await printHtml(`<div class="page">${data.html}</div>`, join(OUT, 'pdf', `${seq}.pdf`));
+      meta.pages.push({ seq, dir: p.dir, file: p.file, title: data.title, url: p.url });
+      console.log(`[${i}/${list.length}] ${p.file} 「${data.title.slice(0, 24)}」 ✓`);
+    })(), 90000, p.file);
   } catch (e) {
     console.error(`✗ ${p.file}: ${String(e).slice(0, 160)}`); process.exitCode = 1;
-  } finally { /* 继续下一页 */ }
+  } finally { await closePage(targetId); }
 }
 writeFileSync(join(OUT, 'meta.json'), JSON.stringify(meta, null, 2));
 console.log(`\n完成：${meta.pages.length}/${list.length} 页 → ${OUT}/pdf 与 ${OUT}/content`);
