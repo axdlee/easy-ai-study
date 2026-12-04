@@ -97,6 +97,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ inputs.tag || github.ref_name }}
         run: |
+          # tag 直推时 release 还不存在，先自动创建（带自动生成的说明）
+          gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1 || \
+            gh release create "$TAG" --repo "${{ github.repository }}" --generate-notes
           RELEASE_ID=$(gh api "repos/${{ github.repository }}/releases/tags/$TAG" --jq '.id')
           echo "release id: $RELEASE_ID"
           for f in $(ls exports/easy-ai-study-*); do
