@@ -25,8 +25,10 @@ v1.2.1 的内容审查（四个独立子代理 + 逐页实测复验）发现两�
 - 157 meta 同 156。
 - 158 meta 改为「（检测器脚本在本页，可直接跑）」——这页确实附了可跑的 AST 检测器。
 
-**第三档：`scripts/experiments/` 目录不建。**
+**第三档：`scripts/experiments/` 不作为随书可复现代码建。**
 曾考虑把 16 个实验脚本补进仓库做「随书仓库」。放弃原因见 Alternatives considered。
+
+> **2026-12-05 后续**：用户明确「只是留档而不是承诺可复现」，于是建了 `scripts/experiments/`，但**定位是审查留档而非随书代码**——见 [2026-12-05-experiments-archive-not-reproducible.md](2026-12-05-experiments-archive-not-reproducible.md)。本篇的第一档、第二档仍然有效；本篇第三档反对的是「入库 + 承诺可复现」这个组合，那两条理由在留档定位下不适用。
 
 ## Alternatives considered
 
