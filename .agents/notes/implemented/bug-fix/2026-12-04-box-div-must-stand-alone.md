@@ -1,4 +1,6 @@
-# box 组件的 </div> 必须独立成行
+# Agent Note: box 组件的 </div> 必须独立成行
+
+状态：已实现
 
 ## Problem
 v1.2.0 新增 156 页时构建失败：`vite:vue Element is missing end tag (135:1)`。定位过程绕了很久（逐组件数开闭、栈式扫描编译产物），最终用 `createMarkdownRenderer` 编译单页 + 栈式配对抓到：某 box 盒的正文行把 `</div>` 写在了行尾（`……说人话。</div>`），且该行与 div 开标签之间隔了空行。
@@ -16,7 +18,8 @@ v1.2.0 新增 156 页时构建失败：`vite:vue Element is missing end tag (135
 </div>
 ```
 
-## Alternatives
+## Alternatives considered
+
 被放弃的方案：给 check-code/check-content 加「正文行尾 </div>」扫描器（2026-12-04 排查时 grep 过一遍，仅 121 页两处历史存量，且那两处因无空行间隔一直构建正常，属启发式误报）——全书 143 页只有一例真实触发，为它加常驻校验器收益低于误报维护成本；先靠本笔记 + 生成模板约束，若未来再犯再升级为校验器。
 
 ## Consequences

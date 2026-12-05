@@ -229,7 +229,7 @@ pageClass: ez-home-page
       <span class="ez-chapter-icon">🧭</span>
     </span>
     <span class="ez-chapter-name">前沿新词拆解</span>
-    <span class="ez-chapter-desc">Skills、A2A、工作模式、从 Prompt 到 Loop——用实验逐个拆穿新词，最后一页串起整条线</span>
+    <span class="ez-chapter-desc">Skills、A2A、工作模式、从 Prompt 到 Loop——用实验逐个拆穿新词，本章最后一页串起整条线</span>
     <span class="ez-chapter-meta">6 页 · 拓展</span>
   </a>
   <a class="ez-chapter" href="/16-跑得更稳/156-Agent失败了怎么办.html">

@@ -65,7 +65,11 @@ Skills 是 2025 年 Agent 生态流行起来的工程约定：把一套作业方
 写一份项目周报。手册《周报规范 v3》共 5 类模板（项目/个人/销售/运营/研发），本任务只涉及第 1 类。三种喂法真实调用（`gpt-5.6-sol`）：
 
 ```python
+import os
+
 from openai import OpenAI
+
+KEY = os.environ["OPENAI_API_KEY"]      # 先 export OPENAI_API_KEY=sk-... （010 页讲过 .env 的读法）
 C = OpenAI(api_key=KEY, base_url="https://yeeaihub.com/v1")
 
 HANDBOOK = """【周报规范 v3】共 5 类：

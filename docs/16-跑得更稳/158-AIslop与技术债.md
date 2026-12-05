@@ -9,7 +9,7 @@ description: 「AI 写的代码有股 AI 味」是玄学吐槽还是真实风险
 <span>⏱ 约 35 分钟</span>
 <span>🧭 拓展 · Agent 工程实践</span>
 <span>前置：[156 · Agent 失败了怎么办](/16-跑得更稳/156-Agent失败了怎么办) · [014 · 第一周练什么](/01-第一次对话/014-第一周练什么)</span>
-<span>🔧 真实实验 · 10 个新模块 × 两种喂法</span>
+<span>🔧 真实实验 · 10 个新模块 × 两种喂法（检测器脚本在本页，可直接跑）</span>
 </div>
 
 <div class="box box-check">
@@ -62,7 +62,17 @@ def load_config(path):
         pass
 ```
 
-配置文件不存在、格式写错、权限不对——**全部静默吞掉，返回空配置**。下游拿到一堆默认值继续跑，表面没事，问题潜伏到某天用户来问「为什么我的配置不生效」。这不是「AI 味」的审美问题，是一颗真实的哑弹。
+配置文件不存在、格式写错、权限不对——**全部静默吞掉，函数悄悄返回 `None`**（不是「空配置」，是「什么都没拿到」）。下游可能拿默认值继续跑、可能在另一处报出更难定位的错，表面没事，问题潜伏到某天用户来问「为什么我的配置不生效」。这不是「AI 味」的审美问题，是一颗真实的哑弹。
+
+顺带说清一个容易搞混的细节：这段代码**没有**返回「空配置」（`ConfigParser()` 那个对象），它连 `config` 变量都没走到 return 就被 `pass` 吞掉了。真跑一下：
+
+```python
+>>> load_config("不存在的文件.ini")
+>>> print(repr(load_config("不存在的文件.ini")))
+None
+```
+
+所以「静默」的意思是：**调用方拿到 `None` 却不知道发生了什么**，错误信息在 `except: pass` 那一行就彻底丢了。
 
 两条诚实的备注：
 
@@ -87,12 +97,52 @@ A、B 两组的输入差异只有那张约 200 字的红线。10 次生成多花
 红线管生成，检测器管验收——AI 偶尔仍会漏网（16 章的老课：模型会被说服，代码不会）。三步：
 
 1. **立红线**：把下面四条写进你的规则文件：禁裸 `except:`；禁 `except: pass` 吞异常（要吞就写明理由和日志）；调试用 `logging` 不用 `print`；**不确定的 API 先查文档再用**（防幻觉函数名）。
-2. **装检测器**：一次性的 grep 就能抓前两类：
-   ```bash
-   grep -rn --include="*.py" -E "except\s*:" src/          # 裸 except
-   grep -rn --include="*.py" -P "except[^\n]*:\s*\n\s*(pass|continue)" src/  # 吞异常
+2. **装检测器**：这里有个坑——**`grep` 抓不全跨行的坏模式**，而且 `grep -P` 在 macOS 自带的 grep 上根本跑不了（会报 `invalid option -- P`）。用能读懂 Python 语法的检测器才稳：
+
+   ```python
+   # 158_slop_check.py —— 吞异常检测器（纯标准库，无需安装）
+   import ast, sys
+
+   def find_slop(src: str):
+       """返回 (裸 except 的行号列表, 吞异常的 [(行号, 被吞的异常名)] 列表)。"""
+       tree = ast.parse(src)
+       bare, swallowed = [], []
+       for node in ast.walk(tree):
+           if not isinstance(node, ast.ExceptHandler):
+               continue
+           if node.type is None:                      # except:  ← 裸的
+               bare.append(node.lineno)
+           body = [n for n in node.body
+                   if not (isinstance(n, ast.Expr)
+                           and isinstance(n.value, ast.Constant))]
+           if body and all(isinstance(n, (ast.Pass, ast.Continue)) for n in body):
+               name = ast.unparse(node.type) if node.type else "所有异常"
+               swallowed.append((node.lineno, name))
+       return bare, swallowed
+
+   if __name__ == "__main__":
+       bad = 0
+       for path in sys.argv[1:]:
+           bare, sw = find_slop(open(path, encoding="utf-8").read())
+           for ln in bare:
+               print(f"{path}:{ln}: 裸 except（抓所有异常）"); bad += 1
+           for ln, name in sw:
+               print(f"{path}:{ln}: 吞掉了 {name}，只写 pass/continue"); bad += 1
+       print(f"\n共 {bad} 处坏模式" if bad else "\n干净 ✓")
+       sys.exit(1 if bad else 0)
    ```
-3. **接进循环**：把这两条 grep 挂到 [154](/15-前沿新词拆解/154-搭一个最小的Loop) 循环的验收点——每次 AI 产出代码后自动跑一遍，命中就打回重写（阶段 D 查账员的又一处兼职）。
+
+   三个样本过一遍，验证它既抓得住、也不误伤：
+
+   ```text
+   A 裸 except + 吞      : 命中  裸except=[5]  吞异常=[(5, '所有异常')]
+   B 只吞 FileNotFoundError: 命中  裸except=[]   吞异常=[(5, 'FileNotFoundError')]
+   C 规范处理（带日志）    : 干净  裸except=[]   吞异常=[]
+   ```
+
+   B 那一行说明它的精度：`except FileNotFoundError: pass` 也是吞（错误信息丢了），但它没被算成「裸 except」。**想少写点代码**，也可以直接用现成的检查器——`pip install ruff` 后跑 `ruff check --select E722,S110 .`，E722 是裸 except、S110 是 try-except-pass。两种都行，先用哪个取决于你项目里已经装了什么。
+
+3. **接进循环**：把检测器挂到 [154](/15-前沿新词拆解/154-搭一个最小的Loop) 循环的验收点——每次 AI 产出代码后自动跑一遍，命中就打回重写（阶段 D 查账员的又一处兼职）。
 
 ## ⚠️ 常见误区
 
@@ -136,13 +186,13 @@ A、B 两组的输入差异只有那张约 200 字的红线。10 次生成多花
 
 <Quiz n="5" q="为什么说「slop 是复利负债」？它在 agent 循环里和人工写代码有什么不同？">
 
-复利来自**样本效应**：库里每多一处坏模式，AI 下次模仿它的概率就多一分，产出的坏代码又成为新的坏样本——坏风格自我加速。人工写代码时，作者至少知道 `except: pass` 是偷懒；agent 循环里产消一体（AI 写、AI 改、AI 参考），**没有人在意图层兜底**，坏样本的传播速度远快于人工时代。所以 agent 时代的代码库要多一条纪律：入库前过一遍 slop 检测器（本页的 grep + 154 的查账员），别让第一次侥幸变成第一百次的惯例。
+复利来自**样本效应**：库里每多一处坏模式，AI 下次模仿它的概率就多一分，产出的坏代码又成为新的坏样本——坏风格自我加速。人工写代码时，作者至少知道 `except: pass` 是偷懒；agent 循环里产消一体（AI 写、AI 改、AI 参考），**没有人在意图层兜底**，坏样本的传播速度远快于人工时代。所以 agent 时代的代码库要多一条纪律：入库前过一遍 slop 检测器（本页的 AST 脚本或 ruff + 154 的查账员），别让第一次侥幸变成第一百次的惯例。
 
 </Quiz>
 
 <KeyPoint title="本页带走 · 坏风格会传染，红线便宜得惊人">
 
-真实实验：坏示例库（5/8 带吞异常）→ 照风格写的新模块 **3/10 染病**；加 200 字红线 → **0/10**。三句带走：**slop 不是审美是哑弹**（`except: pass` 当场复现配置静默坑）；**你的代码库就是 AI 的隐式规范**（先清库、再立红线，顺序别反）；**规则管生成、检测管验收**（红线 + grep 检测器双保险，接进 154 的循环）。
+真实实验：坏示例库（5/8 带吞异常）→ 照风格写的新模块 **3/10 染病**；加 200 字红线 → **0/10**。三句带走：**slop 不是审美是哑弹**（`except: pass` 当场复现配置静默坑，悄悄返回 `None`）；**你的代码库就是 AI 的隐式规范**（先清库、再立红线，顺序别反）；**规则管生成、检测管验收**（红线 + AST 检测器双保险，接进 154 的循环——注意 `grep -P` 在 macOS 跑不通、也抓不全跨行模式）。
 
 </KeyPoint>
 
