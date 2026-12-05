@@ -70,7 +70,8 @@ import os
 from openai import OpenAI
 
 KEY = os.environ["OPENAI_API_KEY"]      # 先 export OPENAI_API_KEY=sk-... （010 页讲过 .env 的读法）
-C = OpenAI(api_key=KEY, base_url="https://yeeaihub.com/v1")
+C = OpenAI(api_key=KEY, base_url=os.getenv("OPENAI_BASE_URL"))   # 换厂商只改环境变量
+MODEL = os.getenv("BOOK_MODEL", "gpt-4o-mini")   # 本页输出与 token 账是用 gpt-5.6-sol 跑的
 
 HANDBOOK = """【周报规范 v3】共 5 类：
 1. 项目周报：进展(3条带数字)/风险与对策/下周计划/需要的支持；
@@ -82,22 +83,22 @@ HANDBOOK = """【周报规范 v3】共 5 类：
 TASK = "帮我写本周项目周报：……（原始素材）\n请按规范写这份周报。"
 
 # A 裸问：不带任何手册
-a = C.chat.completions.create(model="gpt-5.6-sol",
+a = C.chat.completions.create(model=MODEL,
     messages=[{"role": "user", "content": TASK}]).choices[0].message.content
 
 # B 全塞：手册常驻 system
-b = C.chat.completions.create(model="gpt-5.6-sol",
+b = C.chat.completions.create(model=MODEL,
     messages=[{"role": "system", "content": "严格按以下规范执行。\n" + HANDBOOK},
               {"role": "user", "content": TASK}]).choices[0].message.content
 
 # C Skills：目录常驻 → 模型选节 → 只加载那一节
-r1 = C.chat.completions.create(model="gpt-5.6-sol",
+r1 = C.chat.completions.create(model=MODEL,
     messages=[{"role": "system", "content": "本地有《周报规范 v3》共 5 类：1项目/2个人/3销售/4运营/5研发。"
                                              "判断本任务需要哪节，只输出节名。"},
               {"role": "user", "content": TASK}]).choices[0].message.content
 # r1 = "项目周报"  ← 模型自己选对了节
 sec1 = HANDBOOK.split("2. 个人周报")[0]   # 模拟只取第 1 节
-r2 = C.chat.completions.create(model="gpt-5.6-sol",
+r2 = C.chat.completions.create(model=MODEL,
     messages=[{"role": "system", "content": f"严格按规范执行。\n{sec1}"},
               {"role": "user", "content": TASK}]).choices[0].message.content
 ```
