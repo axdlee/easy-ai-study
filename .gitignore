@@ -22,6 +22,10 @@ Thumbs.db
 *.tmp.png
 *.small.png
 
+# 本地临时目录（审查探针、下载校验件、release 说明草稿）
+# 有价值的实验脚本已归档在 scripts/experiments/，不进这里
+/tmp/
+
 # Python
 __pycache__/
 *.pyc
