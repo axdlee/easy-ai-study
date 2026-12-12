@@ -18,7 +18,7 @@ pageClass: ez-home-page
       <a class="ez-btn ez-btn-ghost" href="/学习路线.html">先看学习路线</a>
     </div>
     <div class="ez-hero-badges">
-      <span><b>15</b> 章</span>
+      <span><b>17</b> 章</span>
       <span><b>141</b> 页</span>
       <span><b>450+</b> 张图解</span>
       <span><b>640+</b> 段代码</span>
@@ -80,9 +80,9 @@ pageClass: ez-home-page
 
 <div class="ez-section ez-section--tight">
   <p class="ez-section-label">CONTENTS</p>
-  <h2 class="ez-section-title">十三章主线，外加一间数学深水区</h2>
+  <h2 class="ez-section-title">十七章主线与拓展，外加一间数学深水区</h2>
   <p class="ez-section-desc">
-    前四章先用起来，五到七章让它更能干，八九章回头看原理，第十章玩多模态，最后两章工程化并做成产品；
+    00–04 章先用起来，05–07 章让它更能干，08–09 章回头看原理，10–12 章覆盖多模态、工程化与做产品，13–16 章补齐安全、记忆、前沿拆解与稳健运行；
     想再往数学深处走，去 97 章扩展包。跳着读也行，但别跳过 01。
   </p>
 </div>
@@ -205,7 +205,7 @@ pageClass: ez-home-page
     <span class="ez-chapter-desc">选场景、做 Demo、压成本、上线之后、排查、数据飞轮与完整项目</span>
     <span class="ez-chapter-meta">10 页 · 进阶</span>
   </a>
-  <a class="ez-chapter" href="/13-安全实战/130-AI安全全景.html">
+  <a class="ez-chapter" href="/13-安全实战/130-AI安全全景该防什么不该怕什么.html">
     <span class="ez-chapter-head">
       <span class="ez-chapter-no">13</span>
       <span class="ez-chapter-icon">🛡️</span>

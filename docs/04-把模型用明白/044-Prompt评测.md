@@ -26,17 +26,15 @@ description: 你刚改了一句 prompt，手上那条工单答得更好了。可
 
 ## 🧠 生活类比
 
+<Analogy scene="盲测同一批菜" limit="试吃员会疲劳、口味会变，人评有噪声；模型跑同一道题也可能因为采样波动或服务端批处理抖动而差一两分。所以小考卷上一次多一分，不代表新版本一定更好，要做复现核对。">
+
 你换了新配方，怎么知道菜更好吃了？
 
 「我觉得更好吃」不算数。要**同一批菜、同一批人、同一张评分表**，让老配方和新配方的分数能放在一起比。
 
-**Prompt 评测就是这套流程**：固定一批题目，固定一份判分标准，改动前后各跑一遍。
+每次改完配方都把同一批试吃样本原样再尝一遍，照同一张表打分，分数才能放在一起比。
 
-最麻烦的是「判分标准」这一环。人可以尝一口说「咸了点」，程序不行——它得有个能算出来的分数。
-
-<Analogy scene="盲测同一批菜" limit="试吃员会疲劳、口味会变，人评是有噪声的；模型跑同一道题也可能因为采样而抖动。所以一次评测的分数只能当趋势看，差一分不代表新配方真的更好。">
-
-改一句 prompt 就重跑全套，成本很低；也正因为低，才更要把题目固定下来，不然每次都在比不同的东西。
+最花心思的是定「评分表」：人尝一口可以说「咸了点」，要想客观对比，必须先定出能逐项勾对的打分项。因为每轮复测成本不高，更要把试吃清单固定下来，不然每次都在比不同的菜。
 
 </Analogy>
 
@@ -61,7 +59,7 @@ description: 你刚改了一句 prompt，手上那条工单答得更好了。可
 | 版本 | prompt 内容 | 通过率 |
 | --- | --- | --- |
 | v1 | 只有一句任务描述 | **8/10** |
-| v2 | v1 + 3 个 few-shot 示例 | **8/10** |
+| v2 | 仅用 3 个 few-shot 示例（不含任务描述） | **8/10** |
 | v3 | v1 + 「所有 bug 一律标高」 | **5/10** |
 
 同是 8 分，错的地方也值得看一眼：
@@ -138,7 +136,9 @@ description: 你刚改了一句 prompt，手上那条工单答得更好了。可
 上线前也可以和同事约好哪些错不能接受。比如付款类工单分到低优先级，会让该马上看的人晚一点收到，所以这类错就算只多了一条，也先不发布。反过来，如果只是可从别名表统一的字样不同，就查清是评分还没登记这个别名，还是下游真的接不住。两种错处理方法不同，别都归成「模型不够聪明」。
 
 ## 🧪 动手 20 分钟
-把代码存成 `eval_lab.py`。不用另外抄题，脚本里已经有 10 条输入和三个 prompt 版本。每跑完一版，它会打印得分和错题。
+下面这段脚本分三步完成自动评测：先用 `CASES` 固定 10 条工单与标准答案，再用 `score()` 逐条发请求、解析 JSON 并按「类别 + 优先级全对」计分，最后分别跑 `V1`（纯任务）、`V2`（纯示例）和 `V3`（强加一律标高规则）打印错题清单。读代码时重点盯 `score()` 里的严格比对逻辑，以及下文指出的 `V2` 变量对照细节。
+
+把代码存成 `eval_lab.py`，配好环境变量即可运行。
 
 ```python
 # eval_lab.py —— 10 用例评测集，三版 prompt 跑分对比
@@ -182,7 +182,7 @@ SHOTS = [
 ]
 
 def chat(messages):
-    body = {"model": "gpt-5.4-mini", "messages": messages,
+    body = {"model": os.getenv("BOOK_MODEL", "gpt-5.4-mini"), "messages": messages,
             "temperature": 0, "max_tokens": 100}
     r = requests.post(f"{URL}/chat/completions", json=body,
                       headers={"Authorization": f"Bearer {KEY}"},
@@ -195,7 +195,10 @@ def score(msg_fn, label):
     for i, (text, exp) in enumerate(CASES, 1):
         out = chat(msg_fn(text))
         m = re.search(r"\{[^}]*\}", out)
-        got = json.loads(m.group()) if m else {}
+        try:
+            got = json.loads(m.group()) if m else {}
+        except json.JSONDecodeError:
+            got = {}
         gc = got.get("类别", "?")
         gp = got.get("优先级", "?")
         hit = (gc == exp[0] and gp == exp[1])
@@ -341,7 +344,7 @@ print(f"\n汇总: v1={s1}/{len(CASES)}  v2={s2}/{len(CASES)}  v3={s3}/{len(CASES
 2. 把 v3 改成「涉及钱的 bug 标高」。第 4、5 题不涉及钱，看看它们是不是回到了「中」，再看看有没有别的题出错。
 3. 加一道你业务里容易分错的题。先写好答案，再拿它测三个版本。
 
-<Anim caption="一次「看似更合理」的改动，如何悄悄弄坏原本正确的两道题——总分看得出跌，矩阵才看得出坏在哪。">
+<Anim caption="一次「看似更合理」的改动，如何悄悄弄坏原本正确的三道题（用例 4、5、7）——总分看得出跌，矩阵才看得出坏在哪。">
 
 <svg viewBox="0 0 740 470" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
 <rect x="0" y="0" width="740" height="470" fill="#FDFBF7"/>
@@ -369,8 +372,8 @@ print(f"\n汇总: v1={s1}/{len(CASES)}  v2={s2}/{len(CASES)}  v3={s3}/{len(CASES
 <rect x="429" y="60" width="44" height="26" rx="5" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
 <text x="451" y="78" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="700">✓</text>
 <text x="451" y="100" font-size="9.5" text-anchor="middle" fill="#9ca3af">7</text>
-<rect x="483" y="60" width="44" height="26" rx="5" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
-<text x="505" y="78" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="700">✓</text>
+<rect x="483" y="60" width="44" height="26" rx="5" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>
+<text x="505" y="78" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="700">✗</text>
 <text x="505" y="100" font-size="9.5" text-anchor="middle" fill="#9ca3af">8</text>
 <rect x="537" y="60" width="44" height="26" rx="5" fill="#dcfce7" stroke="#86efac" stroke-width="1"/>
 <text x="559" y="78" font-size="13" text-anchor="middle" fill="#16a34a" font-weight="700">✓</text>
@@ -420,8 +423,8 @@ print(f"\n汇总: v1={s1}/{len(CASES)}  v2={s2}/{len(CASES)}  v3={s3}/{len(CASES
 <rect x="591" y="348" width="44" height="26" rx="5" fill="#fee2e2" stroke="#fca5a5" stroke-width="1"/>
 <text x="613" y="366" font-size="13" text-anchor="middle" fill="#dc2626" font-weight="700">✗</text>
 <text x="613" y="388" font-size="9.5" text-anchor="middle" fill="#9ca3af">10</text>
-<text x="30" y="418" font-size="13" fill="#4B5563">红框：用例 4、5 原本是对的，被这条规则带坏——这就是<tspan fill="#DC2626" font-weight="bold">回归</tspan></text>
-<text x="30" y="440" font-size="12" fill="#9CA3AF">总分 8→5 你能看见跌；但只有矩阵能告诉你「坏的是哪两题」</text>
+<text x="30" y="418" font-size="13" fill="#4B5563">红框：用例 4、5、7 原本是对的，被这条规则带坏——这就是<tspan fill="#DC2626" font-weight="bold">回归</tspan></text>
+<text x="30" y="440" font-size="12" fill="#9CA3AF">总分 8→5 你能看见跌；但只有矩阵能告诉你「坏的是哪三题」</text>
 </g>
 <animate href="#f1" attributeName="opacity" values="1;1;0;0;0;1" keyTimes="0;0.30;0.34;0.62;0.96;1" dur="9s" repeatCount="indefinite"/>
 <animate href="#f2" attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.30;0.34;0.62;0.66;1" dur="9s" repeatCount="indefinite"/>
@@ -449,9 +452,9 @@ print(f"\n汇总: v1={s1}/{len(CASES)}  v2={s2}/{len(CASES)}  v3={s3}/{len(CASES
 
 </Quiz>
 
-<Quiz n="2" q="「所有 bug 一律标高」砍掉了 3 分，它具体坏在哪两题？为什么坏？">
+<Quiz n="2" q="「所有 bug 一律标高」砍掉了 3 分，它具体坏在哪三题？为什么坏？">
 
-第 4 题是图标成方块，第 5 题是暗色按钮看不清。按口径，两道题都该标 `bug/中`；「一律标高」把这两件小故障都升级了。
+第 4 题（图标成方块）和第 5 题（暗色按钮看不清）原本按口径该标 `bug/中`，被「一律标高」硬升成了高优；连第 7 题（加夜间模式，属于需求/低）也跟着跑偏成了 `需求/中`。三条原本做对的题同时退步，这就是典型的回归。
 
 </Quiz>
 
@@ -497,7 +500,7 @@ print(f"\n汇总: v1={s1}/{len(CASES)}  v2={s2}/{len(CASES)}  v3={s3}/{len(CASES
 <text x="554" y="79" font-size="15" font-weight="700" fill="#991b1b">矩阵揪回归</text>
 <text x="516" y="112" font-size="12.5" fill="#1f2937">平均分是最大的骗子</text>
 <text x="516" y="134" font-size="12.5" fill="#1f2937">总分持平也可能局部换血</text>
-<text x="516" y="156" font-size="12.5" fill="#1f2937">全错的题 = 能力边界</text>
+<text x="516" y="156" font-size="12.5" fill="#1f2937">全错先查题与判分</text>
 <rect x="26" y="206" width="688" height="40" rx="10" fill="#fef3c7"/>
 <text x="370" y="231" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle">没跑分的 prompt 改动，和没写测试就上线的代码一样，都是在赌</text>
 </svg>

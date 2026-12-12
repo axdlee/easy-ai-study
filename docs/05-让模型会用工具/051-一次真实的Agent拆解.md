@@ -17,7 +17,7 @@ description: 不看概念，看代码。把一个能查天气、能算数的 Age
 
 你自己手写过工具调用循环，知道 `tool_calls` 和 `tool` 角色怎么配对？
 
-知道就跳去 [053 · 推理模型](/05-让模型会用工具/053-推理模型)。
+知道就跳去 [052 · MCP是什么：AI 的 USB-C](/05-让模型会用工具/052-MCP是什么)。
 </div>
 
 ## 🧠 生活类比
@@ -26,24 +26,23 @@ description: 不看概念，看代码。把一个能查天气、能算数的 Age
 
 翻锅、颠勺、加盐，每个动作你都认识。
 
-**但你自己站到灶前，油一热就慌了**——先放哪个？火多大？什么时候算熟了？
+**但你自己站到灶前，油一热就慌了**：先放哪个？火多大？什么时候算熟了？
 
-<Analogy scene="看别人炒菜，和自己上手是两回事" limit="炒菜糊了能重炒，代码跑不通能重跑，代价都低。真正的门槛不是不会，是「没见过完整的流程」，不知道每一步之间靠什么衔接。">
+<Analogy scene="看别人炒菜，和自己上手是两回事" limit="炒菜时你可以一边翻锅一边自己看火候、闻香味、尝咸淡；程序里拿主意的那一头完全看不到锅里，每做完一步都得等外面把结果写成纸条递回来，才能决定下一步放什么。">
 
-这一页就是让你站到灶前，把一道菜从头做到尾。
+自己站到灶前走完一整道菜，才会看清每一步怎么衔接：下葱姜、看香味出来、再倒菜、看断生了再加盐。动作本身都不陌生，难的是中间怎么一环扣一环。
 
-做完你会发现：**Agent 没那么神，它就是一段会循环的代码。**
+走完这一遍，后面看任何复杂流程都不会发怵。
 
 </Analogy>
+
+## 🖼 图解：一轮完整对话里发生了什么
 
 <Fig caption="管家不是一次干完三件事，是**办一件、回来打一个勾、再接着办**。这个「接单→跑腿→汇报」的循环，就是下面 SVG 里那个 while 循环的真实长相。">
 
 ![机器人管家拿着写着「查日历、发邮件、订会议室」的清单，第一项已打勾，站在日历、邮箱、会议室三扇门前，气泡写着「办完一件回来打一个勾」](/images/051/051-f5.webp)
 
 </Fig>
-
-
-## 🖼 图解：一轮完整对话里发生了什么
 
 <svg viewBox="0 0 780 480" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
 <defs>
@@ -76,7 +75,7 @@ description: 不看概念，看代码。把一个能查天气、能算数的 Age
 
 第 ③ 步。
 
-模型**永远不会真的去查天气**——它只是生成了一段文字，说「我想调 get_weather，参数是北京」。
+模型不会亲自去查天气，它只是生成了一段结构化文本，表达「我想调 get_weather，参数是北京」。
 
 **真正执行的是你的代码。** 所以工具能干什么、不能干什么，是你能控制的，不是模型能决定的。
 </KeyPoint>
@@ -121,13 +120,13 @@ def get_distance(city_a: str, city_b: str) -> str:
 
 **① 返回值必须是字符串，而且最好是 JSON。**
 
-模型读不懂 Python 对象。你返回一个 dict，框架会报错或者强行 `str()` 成 `<dict object at 0x...>`，模型拿到这个就废了。
+接口里的 `tool` 消息 `content` 需要传字符串。直接把 Python 的 `dict` 或自定义对象塞进去，接口通常会报类型校验错；就算被外层强行转成 `str()`，自定义对象也只会变成 `<ClassName object at 0x...>` 这种无意义地址，`dict` 则会带上单引号而非标准 JSON，模型很难稳定解析。
 
 **② 出错也要返回字符串，不要抛异常。**
 
 模型需要知道「工具失败了」，它才能换个办法。你抛异常，整个循环就断了。
 
-**「返回错误信息」和「抛出异常」是两回事**——前者模型能应对，后者你的程序直接崩。
+**「返回错误信息」和「抛出异常」是两回事**：前者模型能应对，后者你的程序直接崩。
 
 </div>
 
@@ -190,6 +189,10 @@ tools = [
 
 ### 第三步：写那个循环
 
+下面这段约 60 行的主循环把前面两步串成完整 Agent（示例使用 `gpt-4o-mini`，可按当前 API 文档替换为任意支持工具调用的模型 ⏳）：先建好函数名到 Python 函数的映射表 `TOOL_IMPL` 和初始对话历史；再进入最多 6 轮的 `for` 循环，每轮问模型、看 `finish_reason` 决定结束还是派活；最后把每个工具结果以 `role: "tool"` 塞回历史。
+
+读代码时重点盯两处：一是 `messages.append(msg)` 把模型的调用申请原样记回历史，二是 `json.loads` 与函数调用都放进 `try/except`，防止模型吐出残缺 JSON 或非法参数把整个循环撞崩。
+
 ```python
 import json
 from openai import OpenAI
@@ -232,14 +235,15 @@ for round_no in range(6):        # 最多 6 轮，防止死循环
 
         for call in msg.tool_calls:
             name = call.function.name
-            args = json.loads(call.function.arguments)
-            print(f"  调用 {name}({args})")
-
             fn = TOOL_IMPL.get(name)
             if fn is None:
                 result = json.dumps({"error": f"没有名为 {name} 的工具"}, ensure_ascii=False)
             else:
                 try:
+                    args = json.loads(call.function.arguments)
+                    if not isinstance(args, dict):
+                        raise ValueError("工具参数必须是 JSON 对象")
+                    print(f"  调用 {name}({args})")
                     result = fn(**args)
                 except Exception as e:
                     result = json.dumps({"error": str(e)}, ensure_ascii=False)
@@ -270,7 +274,7 @@ for round_no in range(6):        # 最多 6 轮，防止死循环
 
 三轮，两次工具调用，一次总结。
 
-注意它自己算出了「低 7℃」——这是简单的减法，它算得对。复杂的计算还是得给它一个计算器工具。
+注意它自己算出了「低 7℃」，这种简单减法它算得对，但复杂计算还是得给它一个计算器工具。
 
 </div>
 
@@ -327,7 +331,7 @@ if msg.content:      # 有内容就当它答完了
 
 模型在申请调工具时，`content` 可能是 `None`，也可能是空字符串，有时候甚至会给一段解释性文字（"我来查一下天气"）。
 
-唯一可靠的信号是 `finish_reason`：
+在 Chat Completions 接口里，最可靠的判断依据是 `finish_reason`（部分兼容接口或并发场景可一并检查 `msg.tool_calls` 是否非空）：
 
 | 值 | 意思 | 该怎么办 |
 | --- | --- | --- |
@@ -343,19 +347,26 @@ if msg.content:      # 有内容就当它答完了
 
 ```python
 seen = set()
+stopped = False
 
 # ……（上面发请求、判断 finish_reason 的部分不变）
 
 for call in msg.tool_calls:
-    key = json.dumps([call.function.name, call.function.arguments],
+    try:
+        parsed_args = json.loads(call.function.arguments)
+    except json.JSONDecodeError:
+        parsed_args = call.function.arguments
+    key = json.dumps([call.function.name, parsed_args],
                      sort_keys=True, ensure_ascii=False)
     if key in seen:
         print("检测到重复调用，中止")
+        stopped = True
         break
     seen.add(key)
+# 内层 break 后在外层循环检查：if stopped: break
 ```
 
-**同样的工具、同样的参数调两次，说明它卡住了。** 这时候继续跑只是烧钱。
+**同样的工具、同样的参数调两次，说明它卡住了。** 这时候继续跑只是烧钱。注意要把 `arguments` 先 `json.loads` 解析成对象再按 `sort_keys=True` 序列化，否则同一组参数换个键序会被当成不同调用；并且命中后要一起跳出外层循环，避免留着半截未回填的 `tool_calls` 继续发请求。
 
 </div>
 
@@ -394,9 +405,19 @@ for call in msg.tool_calls:
 ```python
 from concurrent.futures import ThreadPoolExecutor
 
+def run_one(call):
+    fn = TOOL_IMPL.get(call.function.name)
+    if fn is None:
+        return json.dumps({"error": f"没有名为 {call.function.name} 的工具"}, ensure_ascii=False)
+    try:
+        args = json.loads(call.function.arguments)
+        return fn(**args)
+    except Exception as e:
+        return json.dumps({"error": str(e)}, ensure_ascii=False)
+
 with ThreadPoolExecutor() as pool:
-    results = list(pool.map(lambda c: TOOL_IMPL[c.function.name](**json.loads(c.function.arguments)),
-                            msg.tool_calls))
+    results = list(pool.map(run_one, msg.tool_calls))
+# 回填时用 zip(msg.tool_calls, results) 逐条对应各自的 call.id
 ```
 
 **注意**：只在工具之间**没有依赖**时才能并行。如果第二个工具要用第一个的结果，必须串行。
@@ -421,7 +442,7 @@ with ThreadPoolExecutor() as pool:
 
 你不把模型那条「申请」放回历史，后面塞进去的 `tool` 消息就没有对应的 ID，接口会报错拒绝。
 
-**这就像回信必须引用原信**——没有原信，回信就悬空了。
+**这就像回信必须引用原信**：没有原信，回信就悬空了。
 
 </Quiz>
 
@@ -459,7 +480,7 @@ return json.dumps({"error": "没有这个城市的数据"}, ensure_ascii=False)
 
 工具越多，模型选错的概率越大。
 
-而且每个工具的 JSON 定义都要占 token——**你给 20 个工具，每次请求光描述就要几千 token。**
+而且每个工具的 JSON 定义都要占 token，你给 20 个工具，每次请求光描述就要消耗几千 token。
 
 经验：**单次对话给模型的工具控制在 5~10 个以内**。要更多，就按场景分组，或者用 MCP 按需加载（[052 · MCP是什么：AI 的 USB-C](/05-让模型会用工具/052-MCP是什么)）。
 
@@ -491,7 +512,7 @@ return json.dumps({"error": "没有这个城市的数据"}, ensure_ascii=False)
 
 观察它会不会用错。**亲眼看到「描述决定行为」，比读十遍理论有用。**
 
-**4. 试试问它「北京到上海多远，天气分别怎么样」——需要三个工具调用。**
+**4. 试试问它「北京到上海多远，天气分别怎么样」，这需要三个工具调用。**
 
 看它的循环能跑几轮，最终答案对不对。
 

@@ -14,33 +14,26 @@ description: 052 讲了 MCP 是什么，这一页自己动手写一个——三�
 <div class="box box-check">
 <span class="box-title">✅ 这页解决什么问题</span>
 
-[052](/05-让模型会用工具/052-MCP是什么) 讲清了 MCP 是什么：AI 应用的 USB-C，工具方的统一插口。但「统一插口」是别人的说法——**自己插一次才知道有多简单**。这一页你亲手写一个 MCP Server：三个管笔记的小工具，六十行代码，先在命令行里跑通协议，再接进你桌面的 AI 应用里真用起来。写完你会发现：所谓「接入 MCP 生态」，就是把一个 Python 文件的路径填进配置。
+[052](/05-让模型会用工具/052-MCP是什么) 讲清了 MCP 是什么：AI 应用的 USB-C，工具方的统一插口。但「统一插口」光听概念不够，**自己接一次才知道有多简单**。这一页你亲手写一个 MCP Server：三个管笔记的小工具，约六十行代码，先在命令行里跑通协议，再接进你桌面的 AI 应用里真用起来。写完你会发现：所谓「接入 MCP 生态」，就是把一个 Python 文件的路径填进配置。
 
 </div>
 
 ## 🧠 生活类比：在外卖平台开一家小店
 
-<Analogy title="写 Server 就是入驻外卖平台">
+<Analogy scene="在外卖平台开一家小店" limit="开外卖小店时，顾客能凭生活常识和菜品照片理解一份菜是什么，后厨有疑问也能打电话确认；程序里来点单的一方看不见你的后厨做法，全靠文字菜单猜该怎么下单，而且你的小店直接跑在自己电脑上，菜单里没卡住的越权请求不会自己停手。">
 
-你在家做菜好吃，想让更多人吃到，最省事的办法不是自己开餐厅——是**入驻外卖平台**：挂上店名，传一份菜单，然后开门接单。平台负责把顾客和订单送来，你只管做菜。
+你在家做菜好吃，想让更多人吃到，最省事的办法就是**入驻外卖平台**：挂上店名，传一份写清楚菜名和配料的菜单，然后开门接单。
 
-写 MCP Server 一模一样：
-
-- **店名**就是 `MCPServer("study-notes")` 里的那串名字；
-- **菜单**就是每个函数的 `docstring`——模型读着它决定什么时候「点这道菜」；
-- **接单做菜**就是函数体本身——请求来了，你执行，把结果送回去；
-- **平台**就是支持 MCP 的应用（Claude Desktop、Cursor 这类），它们负责把工具清单递给模型、把模型的点单送到你的店里。
-
-你不需要自己拉客、不需要懂平台的调度逻辑——你只管把菜做好，把菜单写清楚。
+你不需要自己拉客、不用租临街门面，也不用操心骑手怎么派单。平台负责把菜单递给顾客、把订单送到厨房，你只管把菜名说明写清楚，订单来了照着把菜做出来端出去。
 
 </Analogy>
+
+## 🖼 图解：你的店开张前后发生了什么
 
 <Fig caption="自己开一家 MCP 小店：店名、菜单、接单，三样齐了就能接进整个生态。">
 
 ![自己做成一家外卖小店接入平台](/images/057/057-f5.webp)
 </Fig>
-
-## 🖼 图解：你的店开张前后发生了什么
 
 <svg viewBox="0 0 740 340" xmlns="http://www.w3.org/2000/svg">
 <rect x="30" y="40" width="200" height="60" rx="10" fill="#e3f2fd" stroke="#64b5f6" stroke-width="2"/>
@@ -78,6 +71,15 @@ description: 052 讲了 MCP 是什么，这一页自己动手写一个——三�
 
 ## 📖 正式解释：三个零件
 
+把上面外卖小店的四个角色对应回 MCP 的术语，关系一眼就能对上：
+
+| 外卖小店 | MCP 里的对应物 | 负责什么 |
+| --- | --- | --- |
+| **店名** | `MCPServer("study-notes")` 的名称 | 握手时自报家门，应用靠它展示工具来源 |
+| **菜单** | 函数名 + 参数签名 + `docstring` | 模型读着决定何时调用、传什么参数 |
+| **接单做菜** | 函数体本身 | 收到调用请求后真正执行，并返回结果文本 |
+| **外卖平台** | 支持 MCP 的宿主应用（如 Claude Desktop、Cursor） | 拉取工具清单交给模型，把点单转给你的 Server |
+
 ```python
 from mcp.server.mcpserver import MCPServer
 
@@ -93,10 +95,10 @@ if __name__ == "__main__":
 ```
 
 - **① 店名**：`MCPServer("study-notes")` 里的字符串会出现在握手应答里，应用靠它展示「这是谁的店」。
-- **② 菜单**：函数名是菜名，**docstring 是菜单上的介绍**——模型就靠这段中文描述决定什么时候点这道菜。写「读文件」不如写「读笔记目录里的 Markdown 笔记」，菜谱越清楚，点错单越少（跟 [050](/05-让模型会用工具/050-Agent与工具调用) 写 `description` 的讲究完全一样）。
-- **③ 营业**：`mcp.run()` 默认走 **stdio**——应用把你的脚本当子进程拉起，双方通过标准输入输出说协议话。你的店不占用端口、不需要联网，就是应用身边的一个帮手。
+- **② 菜单**：函数名是菜名，参数类型注解决定表单字段，**docstring 是菜单上的介绍**，模型靠它们决定什么时候点这道菜、怎么填参数。写「读文件」不如写「读笔记目录里的 Markdown 笔记」，菜谱越清楚，点错单越少（跟 [050](/05-让模型会用工具/050-Agent与工具调用) 写 `description` 的讲究一样）。
+- **③ 营业**：`mcp.run()` 默认走 **stdio**（标准输入输出）：应用把你的脚本当子进程拉起，双方通过管道收发 JSON-RPC 消息。你的店不占用端口、不需要联网，就是应用身边的一个本地帮手。
 
-> **为什么网上教程写的是 `FastMCP`？** MCP 官方 Python 库升级到 2.x 后把 `FastMCP` 改名成了 `MCPServer`（`from mcp.server.mcpserver import MCPServer`）。你今天 `pip install mcp` 装到的就是 2.x，照老教程抄会报 `ModuleNotFoundError: No module named 'mcp.server.fastmcp'`——不是你装错了，是教程旧了。
+> **为什么网上教程写的是 `FastMCP`？** ⏳ Python 官方 `mcp` 包的导入路径随大版本变动：1.x 使用 `from mcp.server.fastmcp import FastMCP`，2.x 改名为 `from mcp.server.mcpserver import MCPServer`。装完先用 `pip show mcp` 看版本并对照当前官方文档；如果报 `ModuleNotFoundError`，多半是教程版本和你本地包的大版本没对齐。
 
 ## 🧪 动手 30 分钟：从装包到接进桌面应用
 
@@ -118,7 +120,16 @@ import pathlib
 mcp = MCPServer("study-notes")
 
 # 关键安全设计：所有工具只碰这个目录，路径不交给模型决定
-NOTES_DIR = pathlib.Path(__file__).parent / "notes"
+NOTES_DIR = (pathlib.Path(__file__).parent / "notes").resolve()
+
+def _safe_note_path(name: str) -> pathlib.Path | None:
+    """只允许 NOTES_DIR 根目录下的单层文件名，拦住 ../ 与绝对路径穿越。"""
+    if not name or "/" in name or "\\" in name or name in (".", ".."):
+        return None
+    target = (NOTES_DIR / name).resolve()
+    if target.parent != NOTES_DIR or not target.is_relative_to(NOTES_DIR):
+        return None
+    return target
 
 @mcp.tool()
 def list_notes() -> str:
@@ -131,7 +142,9 @@ def list_notes() -> str:
 @mcp.tool()
 def read_note(name: str) -> str:
     """读一篇笔记的内容。name 是文件名，比如 todo.md"""
-    path = NOTES_DIR / name
+    path = _safe_note_path(name)
+    if path is None:
+        return f"拒绝访问非法文件名：{name}"
     if not path.exists():
         return f"没有叫 {name} 的笔记"
     return path.read_text(encoding="utf-8")[:2000]
@@ -139,15 +152,18 @@ def read_note(name: str) -> str:
 @mcp.tool()
 def add_note(name: str, content: str) -> str:
     """新建或覆盖一篇笔记"""
+    path = _safe_note_path(name)
+    if path is None:
+        return f"拒绝访问非法文件名：{name}"
     NOTES_DIR.mkdir(exist_ok=True)
-    (NOTES_DIR / name).write_text(content, encoding="utf-8")
+    path.write_text(content, encoding="utf-8")
     return f"已保存 {name}（{len(content)} 字）"
 
 if __name__ == "__main__":
     mcp.run()
 ```
 
-三个工具正好是一条**权限光谱**：`list_notes` 只读清单，`read_note` 读指定一篇，`add_note` 能写。能写的那把钥匙最大，所以它的描述也写得最明确——「新建或覆盖」。
+三个工具正好是一条**权限光谱**：`list_notes` 只读清单，`read_note` 读指定一篇，`add_note` 能写。能写的那把钥匙最大，所以描述也写得最明确（「新建或覆盖」），并且用 `_safe_note_path` 拦掉 `../` 与绝对路径穿越。
 
 ### 第三步：不接应用，先自己验一遍
 
@@ -167,6 +183,9 @@ async def main():
     print(server.list_notes())
     print(server.read_note("todo.md"))
     print(server.read_note("不存在的.md"))
+    # 对抗负例：验证路径穿越和绝对路径全部被拒
+    for bad in ("../secret.txt", "/etc/passwd", "sub/../../secret.txt"):
+        print(server.read_note(bad))
 
 asyncio.run(main())
 ```
@@ -182,13 +201,16 @@ $ python verify_server.py
 todo.md
 周一：把 057 页的 MCP Server 跑通
 没有叫 不存在的.md 的笔记
+拒绝访问非法文件名：../secret.txt
+拒绝访问非法文件名：/etc/passwd
+拒绝访问非法文件名：sub/../../secret.txt
 ```
 
-菜单能列出来、菜能做出来、点不存在的菜有友好提示——逻辑层全通。
+菜单能列出来、菜能做出来、点不存在的菜有友好提示，三条越界路径负例也全部拦住，逻辑层与基础边界都验通了。
 
 ### 第四步：亲眼看一眼协议原话（选做但强烈推荐）
 
-应用跟你的店说的就是下面这几句 JSON。写个探针脚本，替应用跟你的 Server 聊一轮：
+应用跟你的店说的就是下面这几句 JSON（⏳ `protocolVersion` 会随 MCP 规范迭代更新，以当前协议文档为准）。写个探针脚本，替应用跟你的 Server 聊一轮：
 
 ```python
 # stdio_probe.py
@@ -241,19 +263,21 @@ $ python stdio_probe.py
 
 保存后重启应用。你该看到的效果：应用的工具列表里多出 `study-notes` 的三道菜；对它说「帮我记一下这周五要交周报」，它会点 `add_note` 这道菜，然后告诉你保存成功；再问「我的笔记里有什么」，它点 `list_notes`。
 
-> 如果工具没出现，按顺序查三处：配置文件里的**路径是不是绝对路径**；命令行里直接 `python3 server.py` 会不会报错（第三步已经验过的话不会）；应用的重启有没有真的生效。还查不出就去翻应用的日志，报错原文拿去搜——万能排障三步永远好用（见 [991](/99-附录/991-卡点急救包)）。
+> 如果工具没出现，按顺序查三处：配置文件里的**路径是不是绝对路径**；命令行里直接 `python3 server.py` 会不会报错（第三步已经验过的话不会）；应用的重启有没有真的生效。还查不出就去翻应用的日志，把报错原文拿去搜（万能排障三步见 [991](/99-附录/991-卡点急救包)）。
 
 ## ⚠️ 常见误区
 
 <KeyPoint title="误区一：MCP Server 得是个联网服务">
 
-stdio 模式下你的店就是应用身边的一个子进程，不占端口、不联网。需要**远程**提供工具时才用得到 HTTP 传输——那是进阶话题，入门用 stdio 完全够。
+stdio 模式下你的店就是应用身边的一个子进程，不占端口、不联网。需要远程共享工具时才用得到 HTTP 传输（如 Streamable HTTP），入门用 stdio 完全够。
 
 </KeyPoint>
 
 <KeyPoint title="误区二：函数收到什么路径就读什么">
 
-`read_note` 的 `name` 参数我们只拼进 `NOTES_DIR` 下面，模型永远碰不到目录外面的文件。要是把「任意路径」交给参数，等于把整台电脑的钥匙交出去——模型被诱导后的风险，[117](/11-工程化与前沿/117-安全与合规) 专门讲过。**权限收口在 Server 代码里，不指望模型自觉。**
+光写 `NOTES_DIR / name` 并不安全：Python 的 `Path` 遇到 `"/etc/passwd"` 会直接丢弃前面的 `NOTES_DIR`，遇到 `"../server.py"` 也会爬出目录。
+
+因此上面的 `_safe_note_path` 先拒掉路径分隔符，再用 `resolve()` 和 `is_relative_to(NOTES_DIR)` 确认落点仍在笔记目录内（若目录内存在指向外部的符号链接，也应同样拦住）。模型被诱导后的风险见 [117](/11-工程化与前沿/117-安全与合规)，**权限必须收口在 Server 代码里**。
 
 </KeyPoint>
 
@@ -265,7 +289,7 @@ stdio 模式下你的店就是应用身边的一个子进程，不占端口、�
 
 <KeyPoint title="误区四：照着网上老教程抄报错，以为自己装坏了">
 
-搜到的教程十有八九写的是 `from mcp.server.fastmcp import FastMCP`——那是 1.x 的写法，2.x 改名成了 `MCPServer`。看到 `No module named 'mcp.server.fastmcp'`，把 import 那行换掉就好。看教程先看它的发布日期，再看你的 `pip show mcp` 版本号。
+网上很多教程写的是 `from mcp.server.fastmcp import FastMCP`（1.x 写法），2.x 则改名成了 `MCPServer`。遇到 `ModuleNotFoundError` 时，先跑 `pip show mcp` 对照版本号，把 import 那行换对即可。
 
 </KeyPoint>
 
@@ -275,7 +299,7 @@ stdio 模式下你的店就是应用身边的一个子进程，不占端口、�
 
 **1. 模型决定「要不要点这道菜」时，读到的是你代码里的哪一部分？**
 
-只读得到**函数名和 docstring**。函数体对模型不可见——它是你的店在收到点单后才执行的部分。所以菜单文案（描述）决定点单准确率，函数实现决定做菜质量。
+只读得到**函数名、参数签名（类型注解）和 docstring**。函数体对模型不可见，它是你的店在收到点单后才执行的部分。因此菜单文案与参数说明决定点单准确率，函数实现决定执行质量。
 
 </div>
 
@@ -283,7 +307,7 @@ stdio 模式下你的店就是应用身边的一个子进程，不占端口、�
 
 **2. 你的 Server 被应用拉起后，是每次点单都重新启动一遍吗？**
 
-不是。应用启动时就拉起子进程并握手，之后常驻；每次 `tools/call` 走的是同一条已建立的管道。所以 `server.py` 顶层的代码只执行一次——想在多次调用之间记点状态（比如缓存的文件清单），放顶层变量是可行的。
+不是。应用启动时就拉起子进程并握手，之后常驻；每次 `tools/call` 走的是同一条已建立的管道。因此 `server.py` 顶层代码只执行一次，想在多次调用之间留一点状态（如缓存的文件清单），放顶层变量是可行的。
 
 </div>
 
@@ -291,16 +315,16 @@ stdio 模式下你的店就是应用身边的一个子进程，不占端口、�
 
 **3. 想给三个工具再加一个「删除任意文件」的工具，写之前应该先想什么？**
 
-先想权限：删文件的钥匙要不要交？交的话能不能收窄——比如只许删 `NOTES_DIR` 里的、只许删 `.md`、删除先进回收站目录而不是直接抹掉。店开多大，钥匙就给多大；这条纪律在 [117](/11-工程化与前沿/117-安全与合规) 的三件套里叫「权限隔离」。
+先想权限：删文件的钥匙要不要交？要交的话怎么收窄，比如只许删 `NOTES_DIR` 里的文件、只许删 `.md`、删除先进回收站目录而不是直接抹掉。店开多大，钥匙就给多大；这条纪律在 [117](/11-工程化与前沿/117-安全与合规) 的三件套里叫「权限隔离」。
 
 </div>
 
-<KeyPoint title="一句话记住这页">
+<KeyPoint title="开一家 MCP 小店的三个零件">
 
-写 MCP Server 就是入驻外卖平台：店名、菜单、接单做菜，三样齐了就能开张。六十行代码接进整个 MCP 生态——这道门槛低到值得你自己跨一次。
+写 MCP Server 只需三样：店名、带清楚描述的菜单、带权限收口的接单函数。约六十行代码就能接进 MCP 生态，门槛低到值得亲手跨一次。
 
 </KeyPoint>
 
 ---
 
-**下一页** → [058 · 让AI记住你](/05-让模型会用工具/058-让AI记住你)：工具让它会做事了，可它连你上句话都记不住——记忆得你自己给它搭。
+**下一页** → [058 · 让AI记住你](/05-让模型会用工具/058-让AI记住你)：工具让它会做事了，可它关掉对话就把你忘了，下一节来看长期记忆怎么搭。
