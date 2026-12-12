@@ -27,4 +27,4 @@ Status: implemented
 
 ## Verification
 
-规范文件：`docs/agents/rewrite-style-guide.md`；普查数据：GitHub issue axdlee/easy-ai-study#2 正文「普查结论」节。机检项尚未落成脚本（属 #6），当前验收靠人查执行。
+规范文件：`docs/agents/rewrite-style-guide.md`；普查数据：GitHub issue axdlee/easy-ai-study#2 正文「普查结论」节。第一版机检脚本已落地于 `scripts/check-style.mjs`；四维扩充与两阶段门禁升级见 [2026-12-12-four-dim-audit-rewrite-v2-spec.md](./2026-12-12-four-dim-audit-rewrite-v2-spec.md)。
