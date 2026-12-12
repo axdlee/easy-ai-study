@@ -11,10 +11,11 @@
  *   2. SVG 块内出现 4 空格以上缩进 —— 会被当成代码块渲染
  *   3. SVG 被包在 ``` 代码块里 —— 会显示成代码而不是图
  *   4. div / span 标签不平衡 —— VitePress Vue 编译直接报错
- *   5. 图片引用了不存在的文件
- *   6. 指向未写章节的死链（已知，仅提示不阻断）
- *   7. 引用了不存在的章节号——章/页语义或链接锚文本（旧编号残留，页号集合动态扫描）
- */
+*   5. 图片引用了不存在的文件
+*   6. 指向未写章节的死链（已知，仅提示不阻断）
+*   7. 引用了不存在的章节号——章/页语义或链接锚文本（旧编号残留，页号集合动态扫描）
+ *   8. D1 阶段二晋升零误报硬规则（box </div> 独立行、K1 <Analogy> 覆盖与属性、G1 内部代号、G2 强修订腔、G3a 相邻重复图、G3b 站内链接页号错引）
+*/
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -475,6 +476,118 @@ for (const file of files) {
           line: i + 1,
           msg: `章卡写「${meta[1]} 页」，但 ${dirByPrefix[curDir]}/ 实扫 ${real} 页——卡片数字漂了`,
         })
+      }
+    }
+  }
+
+  // ---------- 7：D1 阶段二晋升零误报硬规则（排除 docs/agents/ 规范自身示例） ----------
+  if (!rel.startsWith('docs/agents/')) {
+    let inCode = false;
+    let inSvg = false;
+    const inCodeArr = new Array(lines.length).fill(false);
+    const inSvgArr = new Array(lines.length).fill(false);
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i];
+      if (/^\s*(```|~~~)/.test(ln)) { inCode = !inCode; inCodeArr[i] = true; continue; }
+      if (inCode) { inCodeArr[i] = true; continue; }
+      if (/<svg\b/.test(ln)) inSvg = true;
+      if (inSvg) inSvgArr[i] = true;
+      if (/<\/svg>/.test(ln)) inSvg = false;
+    }
+    const stripInline = (s) => s.replace(/`[^`]*`/g, '``');
+    const isChapterPage = !['docs/index.md', 'docs/学习路线.md'].includes(rel) && !rel.startsWith('docs/99-附录/');
+
+    // 7a. box </div> 闭合标签必须独立成行
+    for (let i = 0; i < lines.length; i++) {
+      if (inCodeArr[i] || inSvgArr[i]) continue;
+      const t = stripInline(lines[i]).trim();
+      if (t === '</div>') continue;
+      if (t.includes('</div>') && !/^<div\b/.test(t)) {
+        problems.push({
+          level: 'error',
+          line: i + 1,
+          msg: 'box 闭合标签 </div> 写在正文行尾，必须独立成行（否则 markdown-it 遇空行截断会报 Invalid end tag）',
+        });
+      }
+    }
+
+    // 7b. K1 <Analogy> 覆盖与属性（禁 title=，必含非空 scene/limit）
+    let analogyCount = 0;
+    for (let i = 0; i < lines.length; i++) {
+      if (inCodeArr[i] || inSvgArr[i]) continue;
+      const bare = stripInline(lines[i]);
+      if (!/<Analogy\b/.test(bare)) continue;
+      analogyCount++;
+      const issues = [];
+      if (/<Analogy[^>]*\btitle\s*=/.test(bare)) issues.push('含 title=（Analogy.vue 只认 scene/limit，title 会静默丢失）');
+      const scene = bare.match(/\bscene\s*=\s*"([^"]*)"/);
+      const limit = bare.match(/\blimit\s*=\s*"([^"]*)"/);
+      if (!scene || !scene[1].trim()) issues.push('缺非空 scene=');
+      if (!limit || !limit[1].trim()) issues.push('缺非空 limit=');
+      if (issues.length) {
+        problems.push({ level: 'error', line: i + 1, msg: `K1 <Analogy> 属性违规：${issues.join('；')}` });
+      }
+    }
+    if (isChapterPage && analogyCount === 0) {
+      problems.push({ level: 'error', line: 1, msg: 'K1 正文页缺 <Analogy scene limit> 生活类比组件' });
+    }
+
+    // 7c. G1 裸内部代号 luna/sol 与非公开别名
+    for (let i = 0; i < lines.length; i++) {
+      if (inCodeArr[i] || inSvgArr[i]) continue;
+      const bare = stripInline(lines[i]);
+      const bareHit = bare.match(/(?<!-)\b(?:luna|sol)\b/);
+      if (bareHit) {
+        problems.push({ level: 'error', line: i + 1, msg: `G1 出现裸内部代号「${bareHit[0]}」，须改为公开模型名或通用口径` });
+      }
+      const aliasHit = bare.match(/gpt-5\.6-(?:sol|luna)|gpt-6-luna/);
+      if (aliasHit) {
+        problems.push({ level: 'error', line: i + 1, msg: `G1 出现非公开模型别名「${aliasHit[0]}」，须改为通用实测口径并附保质期注` });
+      }
+    }
+
+    // 7d. G2 强修订腔
+    for (let i = 0; i < lines.length; i++) {
+      if (inCodeArr[i] || inSvgArr[i]) continue;
+      const m = stripInline(lines[i]).match(/上一版正文|本轮修改|这次修订|本轮改稿|这次改稿|改稿说明/);
+      if (m) {
+        problems.push({ level: 'error', line: i + 1, msg: `G2 出现编辑过程修订自白「${m[0]}」，正文不得留修订腔` });
+      }
+    }
+
+    // 7e. G3a 相邻 20 行内重复贴同一张图
+    {
+      const refs = [];
+      for (let i = 0; i < lines.length; i++) {
+        if (inCodeArr[i] || inSvgArr[i]) continue;
+        for (const m of lines[i].matchAll(/<img[^>]*?src="([^"]+)"/g)) refs.push({ src: m[1], line: i + 1 });
+        for (const m of lines[i].matchAll(/!\[[^\]]*\]\((\/images\/[^)\s]+)\)/g)) refs.push({ src: m[1], line: i + 1 });
+      }
+      const bySrc = new Map();
+      for (const r of refs) {
+        if (!bySrc.has(r.src)) bySrc.set(r.src, []);
+        bySrc.get(r.src).push(r.line);
+      }
+      for (const [src, ls] of bySrc) {
+        for (let a = 1; a < ls.length; a++) {
+          if (ls[a] - ls[a - 1] <= 20) {
+            problems.push({ level: 'error', line: ls[a - 1], msg: `G3a 相邻 20 行内重复贴同一张图 ${src}（L${ls[a - 1]}、L${ls[a]}）` });
+            break;
+          }
+        }
+      }
+    }
+
+    // 7f. G3b 站内链接锚文 3 位页号与目标页号不一致
+    for (let i = 0; i < lines.length; i++) {
+      if (inCodeArr[i] || inSvgArr[i]) continue;
+      for (const m of stripInline(lines[i]).matchAll(/\[([^\]]+)\]\((\/[^)\s]+)\)/g)) {
+        const text = m[1].replace(/\*/g, '');
+        const anchor = text.match(/^\s*[【\[(（]*\s*(\d{3})(?=[\s\]】)）·.。:：、]|$)/);
+        const tm = m[2].match(/(\d{3})-[^/)]*$/);
+        if (anchor && tm && anchor[1] !== tm[1]) {
+          problems.push({ level: 'error', line: i + 1, msg: `G3b 链接页号错引：锚文 ${anchor[1]} → 目标 ${tm[1]}（${m[2]}）` });
+        }
       }
     }
   }
