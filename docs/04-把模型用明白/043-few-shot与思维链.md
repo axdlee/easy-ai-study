@@ -138,7 +138,7 @@ few-shot：控制「它的输出应该长什么样」
 - 专门选几条容易弄混的例子。对照「图标显示成方块」和「大促页面打不开」，就能看出什么算中、什么算高。
 - 意思重复的可以去掉。每个例子都占 token，三条刚好讲清口径，就不用凑十条。
 
-<svg viewBox="0 0 740 250" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif">
+<svg viewBox="0 0 740 250" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif" role="img" aria-label="少样本选例三原则图：格式与真实输入对齐、覆盖高低边界对照、精简为少量精准案例以省 token 防漂移">
 <rect x="0" y="0" width="740" height="250" fill="#FDFBF7"/>
 <rect x="26" y="30" width="216" height="140" rx="12" fill="#eff6ff"/>
 <text x="134" y="62" font-size="16" font-weight="700" fill="#1e40af" text-anchor="middle">对齐</text>
@@ -320,7 +320,7 @@ E 一步步： 第一轮淘汰：60 ÷ 4 = 15 人
 
 <Anim caption="同一条反馈，三种示例集，模型的答案跟着变。看到最后：示例是标准，错的标准也是标准。">
 
-<svg viewBox="0 0 740 470" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+<svg viewBox="0 0 740 470" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-label="工单分级三帧演化动画：无示例凭常识判高、加三条正例改按口径判中、混入错标物流示例后新快递工单即被带偏误判">
 <rect x="0" y="0" width="740" height="470" fill="#FDFBF7"/>
 <defs>
 <g id="shotcard043a">
@@ -432,7 +432,7 @@ C 故意加了一条判错的示范，做完这组试验别把它留在正式提
 
 ## 📌 本章小结
 
-<svg viewBox="0 0 740 260" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif">
+<svg viewBox="0 0 740 260" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif" role="img" aria-label="少样本与思维链三卡小结：精选示例定口径与字段、上线前严审防错例带偏、复杂任务靠思维链让推理过程可审计">
 <rect x="0" y="0" width="740" height="260" fill="#FDFBF7"/>
 <rect x="26" y="40" width="216" height="150" rx="12" fill="#eff6ff"/>
 <rect x="41" y="58" width="30" height="30" rx="8" fill="#3b82f6"/>

@@ -45,7 +45,7 @@ description: SFT 教会模型照着答案学，RLHF 和 DPO 教会它分寸感�
 
 大模型出厂前的三道工序，你在这本书里已经见过前两道：
 
-<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
+<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大模型出厂三道工序对比：预训练学语言、SFT 照问答对学格式，最后通过偏好比较对齐练出回答分寸感">
 <defs>
 <marker id="ah75a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
 <path d="M0,0 L10,4 L0,8 z" fill="var(--vp-c-brand-1)"/>

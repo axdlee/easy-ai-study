@@ -43,7 +43,7 @@ description: 同一篇论文生出的四兄妹——读书的 BERT、接龙的 G
 
 ## 🖼 图解：谁拿了哪块积木
 
-<svg viewBox="0 0 740 340" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 740 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transformer 家族分支图：编码器与解码器衍生出 BERT、GPT、T5 与 ViT 四大路线及各自去处，并说明 GPT 胜出的三点原因">
   <rect x="250" y="24" width="240" height="44" rx="10" fill="#fde68a" stroke="#d97706"/>
   <text x="370" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">Transformer（2017）</text>
   <text x="370" y="60" text-anchor="middle" font-size="12" fill="#92400e">编码器 + 解码器，全套积木</text>

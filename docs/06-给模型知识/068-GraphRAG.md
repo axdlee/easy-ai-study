@@ -47,7 +47,7 @@ description: 向量检索找的是「说得像」，图检索找的是「有关�
 
 两条流水线的分岔点在「切块之后」：普通 RAG（检索增强生成，060 页）直接拿去算向量，GraphRAG 多一道**抽取**工序，把每一块里的实体和关系掏出来织成网：
 
-<svg viewBox="0 0 780 400" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
+<svg viewBox="0 0 780 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="普通 RAG 与 GraphRAG 对比：切块后前者算向量找相似块，后者先抽实体关系建图做摘要，再顺线多跳取子图">
 <defs>
 <marker id="ah68a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
 <path d="M0,0 L10,4 L0,8 z" fill="var(--vp-c-brand-1)"/>

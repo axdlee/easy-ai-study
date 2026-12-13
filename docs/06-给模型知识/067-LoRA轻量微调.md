@@ -163,7 +163,7 @@ LoRA r=16 只训两块瘦矩阵：131,072 参数（占 0.78%）
 
 <Anim caption="三帧看懂 LoRA：全参微调每个数字都要动；LoRA 只训两根细条；同一底座换卡带切换任务。">
 
-<svg viewBox="0 0 740 150" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+<svg viewBox="0 0 740 150" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-label="三帧对比微调机制：全参改动全部权重，LoRA 冻结底座只训不到 1% 的 B×A 增量，并可换卡带切换客服与翻译任务">
 <rect x="0" y="0" width="740" height="150" fill="#FDFBF7"/>
 <g id="f1">
 <rect x="16" y="16" width="330" height="118" rx="10" fill="#FCE8E6"/>
@@ -297,7 +297,7 @@ for r in (1, 2, 3, 5):
 
 <Fig caption="三个关键词带走本章：原权重全冻结、两块瘦矩阵装下新知识、一个底座多张卡带。">
 
-<svg viewBox="0 0 740 260" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+<svg viewBox="0 0 740 260" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-label="本章三卡与路线：冻结底座仅训极少量 B×A 参数、借秩 r 控容量并从 r=8 试起、一底座多卡带切换并先评测再上线">
 <rect x="0" y="0" width="740" height="260" fill="#FDFBF7"/>
 <rect x="14" y="20" width="216" height="150" rx="12" fill="#FFF7E8"/>
 <text x="122" y="52" text-anchor="middle" font-size="15" fill="#8A6D1F" font-weight="bold">冻结 + 两便签</text>

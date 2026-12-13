@@ -170,7 +170,7 @@ finish_reason: stop
 
 <Anim caption="三帧看懂 Agent 循环：动嘴的顾问只能泛泛而谈；递纸条点菜；上菜后再动脑给最终答案。">
 
-<svg viewBox="0 0 740 150" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+<svg viewBox="0 0 740 150" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-label="工具调用三帧动画：对比无工具泛泛作答，以及模型申请查天气、程序执行并回传实况后生成穿衣带伞建议的循环">
 <rect x="0" y="0" width="740" height="150" fill="#FDFBF7"/>
 <g id="f1">
 <rect x="16" y="16" width="330" height="118" rx="10" fill="#FCE8E6"/>
@@ -379,7 +379,7 @@ for _ in range(5):                 # 最多转 5 圈，防失控
 
 <Fig caption="三个关键词带走本章：模型只点菜不执行、四步循环转圈到 stop、大脑+工具箱=Agent。">
 
-<svg viewBox="0 0 740 260" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+<svg viewBox="0 0 740 260" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-label="本章三卡小结：模型只发调用请求由代码负责执行鉴权、经四步回传循环直至停止、大脑加工具与限圈循环组成 Agent">
 <rect x="0" y="0" width="740" height="260" fill="#FDFBF7"/>
 <rect x="14" y="20" width="216" height="150" rx="12" fill="#FFF7E8"/>
 <text x="122" y="52" text-anchor="middle" font-size="15" fill="#8A6D1F" font-weight="bold">只点菜，不执行</text>

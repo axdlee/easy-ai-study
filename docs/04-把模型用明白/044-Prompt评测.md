@@ -246,7 +246,7 @@ print(f"\n汇总: v1={s1}/{len(CASES)}  v2={s2}/{len(CASES)}  v3={s3}/{len(CASES
 汇总: v1=8/10  v2=8/10  v3=5/10
 ```
 
-<svg viewBox="0 0 740 320" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif">
+<svg viewBox="0 0 740 320" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif" role="img" aria-label="十题三版本评测对错矩阵：区分三版全错需核查题目的用例 8 和 10，以及 v3 改坏回归的用例 4、5、7">
 <rect x="0" y="0" width="740" height="320" fill="#FDFBF7"/>
 <text x="210" y="60" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">v1 基础版</text>
 <text x="280" y="60" font-size="13" font-weight="700" fill="#166534" text-anchor="middle">v2 few-shot</text>
@@ -346,7 +346,7 @@ print(f"\n汇总: v1={s1}/{len(CASES)}  v2={s2}/{len(CASES)}  v3={s3}/{len(CASES
 
 <Anim caption="一次「看似更合理」的改动，如何悄悄弄坏原本正确的三道题（用例 4、5、7）——总分看得出跌，矩阵才看得出坏在哪。">
 
-<svg viewBox="0 0 740 470" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+<svg viewBox="0 0 740 470" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-label="回归三帧动画：8 分初版加「所有 bug 标高」规则后跌至 5 分，考卷矩阵红框定位变错的用例 4、5、7">
 <rect x="0" y="0" width="740" height="470" fill="#FDFBF7"/>
 <g id="f1">
 <rect x="10" y="10" width="716" height="130" rx="12" fill="#ECFDF5"/>
@@ -478,7 +478,7 @@ print(f"\n汇总: v1={s1}/{len(CASES)}  v2={s2}/{len(CASES)}  v3={s3}/{len(CASES
 
 ## 📌 本章小结
 
-<svg viewBox="0 0 740 260" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif">
+<svg viewBox="0 0 740 260" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif" role="img" aria-label="提示词评测三卡小结：改前先建含边界题考卷、低温跑分凭数据上线、用逐题矩阵防总分掩盖局部回归与题面问题">
 <rect x="0" y="0" width="740" height="260" fill="#FDFBF7"/>
 <rect x="26" y="40" width="216" height="150" rx="12" fill="#eff6ff"/>
 <rect x="41" y="58" width="30" height="30" rx="8" fill="#3b82f6"/>

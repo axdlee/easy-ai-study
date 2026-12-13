@@ -640,7 +640,7 @@ main()
 
 <Fig caption="三句话带走这一章。">
 
-<svg viewBox="0 0 740 260" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif">
+<svg viewBox="0 0 740 260" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif" role="img" aria-label="分词三要点卡片：模型按积木块读词、按块计费需实测中英密度、看不见块内字符故算数数数要给工具">
 <rect x="26" y="40" width="216" height="150" rx="12" fill="#eff6ff"/>
 <rect x="41" y="58" width="30" height="30" rx="8" fill="#3b82f6"/>
 <text x="56" y="79" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">1</text>

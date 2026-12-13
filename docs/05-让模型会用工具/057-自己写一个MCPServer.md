@@ -35,7 +35,7 @@ description: 052 讲了 MCP 是什么，这一页自己动手写一个——三�
 ![游园会记事小摊挂出本领牌接单干活](/images/057/057-f5.webp)
 </Fig>
 
-<svg viewBox="0 0 740 340" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 740 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="游园会记事小摊流程图：开张时先支起小摊并看清本领牌，接到记事请求后点单干活、写进本子，再把结果原路送回作答">
 <rect x="30" y="40" width="200" height="60" rx="10" fill="#e3f2fd" stroke="#64b5f6" stroke-width="2"/>
 <text x="130" y="65" text-anchor="middle" font-size="15" font-weight="bold" fill="#1565c0">AI 应用启动</text>
 <text x="130" y="85" text-anchor="middle" font-size="13" fill="#1976d2">读了你的配置</text>

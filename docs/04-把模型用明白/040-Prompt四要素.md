@@ -67,7 +67,7 @@ description: 为什么同样的模型，别人问出来的答案就是比你好
 
 ### 四要素总览
 
-<svg viewBox="0 0 740 360" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif">
+<svg viewBox="0 0 740 360" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif" role="img" aria-label="提示词四要素总览图：以儿科报告翻译为例，列出角色定立场、任务定目标、上下文定事实、约束定验收标准四栏">
 <rect x="0" y="0" width="740" height="360" fill="#FDFBF7"/>
 <rect x="30" y="24" width="680" height="70" rx="12" fill="#eff6ff"/>
 <circle cx="66" cy="59" r="17" fill="#3b82f6"/><text x="66" y="65" font-size="16" fill="#fff" text-anchor="middle" font-weight="700">①</text>
@@ -198,7 +198,7 @@ description: 为什么同样的模型，别人问出来的答案就是比你好
 
 第一版 prompt 不必追求一次写对。先跑一批输入，挑出没答好的几条，弄清它们各自错在哪儿，再决定改哪里。
 
-<svg viewBox="0 0 740 380" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif">
+<svg viewBox="0 0 740 380" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif" role="img" aria-label="提示词五步调试闭环图：写初版、跑测试、挑错题、按四类原因归因并每次只改一处后回测迭代">
 <rect x="0" y="0" width="740" height="380" fill="#FDFBF7"/>
 <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#94a3b8"/></marker></defs>
 <rect x="150" y="20" width="440" height="52" rx="12" fill="#eff6ff"/>
@@ -364,7 +364,7 @@ for name, p in [("v1 一句话", v1), ("v2 加任务", v2), ("v3 四要素", v3)
 
 <Anim caption="三个版本的产出动画对比：v1 反问要资料、v2 说明书体、v3 场景化文案。注意看 v3 是怎么被四条约束「逼」出来的。">
 
-<svg viewBox="0 0 740 300" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif">
+<svg viewBox="0 0 740 300" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif" role="img" aria-label="手环文案三版演化动画：从缺信息反问、平淡说明书体到四要素齐全的场景卖点稿，展示信息定下限与约束定上限">
 <rect x="0" y="0" width="740" height="300" fill="#FDFBF7"/>
 <g><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.30;0.34;0.96;1" dur="12s" repeatCount="indefinite"/>
 <text x="40" y="60" font-size="13" font-weight="700" fill="#6b7280">v1「写个产品介绍。」</text>
@@ -462,7 +462,7 @@ for name, p in [("v1 一句话", v1), ("v2 加任务", v2), ("v3 四要素", v3)
 
 <Fig caption="三句话带走这一章。">
 
-<svg viewBox="0 0 740 260" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif">
+<svg viewBox="0 0 740 260" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, sans-serif" role="img" aria-label="提示词四要素三卡小结：按任务交接写清四栏、把形容词和头衔落成具体行为与示例、坚持单点改动并用评测检验">
 <rect x="0" y="0" width="740" height="260" fill="#FDFBF7"/>
 <rect x="26" y="40" width="216" height="150" rx="12" fill="#eff6ff"/>
 <rect x="41" y="58" width="30" height="30" rx="8" fill="#3b82f6"/>
