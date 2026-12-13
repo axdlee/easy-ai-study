@@ -23,10 +23,10 @@ Status: implemented
    - 试点后 v2.1 校准（`D2 #25`）：K2 放行不含术语表头的纯生活现象表、K3 同节标题/闭合标签处截断导读回溯、R15 放行动词后「一句话：」、全书手算/矩阵算术与代码输出必经脚本实跑复算；后续批将类比段零术语铁律同步覆盖至 `<Fig caption>` 与 `<Analogy>` 内部正文（并消除空标签体）。
 2. **两阶段机检门禁（改书不卡 CI，完改后收紧防退化）**：
    - 阶段一：所有新增规则（P1 扩展、R9–R15、K1–K3、G1–G3）先落进 `scripts/check-style.mjs`（默认 warning，批改验收走 `--strict`），不改 `npm run check`，确保 GitHub Actions CI 与 Pages 部署在分批改写期间持续绿灯。
-   - 阶段二（已在 `#40` 落地，并在 `#44` 补入 `7g`）：全书 143 页 `--strict` 清零后，将 7 条零误报硬规则晋升至 `scripts/check-content.mjs` 永久阻断退化（`7a` box `</div>` 独立成行、`7b` K1 `<Analogy>` 覆盖与 `scene/limit` 属性禁 `title=`、`7c` G1 裸 `luna/sol` 与非公开别名、`7d` G2 强修订腔、`7e` G3a 相邻 20 行重复图、`7f` G3b 站内链接 3 位页号错引、`7g` 禁止空 `<Fig>` 自闭合或空标签体；豁免 `docs/agents/` 规范文档自身示例，且 `7d` 收紧为 `上一版正文|本轮修改|这次修订|本轮改稿|这次改稿|改稿说明` 以避开 `088:24` 编辑类比「接力改稿」误报）。
+   - 阶段二（已在 `#40` 落地，并在 `#44` 补入 `7g`、`#49` 补入 `7h`）：全书 143 页 `--strict` 清零后，将 8 条零误报硬规则晋升至 `scripts/check-content.mjs` 永久阻断退化（`7a` box `</div>` 独立成行、`7b` K1 `<Analogy>` 覆盖与 `scene/limit` 属性禁 `title=`、`7c` G1 裸 `luna/sol` 与非公开别名、`7d` G2 强修订腔、`7e` G3a 相邻 20 行重复图、`7f` G3b 站内链接 3 位页号错引、`7g` 禁止空 `<Fig>` 自闭合或空标签体、`7h` 内联 `<svg>` 必带 `role="img"` 与非空 `aria-label` 或显式 `aria-hidden="true"`；豁免 `docs/agents/` 规范文档自身示例，且 `7d` 收紧为 `上一版正文|本轮修改|这次修订|本轮改稿|这次改稿|改稿说明` 以避开 `088:24` 编辑类比「接力改稿」误报）。
 3. **专项缺陷四类分流与历史留档隔离**：
    - 11 条纯本地 Python 代码缺陷（含 4 条 P0：`083/131/132/158`）随对应章节改写只修正文内联代码并本地实跑重录输出，不动 `scripts/experiments/` 留档（延续 [2026-12-05-experiments-archive-not-reproducible.md](./2026-12-05-experiments-archive-not-reproducible.md) 与 [2026-12-05-experiment-code-must-be-runnable.md](./2026-12-05-experiment-code-must-be-runnable.md)）。
-   - `115:224–234` 涉外部 API 的 P0 因本机无外部 API Key 按规则拆清脚本初筛 `0/5` 与人工复核 `2/5` 消除矛盾；全书非公开模型别名与代码注释残留全部清零并补保质期注；`095/098/125` 重复图全部删除；待换图清单已由 `#41`（提交 `2cc9dbb`，重绘 6 张 5 岁原则插画并同步 7 页）收口，全书 30 处内联 SVG 下方空 `<Fig>` 与 7 处裸手绘 `.webp` 已由地图 `#42`（`#45/#43/#44`）全部改为 `<Fig>` 正常包裹并由 `7g` 永久守门。
+   - `115:224–234` 涉外部 API 的 P0 因本机无外部 API Key 按规则拆清脚本初筛 `0/5` 与人工复核 `2/5` 消除矛盾；全书非公开模型别名与代码注释残留全部清零并补保质期注；`095/098/125` 重复图全部删除；待换图清单已由 `#41`（提交 `2cc9dbb`，重绘 6 张 5 岁原则插画并同步 7 页）收口，全书 30 处内联 SVG 下方空 `<Fig>` 与 7 处裸手绘 `.webp` 已由地图 `#42`（`#45/#43/#44`）全部改为 `<Fig>` 正常包裹并由 `7g` 永久守门；全书 56 页 110 处缺无障碍属性的内联 `<svg>`（含 16 处冗余内联 `style` 与 `Swatches.vue` 2 处装饰图标）已由地图 `#46`（`#47/#50/#48/#49`）补齐并由 `7h` 永久守门。
 4. **三关验收与异构交叉复核**：每批必过 `npm run check` + `check-style --strict`、本地代码实跑验真（含对抗负例）、以及跨模型独立审稿（避开上游 404 的 `codinghub/gpt-6.2-sol`，应用篇用 `teleai/xing4.1-preview` / `glm-5.4` 交叉抽核，深水章必经 `hub-agent-quality-reviewer / glm-5.4` 逐页核对 P0/P1 清账）。试点页锁定为 `030-token与分词.md` 与 `087-神经网络.md`。
 
 ## Alternatives considered
@@ -43,6 +43,6 @@ Status: implemented
 
 ## Verification
 
-- 规范与脚本：`docs/agents/rewrite-style-guide.md`（v2.1）、`scripts/check-style.mjs`、`scripts/check-content.mjs`（含阶段二 `7a`–`7g` 共 7 条永久阻断规则）。
-- 证据与议题：`axdlee/easy-ai-study#24`（地图）、`#26/#31/#29`（三路普查）、`#27/#28/#30/#25`（定标/机检/双试点/校准）、`#32`–`#39`（8 批 143 页并行改写与异构/深水独立审稿全部关票）、`#40`（串行收官）、`#41`（6 张 5 岁原则插画重绘与同步）、`#42`（`#45/#43/#44`，30 处空 `<Fig>` 改包、7 处裸图补包与 `7g` 禁空门禁）。
+- 规范与脚本：`docs/agents/rewrite-style-guide.md`（v2.1）、`scripts/check-style.mjs`、`scripts/check-content.mjs`（含阶段二 `7a`–`7h` 共 8 条永久阻断规则）。
+- 证据与议题：`axdlee/easy-ai-study#24`（地图）、`#26/#31/#29`（三路普查）、`#27/#28/#30/#25`（定标/机检/双试点/校准）、`#32`–`#39`（8 批 143 页并行改写与异构/深水独立审稿全部关票）、`#40`（串行收官）、`#41`（6 张 5 岁原则插画重绘与同步）、`#42`（`#45/#43/#44`，30 处空 `<Fig>` 改包、7 处裸图补包与 `7g` 禁空门禁）、`#46`（`#47/#50/#48/#49`，56 页 110 处内联 SVG 无障碍补齐、16 处冗余 `style` 清理、`Swatches.vue` 装饰图标与 `7h` 门禁）。
 - 门禁实测：`node scripts/check-style.mjs --strict` 全书 143 页 0 错 0 警；`npm run check`（147 文件）0 错 0 警；`npm run build`（VitePress 1.6.4）构建通过；`node scripts/check-render.mjs --fallback-fonts`（147 页 × 2 档宽度 1280/390 + 兜底字体第二轮 = 441 次实渲）全绿，无空白图、无横向溢出、无内容裁切；笔记树、格式、归档封印与锚点经 `write-notes-like-deepseek` 校验脚本通过。

@@ -46,7 +46,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick))
       title="换个主题色"
       @click="toggle"
     >
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path
           d="M8 1.5a6.5 6.5 0 1 0 0 13c.83 0 1.5-.67 1.5-1.5 0-.4-.15-.74-.38-1.01-.22-.26-.37-.6-.37-.99 0-.83.67-1.5 1.5-1.5H12a3.5 3.5 0 0 0 3.5-3.5C15.5 4.7 12.14 1.5 8 1.5Z"
           stroke="currentColor" stroke-width="1.3"
@@ -68,7 +68,7 @@ onUnmounted(() => document.removeEventListener('click', onDocClick))
         >
           <span class="ez-swatch-dot" :style="{ background: t.dot }" />
           <span class="ez-swatch-label">{{ t.label }}</span>
-          <svg v-if="current === t.id" class="ez-swatch-check" width="12" height="12" viewBox="0 0 12 12">
+          <svg v-if="current === t.id" class="ez-swatch-check" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
             <path d="M2.5 6.5 5 9l4.5-5.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>

@@ -642,6 +642,40 @@ for (const file of files) {
         }
       }
     }
+
+    // 7h. 内联 <svg> 无障碍门禁：必须具备 role="img" + 非空 aria-label，或显式 aria-hidden="true"
+    {
+      for (let i = 0; i < lines.length; i++) {
+        if (inCodeArr[i]) continue;
+        const bare = stripInline(lines[i]);
+        const startRe = /<svg\b/g;
+        let sm;
+        while ((sm = startRe.exec(bare)) !== null) {
+          let openTag = bare.slice(sm.index);
+          let endIdx = openTag.indexOf('>');
+          let j = i;
+          while (endIdx === -1 && j + 1 < lines.length && !inCodeArr[j + 1]) {
+            j++;
+            openTag += ' ' + stripInline(lines[j]);
+            endIdx = openTag.indexOf('>');
+          }
+          if (endIdx !== -1) openTag = openTag.slice(0, endIdx + 1);
+          if (/\baria-hidden\s*=\s*["']true["']/.test(openTag)) continue;
+          const missing = [];
+          if (!/\brole\s*=\s*["']img["']/.test(openTag)) missing.push('role="img"');
+          const ariaM = openTag.match(/\baria-label\s*=\s*(?:"([^"]*)"|'([^']*)')/);
+          const ariaVal = ariaM ? (ariaM[1] ?? ariaM[2] ?? '').trim() : '';
+          if (!ariaVal) missing.push('非空 aria-label');
+          if (missing.length) {
+            problems.push({
+              level: 'error',
+              line: i + 1,
+              msg: `内联 <svg> 缺少无障碍属性（${missing.join('、')}）：请补齐 role="img" 与一句话 aria-label，纯装饰图请标 aria-hidden="true"`,
+            });
+          }
+        }
+      }
+    }
   }
 
   if (problems.length) {
