@@ -327,19 +327,19 @@
     },
     {
       "id": "015-f1",
-      "title": "红娘手里那张表",
+      "title": "挑甜西瓜的小本子",
       "chapter": "015",
       "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
       "text": "zh",
-      "prompt": "A wide hand-drawn scene. A friendly cartoon matchmaker (an older woman with round glasses, bun hair, holding a clipboard) sits behind a small table across from a nervous young man with dot eyes and stick limbs, who is sweating and holding a thin paper form.\n\nBetween them, floating in the air, a large open ledger/form with visible rows and columns drawn as simple horizontal lines with small filled squares. Three arrows point INTO different parts of the ledger, each with a small pastel label tag in Chinese:\n- an arrow pointing at the columns of the table, tag reads \"特征：你填的\"\n- an arrow pointing at the last column, tag reads \"标签：结果\"\n- an arrow pointing at one single row, tag reads \"一行 = 一个人\"\n\nThe matchmaker points at the table with a pencil, a small light bulb above her head.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"一张表，三个名字\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background, hand-drawn textbook style."
+      "prompt": "A wide hand-drawn scene at a sunny neighborhood fruit stand. On the left, a friendly cartoon kid wearing a small straw hat (simple dot eyes, stick limbs) holds a pencil and points happily at a large floating open notebook in the center. On a wooden table below sit one round green striped watermelon and one juicy red slice. On the right, another cute cartoon kid taps a watermelon with a tiny ear-listening gesture.\n\nIn the center, the large open notebook shows 4 clean rows and 4 columns: each row starts with a tiny watermelon icon, the first 3 columns contain simple visual strokes in soft sky blue (#dbeafe), and the last column is shaded soft mint green (#bbf7d0) with simple happy/sad faces.\n\nThree clean arrows point to parts of the notebook, each with one large bold Simplified Chinese pastel pill label (keep text large and easy to read on mobile):\n- a warm yellow arrow pointing to one single row: \"一行 = 一个瓜\"\n- a soft blue arrow pointing to the first three columns: \"记下的线索\"\n- a soft mint-green arrow pointing to the last column: \"切开甜不甜\"\n\nAt the bottom, a warm cream banner strip with bold Chinese text: \"一个瓜，记成一行\".\n\nNo technical jargon, no English letters, no extra numbers or clutter. Soft pastel colors, thick warm gray outlines, warm cream background (#fdf8f0), hand-drawn textbook style."
     },
     {
       "id": "015-f2",
-      "title": "规律不是抄来的，是算出来的",
+      "title": "线索是记的，分量是学的",
       "chapter": "015",
       "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
       "text": "zh",
-      "prompt": "A wide hand-drawn scene split into two halves by a soft dashed vertical line.\n\nLEFT half labeled with a small wooden tag \"红娘看到的\": a large open ledger with rows and columns of whatever, and a cartoon matchmaker with dot eyes pointing at it, a big question mark and a small magnifying glass above.\n\nRIGHT half labeled with a small wooden tag \"模型学到的\": a set of three simple balance scales drawn side by side, each scale weighing a different feature icon (a small height ruler, a money bag, a graduation cap). The scale pans are tilted at DIFFERENT angles — one heavily tilted, one slightly, one almost level — showing different weights. Next to the scales, three small pastel number tags with Chinese text: \"重要\", \"一般\", \"几乎没用\".\n\nBetween the halves, one simple arrow pointing right.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"参数 = 每个线索值几分\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+      "prompt": "A wide hand-drawn scene split into two halves by a soft dashed vertical line.\n\nLEFT half under a small wooden sign labeled \"本子上记的\": a cute cartoon kid with dot eyes and stick limbs holds a magnifying glass beside an open notebook showing 4 simple columns with tiny header icons and short Chinese headers: \"个头\", \"花纹\", \"声音\", \"瓜蒂\", and 3 tidy rows of simple dots and check marks (no dense small numbers).\n\nRIGHT half under a small wooden sign labeled \"模型学到的\": three simple hand-drawn balance scales stacked vertically, tilted at three clearly different angles to show different importance. On the left pan of each scale sits one cute icon:\n- top scale (heavily tilted down): a watermelon with tiny sound waves, next to a soft coral-orange pill tag \"最管用\"\n- middle scale (slightly tilted): a striped green watermelon patch, next to a warm yellow pill tag \"有点用\"\n- bottom scale (completely flat and level): a tiny decorative fruit sticker, next to a light gray pill tag \"几乎没用\"\n\nBetween the left and right halves, one simple thick arrow pointing right.\n\nAt the bottom, a warm cream banner strip with bold Chinese text: \"线索是记的，分量是学的\".\n\nNo English letters, no extra labels. Soft pastel colors, thick warm gray outlines, warm cream background (#fdf8f0)."
     },
     {
       "id": "015-f3",
@@ -392,11 +392,11 @@
     },
     {
       "id": "021-f1",
-      "title": "相亲评分表：3 个人 × 2 套标准 = 6 个匹配分",
+      "title": "水果打分表：3 种水果 × 2 位小朋友 = 6 个喜欢分",
       "chapter": "021",
       "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
       "text": "zh",
-      "prompt": "A hand-drawn infographic with three zones arranged left to right.\n\nLEFT ZONE — three simple cartoon people standing in a small row, each person drawn with a tiny speech bubble containing four short stacked Chinese labels: \"颜值\" \"收入\" \"性格\" \"学历\". Above them a small Chinese caption \"3 个人\".\n\nCENTER ZONE — one large rounded rectangle divided into a neat grid of three rows and four columns, like a score sheet. Each cell is a small empty rounded square. Above it a tiny Chinese caption \"打分表\".\n\nRIGHT ZONE — two vertically stacked rounded cards, the top one titled \"稳健型\" and the bottom one titled \"潇洒型\", each card showing four small horizontal weight bars of different lengths. Above them a tiny Chinese caption \"2 套标准\".\n\nThin red arrows connect LEFT to CENTER and CENTER to RIGHT. At the far right, a grid of exactly SIX glowing score squares arranged in 3 columns and 2 rows (three squares on the top row, three squares on the bottom row) — count them carefully, there must be six squares in total, matching the six cells of the score sheet.\n\nAt the bottom, a warm cream banner strip with the Chinese text \"3 个人 × 2 套标准 = 6 个匹配分\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+      "prompt": "A wide hand-drawn infographic with four clean zones arranged left to right on a warm cream background (#fdf8f0), bold readable Simplified Chinese text only, no English words.\n\nZONE 1 (LEFT) under a peach tag \"3 种水果\": three cute smiling cartoon fruits side by side (red apple, yellow banana, orange), each with a simple speech bubble listing four tiny words stacked vertically: \"甜度 / 脆度 / 汁水 / 香味\".\n\nZONE 2 (CENTER-LEFT) under a yellow tag \"记录表\": a neat rounded 3-row by 4-column pastel grid of empty squares.\n\nZONE 3 (CENTER-RIGHT) under a peach tag \"2 种口味\": two stacked rounded cards with simple horizontal bar sliders next to \"甜度 / 脆度 / 汁水 / 香味\":\n- top blue card titled \"爱甜党\" (long bar on 甜度 and 汁水)\n- bottom mint-green card titled \"爱脆党\" (long bar on 脆度 and 香味)\n\nZONE 4 (RIGHT): a neat 3-row by 2-column grid of glowing golden score tiles (6 tiles total) with little sparkle lines.\n\nShort coral arrows connect the four zones from left to right. At the bottom, a warm cream banner strip reads: \"3 种水果 × 2 种口味 = 6 个喜欢分\".\n\nThick warm gray outlines, soft pastel colors, hand-drawn textbook style."
     },
     {
       "id": "021-f2",
@@ -404,7 +404,7 @@
       "chapter": "021",
       "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
       "text": "zh",
-      "prompt": "A hand-drawn diagram showing the pairing of one row and one column, with NO numbers anywhere.\n\nTOP LEFT — one horizontal row of four small rounded squares in soft blue, with tiny Chinese labels above them: \"颜值\" \"收入\" \"性格\" \"学历\".\n\nBOTTOM LEFT — one vertical column of four small rounded squares in soft orange, with tiny Chinese labels beside them: \"重视\" \"一般\" \"重视\" \"不在意\".\n\nCENTER — four curved arrows, one from each blue square to the matching orange square, meeting at four small round bubbles in the middle. Each bubble contains just a multiplication sign. The four bubbles then flow rightward into one big plus-sign circle.\n\nRIGHT — the plus-sign circle points to one large glowing score circle with a star inside, and a tiny Chinese label \"一个分数\".\n\nAt the bottom, a warm cream banner strip with the Chinese text \"一行 × 一列 = 一个分数\".\n\nSoft pastel colors, thick warm gray outlines, warm cream background."
+      "prompt": "A warm hand-drawn children's picture-book style diagram showing one-to-one pairing and summing, with NO numbers and NO English letters anywhere.\n\nLEFT HALF — four neat horizontal pairing rows stacked vertically from top to bottom. Above the left column of soft sky-blue rounded cards is a small soft blue label \"水果特点\" (or \"一行\"), and above the right column of soft apricot-orange rounded cards is a small soft orange label \"口味轻重\" (or \"一列\"). Each of the four rows has strictly one blue card, one small soft lavender circle with a multiplication sign \"×\" in the middle, and one orange card, connected cleanly left-to-right with no crossing lines:\n- Row 1: blue card \"甜度\" — × — orange card \"超看重\"\n- Row 2: blue card \"脆度\" — × — orange card \"不在意\"\n- Row 3: blue card \"汁水\" — × — orange card \"有点看重\"\n- Row 4: blue card \"香味\" — × — orange card \"看重\"\n\nCENTER-RIGHT — four clean curved arrows, one coming out of the right side of each row, all converging neatly into ONE big soft mint-green circle containing a bold \"+\" sign.\n\nFAR RIGHT — a bold arrow from the \"+\" circle points to ONE glowing warm yellow circle with a golden star on top and clear Chinese label \"一个分数\" inside; below it, a cheerful round doodle character with dot eyes and stick arms jumps happily.\n\nBOTTOM — a warm cream rounded banner strip with bold dark brown Chinese text \"一行 × 一列 = 一个分数\".\n\nClean pastel hand-drawn editorial illustration, thick warm dark-brown outlines, warm cream paper background, generous white space, crisp legible Chinese characters, zero overlapping arrows, zero numbers, zero English text."
     },
     {
       "id": "021-f3",
@@ -1361,11 +1361,11 @@
     },
     {
       "id": "027-f1",
-      "title": "一个神经元：加权求和再过一道门",
+      "title": "去不去公园玩：算总分再过一道门",
       "chapter": "027",
-      "canvas": "Wide landscape composition, aspect ratio about 16:9.",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
       "text": "zh",
-      "prompt": "A wide hand-drawn scene, warm cream background, no text except the Chinese labels listed below.\n\nLEFT THIRD: three small rounded input bubbles stacked vertically, labeled in Chinese from top to bottom: \"长相 7\", \"收入 6\", \"性格 9\". Each bubble has a short arrow going to the right.\n\nMIDDLE THIRD: a big friendly cartoon brain-like shape drawn as a simple rounded blob with two dot eyes and stick arms. Three arrows enter it from the left. On each arrow, a small yellow tag with a multiplier written in Chinese: \"×2.0\", \"×1.5\", \"×0.8\". A small Chinese label under the blob in bold: \"加权求和\".\n\nRIGHT THIRD: a tall narrow doorway or gate stands to the right of the blob, with an arrow from the blob into the gate. Above the gate a Chinese sign reads: \"过不过线\". To the right of the gate two exit arrows: the upper one goes to a green circle labeled \"有印象\", the lower one goes to a gray circle labeled \"再想想\".\n\nThe visual point: multiply, add, then one gate decides."
+      "prompt": "A wide hand-drawn scene on a warm cream background (#fdf8f0), no text except the exact Simplified Chinese labels and numbers listed below.\n\nLEFT THIRD: three rounded pastel input bubbles stacked vertically, each with a tiny cute icon on the left side and clear bold Chinese text:\n- top bubble (soft coral-orange #fed7aa) with a tiny smiling sun icon: \"天气 7\"\n- middle bubble (soft sky blue #dbeafe) with a tiny happy face icon: \"精神 6\"\n- bottom bubble (soft lavender #ede9fe) with a tiny cookie icon: \"零食 9\"\nEach bubble sends a short curved arrow rightward.\n\nMIDDLE THIRD: a big friendly smiling cartoon cloud-brain helper (rounded soft pink shape with two dot eyes, rosy cheeks, and stick arms raising one hand cheerfully). The three arrows enter it from the left; on each arrow sits a small warm yellow pill tag reading \"×2.0\", \"×1.5\", and \"×0.8\". Below the helper sits bold Chinese text: \"乘完加总\".\n\nRIGHT THIRD: a cute wooden park entrance barrier gate stands to the right, with one arrow entering from the helper. Above the gate a sign reads \"过不过线\". To the right of the gate two exit arrows split:\n- upper arrow leads to a mint-green circle (#bbf7d0) with a tiny grass/sun doodle labeled \"出发玩\"\n- lower arrow leads to a soft gray circle (#e5e7eb) with a tiny cozy house doodle labeled \"在家待着\"\n\nClean generous whitespace, bold readable text at mobile size, thick warm gray outlines, hand-drawn textbook style."
     },
     {
       "id": "010-f6",
@@ -1673,10 +1673,11 @@
     },
     {
       "id": "057-f5",
-      "title": "MCP 开店指南",
-      "canvas": "handdrawn illustration, 16:9, cream paper background (#fdf8f0), cute stick figure character, flat pastel colors",
+      "title": "挂牌子、摆本领牌、接单干活",
+      "chapter": "057",
+      "canvas": "Wide landscape composition, aspect ratio about 16:9, much wider than tall.",
       "text": "zh",
-      "prompt": "手绘信息图，主题「把自己做成一家外卖小店接入平台」。左边一个小人站在一家小店门口，店招牌写着「study-notes」，手里举着一张菜单，菜单上三条菜名：「list_notes 列笔记」「read_note 读笔记」「add_note 记笔记」。中间一个外卖骑手举着手机，手机屏幕写「AI 应用」。骑手和小店之间画一条虚线路径，路径上三个小标签：「握手」「要菜单」「点单」。右边一个大箭头指着成品菜（一张写着「已保存 todo.md」的便签）。底部横幅写：「店名 + 菜单 + 接单 = 接入整个生态」。全部中文标注，字要大而清晰，手绘涂鸦风。"
+      "prompt": "A wide hand-drawn scene at a cheerful kids' craft fair on a warm cream background (#fdf8f0). Keep Chinese text minimal, large, and clean; zero English words or code names.\n\nLEFT ZONE: a cozy striped-awning toy booth with a wooden signboard reading \"记事小摊\". Behind the counter stands a smiling stick-figure kid wearing an apron, holding up a neat illustrated board titled \"本领牌\" with three tiny clear icons and short Chinese labels:\n- tiny list icon + \"看清单\"\n- tiny book icon + \"翻一页\"\n- tiny pencil icon + \"记一条\"\n\nMIDDLE ZONE: a cute friendly round little robot helper walking up to the booth with a clipboard. Two clean curved dashed arrows connect the robot and the booth with two short pastel pill labels: upper arrow \"看本领牌\", lower arrow \"点单干活\".\n\nRIGHT ZONE: a bold pastel arrow from the booth leads to a cheerful mint-green sticky note (#bbf7d0) with a green checkmark labeled \"写好了\".\n\nAt the bottom, a warm cream banner strip with bold Chinese text: \"挂牌子 + 写本领 = 谁都能来点\".\n\nNo English letters, no code syntax, generous whitespace, thick warm gray outlines, soft pastel colors, hand-drawn textbook style."
     },
     {
       "id": "995-f1",
