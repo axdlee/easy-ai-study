@@ -47,7 +47,9 @@ description: 从零到一个能发给别人看的原型。这一页给的是完�
 
 ## 🖼 图解：一个 Demo 的最小闭环
 
-<svg viewBox="0 0 780 380" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
+<Fig caption="最小闭环是五个东西：输入框、后端、模型、日志、流式返回。少任何一个，它都只是个玩具。">
+
+<svg viewBox="0 0 780 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 应用最小可上线闭环五组件架构图">
 <defs>
 <marker id="ah12" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
 <path d="M0,0 L9,3.5 L0,7 z" fill="var(--vp-c-brand-1)"/>
@@ -76,8 +78,6 @@ description: 从零到一个能发给别人看的原型。这一页给的是完�
 <line x1="286" y1="295" x2="236" y2="295" stroke="var(--ez-hands-on)" stroke-width="2" marker-end="url(#ah12)"/>
 <text x="135" y="300" text-anchor="middle" font-size="12" fill="var(--vp-c-text-2)">字一个个出来</text>
 </svg>
-
-<Fig caption="最小闭环是五个东西：输入框、后端、模型、日志、流式返回。少任何一个，它都只是个玩具。">
 
 </Fig>
 

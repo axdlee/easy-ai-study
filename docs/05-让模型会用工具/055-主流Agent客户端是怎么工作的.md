@@ -42,6 +42,8 @@ description: OpenClaw、Pi、Hermes、Claude Code 这些产品，拆开是同一
 
 </Fig>
 
+<Fig caption="四段骨架：入口 → 组装上下文 → 推理与工具循环 → 落盘。虚线是 051 讲过的工具结果回填。五家产品的全部差异，都长在每一段的「具体做法」上，而不是骨架本身。">
+
 <svg viewBox="0 0 780 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agent 客户端共同骨架示意图">
   <rect x="0" y="0" width="780" height="400" fill="#fafafa"/>
   <rect x="30" y="50" width="160" height="90" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
@@ -73,7 +75,7 @@ description: OpenClaw、Pi、Hermes、Claude Code 这些产品，拆开是同一
   <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#7c3aed"/></marker>
   </defs></svg>
 
-<Fig caption="四段骨架：入口 → 组装上下文 → 推理与工具循环 → 落盘。虚线是 051 讲过的工具结果回填。五家产品的全部差异，都长在每一段的「具体做法」上，而不是骨架本身。"></Fig>
+</Fig>
 
 ## 📖 正式解释
 

@@ -44,7 +44,9 @@ description: 不看概念，看代码。把一个能查天气、能算数的 Age
 
 </Fig>
 
-<svg viewBox="0 0 780 480" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
+<Fig caption="Agent 不是模型的新能力，是你在外面套的一个 while 循环。模型只负责「说要调什么」，执行和回填都是你的代码干的。">
+
+<svg viewBox="0 0 780 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agent执行while循环的五步过程：提问、申请调用工具、代码执行、结果回填与继续循环">
 <defs>
 <marker id="ah5" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
 <path d="M0,0 L9,3.5 L0,7 z" fill="var(--vp-c-brand-1)"/>
@@ -66,8 +68,6 @@ description: 不看概念，看代码。把一个能查天气、能算数的 Age
 <text x="66" y="402" font-size="13" fill="var(--vp-c-text-2)">循环回到第 ② 步——这就是 Agent 的全部秘密</text>
 <text x="390" y="452" text-anchor="middle" font-size="14" fill="var(--vp-c-text-1)">② → ③ → ④ 反复，直到模型说「我不需要工具了」</text>
 </svg>
-
-<Fig caption="Agent 不是模型的新能力，是你在外面套的一个 while 循环。模型只负责「说要调什么」，执行和回填都是你的代码干的。">
 
 </Fig>
 
