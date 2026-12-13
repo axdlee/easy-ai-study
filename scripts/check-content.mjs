@@ -590,6 +590,58 @@ for (const file of files) {
         }
       }
     }
+
+    // 7g. 禁止空 <Fig>（自闭合 <Fig ... /> 或开闭标签间无内容，会渲染悬空放大角标与纯黑空弹层）
+    {
+      let openFigLine = null;
+      let figHasBody = false;
+      for (let i = 0; i < lines.length; i++) {
+        if (inCodeArr[i]) continue;
+        const bare = stripInline(lines[i]);
+        if (openFigLine === null) {
+          const openM = bare.match(/<Fig\b(?:[^>"']|"[^"]*"|'[^']*')*>/);
+          if (!openM) continue;
+          if (openM[0].endsWith('/>')) {
+            problems.push({
+              level: 'error',
+              line: i + 1,
+              msg: '空 <Fig /> 组件：请将紧邻的 <svg> 或图片放进 <Fig> 标签内，避免渲染悬空放大角标与纯黑空弹层',
+            });
+            continue;
+          }
+          const rest = bare.slice(openM.index + openM[0].length);
+          const closeIdx = rest.indexOf('</Fig>');
+          if (closeIdx !== -1) {
+            if (!rest.slice(0, closeIdx).trim()) {
+              problems.push({
+                level: 'error',
+                line: i + 1,
+                msg: '空 <Fig></Fig> 组件：请将紧邻的 <svg> 或图片放进 <Fig> 标签内，避免渲染悬空放大角标与纯黑空弹层',
+              });
+            }
+          } else {
+            openFigLine = i + 1;
+            figHasBody = Boolean(rest.trim());
+          }
+        } else {
+          const closeIdx = bare.indexOf('</Fig>');
+          if (closeIdx !== -1) {
+            if (bare.slice(0, closeIdx).trim()) figHasBody = true;
+            if (!figHasBody) {
+              problems.push({
+                level: 'error',
+                line: openFigLine,
+                msg: '空 <Fig> 组件（开闭标签间无内容）：请将紧邻的 <svg> 或图片放进 <Fig> 标签内，避免渲染悬空放大角标与纯黑空弹层',
+              });
+            }
+            openFigLine = null;
+            figHasBody = false;
+          } else if (bare.trim()) {
+            figHasBody = true;
+          }
+        }
+      }
+    }
   }
 
   if (problems.length) {
